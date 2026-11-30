@@ -1,3 +1,8 @@
+import {
+  formatSlotLabel,
+  parseConsultationSlotId,
+} from '@/lib/consultation-slots';
+
 export const CONTACT_TO_EMAIL = 'clickops.chat@gmail.com';
 
 export interface ContactPayload {
@@ -7,6 +12,7 @@ export interface ContactPayload {
   phone: string;
   service: string;
   budget: string;
+  consultationSlot: string;
   message: string;
 }
 
@@ -28,6 +34,7 @@ export function validateContactPayload(
     phone: pick('phone'),
     service: pick('service'),
     budget: pick('budget'),
+    consultationSlot: pick('consultationSlot'),
     message: pick('message'),
   };
 
@@ -39,6 +46,13 @@ export function validateContactPayload(
   if (!data.phone) return { ok: false, message: 'Phone number is required' };
   if (!data.service) return { ok: false, message: 'Please select a service' };
   if (!data.budget) return { ok: false, message: 'Please select a budget range' };
+  if (!data.consultationSlot) {
+    return { ok: false, message: 'Please choose a consultation time' };
+  }
+  const slot = parseConsultationSlotId(data.consultationSlot);
+  if (!slot) {
+    return { ok: false, message: 'Please choose a valid consultation time' };
+  }
   if (!data.message) return { ok: false, message: 'Message is required' };
 
   if (data.message.length > 8000) {
@@ -46,6 +60,12 @@ export function validateContactPayload(
   }
 
   return { ok: true, data };
+}
+
+function consultationLabel(data: ContactPayload): string {
+  const slot = parseConsultationSlotId(data.consultationSlot);
+  if (!slot) return data.consultationSlot;
+  return formatSlotLabel(slot.ymd, slot.h, slot.m);
 }
 
 export function formatContactEmailText(data: ContactPayload): string {
@@ -58,6 +78,7 @@ export function formatContactEmailText(data: ContactPayload): string {
     `Phone: ${data.phone}`,
     `Service: ${data.service}`,
     `Budget: ${data.budget}`,
+    `Consultation: ${consultationLabel(data)}`,
     '',
     'Message:',
     data.message,
@@ -79,6 +100,7 @@ export function formatContactEmailHtml(data: ContactPayload): string {
     ${row('Phone', data.phone)}
     ${row('Service', data.service)}
     ${row('Budget', data.budget)}
+    ${row('Consultation', consultationLabel(data))}
   </table>
   <p style="margin:20px 0 8px;color:#6b7280">Message</p>
   <p style="margin:0;white-space:pre-wrap">${escapeHtml(data.message)}</p>

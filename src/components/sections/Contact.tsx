@@ -11,6 +11,8 @@ import {
   TurnstileField,
   isTurnstileConfigured,
 } from '@/components/ui/TurnstileField';
+import { ConsultationCalendar } from '@/components/ui/ConsultationCalendar';
+import { parseConsultationSlotId } from '@/lib/consultation-slots';
 
 const BOOKING_URL = '#'; // Configurable booking URL
 const turnstileEnabled = isTurnstileConfigured();
@@ -21,16 +23,13 @@ const serviceOptions = [
   'Web Development',
   'Mobile Application',
   'Multiple Services',
-  'Not sure yet',
 ];
 
 const budgetOptions = [
-  'Under $1,000',
   '$1,000 – $3,000',
   '$3,000 – $5,000',
   '$5,000 – $10,000',
   '$10,000+',
-  'Not sure yet',
 ];
 
 interface FormData {
@@ -40,6 +39,7 @@ interface FormData {
   phone: string;
   service: string;
   budget: string;
+  consultationSlot: string;
   message: string;
 }
 
@@ -59,6 +59,7 @@ export function Contact() {
     phone: '',
     service: '',
     budget: '',
+    consultationSlot: '',
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -80,6 +81,11 @@ export function Contact() {
     if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
     if (!formData.service) newErrors.service = 'Please select a service';
     if (!formData.budget) newErrors.budget = 'Please select a budget range';
+    if (!formData.consultationSlot) {
+      newErrors.consultationSlot = 'Please choose a consultation time';
+    } else if (!parseConsultationSlotId(formData.consultationSlot)) {
+      newErrors.consultationSlot = 'Please choose a valid consultation time';
+    }
     if (!formData.message.trim()) newErrors.message = 'Message is required';
 
     setErrors(newErrors);
@@ -170,7 +176,8 @@ export function Contact() {
                     Free 30-minute consultation
                   </p>
                   <p className="text-sm text-text-secondary">
-                    Discuss your business needs and explore how we can help.
+                    Sat–Sun: 10:00 AM–3:00 PM & 8:00–10:00 PM MMT. Weekdays: 8:30–9:30
+                    PM MMT. Pick a 30-minute slot in the form.
                   </p>
                 </div>
               </div>
@@ -250,6 +257,7 @@ export function Contact() {
                       phone: '',
                       service: '',
                       budget: '',
+                      consultationSlot: '',
                       message: '',
                     });
                   }}
@@ -364,6 +372,17 @@ export function Contact() {
                     </select>
                   </FormField>
                 </div>
+
+                <FormField
+                  label="Consultation time"
+                  required
+                  error={errors.consultationSlot}
+                >
+                  <ConsultationCalendar
+                    value={formData.consultationSlot}
+                    onChange={(slotId) => handleChange('consultationSlot', slotId)}
+                  />
+                </FormField>
 
                 {/* Message */}
                 <FormField
