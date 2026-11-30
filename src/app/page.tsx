@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 min-w-0 overflow-x-clip">
         <Hero />
         <ClientRecognition />
         <BusinessSolutions />

@@ -42,7 +42,7 @@ export function ClientRecognition() {
         <ScrollReveal y={8}>
           <h2
             id="client-recognition-heading"
-            className="type-md text-text-primary text-center text-balance max-w-2xl mx-auto mb-10 lg:mb-12"
+            className="type-md text-text-primary mx-auto mb-8 max-w-2xl text-balance text-center sm:mb-10 lg:mb-12"
           >
             Trusted every day by teams that run customer operations in Myanmar
           </h2>
@@ -60,6 +60,8 @@ export function ClientRecognition() {
                   alt={client.name}
                   width={client.width}
                   height={client.height}
+                  quality={90}
+                  sizes="140px"
                   className="block h-8 sm:h-9 w-auto max-w-[140px] object-contain object-center opacity-90"
                 />
               </motion.li>

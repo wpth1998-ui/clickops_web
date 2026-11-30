@@ -47,6 +47,7 @@ export function Button({
   };
 
   const classes = cn(baseStyles, variants[variant], sizes[size], className);
+  const blockLayout = /\bw-full\b/.test(className ?? '');
   const content = (
     <>
       {loading && <LoadingSpinner />}
@@ -68,7 +69,9 @@ export function Button({
 
   return (
     <motion.span
-      className="inline-flex"
+      className={cn(
+        blockLayout ? 'flex w-full justify-center' : 'inline-flex justify-center'
+      )}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       transition={springSnappy}

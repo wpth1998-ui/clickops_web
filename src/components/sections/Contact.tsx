@@ -155,11 +155,11 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-28 lg:py-36 bg-surface-secondary">
+    <section id="contact" className="overflow-x-clip py-16 sm:py-24 lg:py-36 bg-surface-secondary">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="grid min-w-0 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left — Contact info */}
-          <div>
+          <div className="min-w-0">
             <SectionHeading
               eyebrow="CONTACT US"
               title="Tell Us About Your Business"
@@ -175,10 +175,17 @@ export function Contact() {
                   <p className="font-semibold text-text-primary mb-1">
                     Free 30-minute consultation
                   </p>
-                  <p className="text-sm text-text-secondary">
-                    Sat–Sun: 10:00 AM–3:00 PM & 8:00–10:00 PM MMT. Weekdays: 8:30–9:30
-                    PM MMT. Pick a 30-minute slot in the form.
-                  </p>
+                  <ul className="m-0 list-none space-y-1 p-0 text-sm text-text-secondary">
+                    <li>
+                      <span className="font-medium text-text-primary">Sat–Sun:</span>{' '}
+                      10:00 AM–3:00 PM & 8:00–10:00 PM MMT
+                    </li>
+                    <li>
+                      <span className="font-medium text-text-primary">Weekdays:</span>{' '}
+                      8:30–9:30 PM MMT
+                    </li>
+                    <li className="pt-0.5">Pick a 30-minute slot in the form.</li>
+                  </ul>
                 </div>
               </div>
 
@@ -212,7 +219,7 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="mt-10 p-5 bg-surface-secondary rounded-xl border border-border">
+            <div className="mt-8 sm:mt-10 rounded-xl border border-border bg-surface-secondary p-4 sm:p-5">
               <p className="text-sm text-text-secondary">
                 Prefer to pick a time?{' '}
                 <a
@@ -227,9 +234,9 @@ export function Contact() {
           </div>
 
           {/* Right — Contact form */}
-          <ScrollReveal delay={0.12} y={28}>
+          <ScrollReveal delay={0.12} y={28} className="min-w-0 w-full">
             {isSuccess ? (
-              <div className="bg-white border border-border rounded-xl p-10 text-center">
+              <div className="rounded-xl border border-border bg-white p-6 text-center sm:p-10">
                 <div className="flex justify-center mb-4">
                   <div className="w-14 h-14 rounded-full bg-brand-blue-light flex items-center justify-center">
                     <CheckCircle className="h-7 w-7 text-brand-blue" />
@@ -269,10 +276,10 @@ export function Contact() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="bg-white border border-border rounded-xl p-6 lg:p-8 space-y-5"
+                className="min-w-0 space-y-4 rounded-xl border border-border bg-white p-4 sm:space-y-5 sm:p-6 lg:p-8"
               >
                 {/* Name + Email row */}
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5">
                   <FormField
                     label="Name"
                     required
@@ -302,7 +309,7 @@ export function Contact() {
                 </div>
 
                 {/* Company + Phone row */}
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5">
                   <FormField label="Company">
                     <input
                       type="text"
@@ -328,7 +335,7 @@ export function Contact() {
                 </div>
 
                 {/* Service + Budget row */}
-                <div className="grid sm:grid-cols-2 gap-5">
+                <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5">
                   <FormField
                     label="Service Type"
                     required
@@ -400,17 +407,20 @@ export function Contact() {
                 </FormField>
 
                 {turnstileEnabled ? (
-                  <TurnstileField
-                    resetRef={turnstileResetRef}
-                    onToken={setTurnstileToken}
-                    onExpire={() => setTurnstileToken(null)}
-                    onError={() => {
-                      setTurnstileToken(null);
-                      setSubmitError(
-                        'Human verification failed to load. Please refresh and try again.'
-                      );
-                    }}
-                  />
+                  <div className="w-full max-w-full overflow-x-auto">
+                    <TurnstileField
+                      resetRef={turnstileResetRef}
+                      onToken={setTurnstileToken}
+                      onExpire={() => setTurnstileToken(null)}
+                      onError={() => {
+                        setTurnstileToken(null);
+                        setSubmitError(
+                          'Human verification failed to load. Please refresh and try again.'
+                        );
+                      }}
+                      className="mx-auto min-w-[300px] max-w-full sm:mx-0"
+                    />
+                  </div>
                 ) : null}
 
                 {submitError ? (
@@ -458,7 +468,7 @@ function FormField({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <label className="block text-sm font-medium text-text-primary mb-1.5">
         {label}
         {required && <span className="text-red-500 ml-0.5">*</span>}
@@ -473,7 +483,7 @@ function FormField({
 
 function inputClasses(error?: string) {
   return cn(
-    'w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/60 transition-colors',
+    'w-full max-w-full rounded-lg border bg-white px-3.5 py-2.5 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors sm:text-sm',
     'focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue',
     error ? 'border-red-300' : 'border-border hover:border-text-secondary/30'
   );

@@ -50,9 +50,9 @@ export function WhyClickOps() {
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section id="why-clickops" className="py-28 lg:py-36" ref={ref}>
+    <section id="why-clickops" className="overflow-x-clip py-16 sm:py-24 lg:py-36" ref={ref}>
       <Container>
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+        <div className="grid min-w-0 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-20">
           {/* Left column */}
           <motion.div
             className="lg:col-span-5"
@@ -67,7 +67,7 @@ export function WhyClickOps() {
             />
 
             {/* Trust point */}
-            <div className="mt-10 bg-brand-blue-light rounded-xl p-6 border border-brand-blue/10">
+            <div className="mt-8 rounded-xl border border-brand-blue/10 bg-brand-blue-light p-5 sm:mt-10 sm:p-6">
               <div className="flex items-start gap-3">
                 <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-blue/10 shrink-0">
                   <Shield className="h-5 w-5 text-brand-blue" />
@@ -86,29 +86,27 @@ export function WhyClickOps() {
           </motion.div>
 
           {/* Right column — differentiator list */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="border-t border-border">
               {differentiators.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.index}
-                    className="group border-b border-border py-6 px-4 -mx-4 rounded-lg hover:bg-surface-secondary transition-colors cursor-default"
+                    className="group cursor-default border-b border-border py-5 transition-colors hover:bg-surface-secondary sm:py-6"
                   >
-                    <div className="flex items-start gap-4">
-                      <span className="text-sm font-mono text-brand-blue mt-0.5">
+                    <div className="flex items-start gap-3 sm:gap-4">
+                      <span className="mt-0.5 text-sm font-mono text-brand-blue">
                         {item.index}
                       </span>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <Icon className="h-[18px] w-[18px] text-brand-blue/60" />
-                          <h3 className="text-lg font-semibold text-text-primary">
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-2 flex items-center gap-2 sm:gap-3">
+                          <Icon className="h-[18px] w-[18px] shrink-0 text-brand-blue/60" />
+                          <h3 className="text-base font-semibold text-text-primary sm:text-lg">
                             {item.title}
                           </h3>
                         </div>
-                        <p className="text-body pl-[30px]">
-                          {item.description}
-                        </p>
+                        <p className="text-body sm:pl-[30px]">{item.description}</p>
                       </div>
                     </div>
                   </div>

@@ -28,7 +28,9 @@ export function Logo({ className, onDark = false, priority = false }: LogoProps)
         width={LOGO.width}
         height={LOGO.height}
         priority={priority}
-        className={cn('h-[30px] w-auto object-contain object-left', className)}
+        quality={90}
+        sizes="(max-width: 640px) 112px, 128px"
+        className={cn('h-6 w-auto max-w-[7rem] object-contain object-left sm:h-7 sm:max-w-[8.5rem]', className)}
       />
     </span>
   );

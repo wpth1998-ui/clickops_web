@@ -13,11 +13,11 @@ export function BusinessSolutions() {
   return (
     <section
       id="business-solutions"
-      className="border-t border-border bg-surface-secondary py-20 lg:py-28"
+      className="overflow-x-clip border-t border-border bg-surface-secondary py-16 sm:py-20 lg:py-28"
       aria-labelledby="business-solutions-heading"
     >
       <Container>
-        <ScrollReveal className="max-w-3xl mx-auto text-center mb-14 lg:mb-16">
+        <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center sm:mb-14 lg:mb-16">
           <SectionHeading
             eyebrow="BUSINESS SOLUTIONS"
             titleId="business-solutions-heading"
@@ -32,7 +32,7 @@ export function BusinessSolutions() {
             <motion.article
               key={item.id}
               variants={itemVariants}
-              className="interactive-lift flex flex-col rounded-xl border border-border bg-surface p-6 lg:p-8 h-full"
+              className="interactive-lift flex h-full min-w-0 flex-col rounded-xl border border-border bg-surface p-5 sm:p-6 lg:p-8"
             >
               <p className="text-sm font-medium text-brand-blue mb-2">The problem</p>
               <h3 className="text-lg font-semibold text-text-primary text-balance mb-4">

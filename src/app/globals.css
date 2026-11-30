@@ -94,7 +94,17 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Keep responsive defaults in base layer so Tailwind height/width utilities win on <Image>. */
+@layer base {
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 .font-sans {
@@ -353,14 +363,22 @@ body {
 
 .text-section-heading {
   font-family: var(--font-sans);
-  font-size: var(--text-lg);
-  line-height: var(--leading-xsnug);
+  font-size: var(--text-md-lg);
+  line-height: var(--leading-snug-plus);
   font-weight: 400;
-  letter-spacing: var(--tracking-lg);
+  letter-spacing: var(--tracking-md);
   text-wrap: balance;
 }
 
 @media (min-width: 640px) {
+  .text-section-heading {
+    font-size: var(--text-lg);
+    line-height: var(--leading-xsnug);
+    letter-spacing: var(--tracking-lg);
+  }
+}
+
+@media (min-width: 1024px) {
   .text-section-heading {
     font-size: var(--text-2xl);
     line-height: var(--leading-tight);

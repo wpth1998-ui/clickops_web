@@ -15,7 +15,7 @@ export function Process() {
   const activeStage = processStages[activeIndex];
 
   return (
-    <section id="process" className="py-28 lg:py-36 bg-surface" ref={ref}>
+    <section id="process" className="overflow-x-clip bg-surface py-16 sm:py-24 lg:py-36" ref={ref}>
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -166,7 +166,7 @@ function MobileProcessItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="flex gap-4">
+    <div className="flex min-w-0 gap-3 sm:gap-4">
       {/* Timeline line & dot */}
       <div className="flex flex-col items-center">
         <div
@@ -181,17 +181,18 @@ function MobileProcessItem({
       </div>
 
       {/* Content */}
-      <div className={cn('pb-6 flex-1', isLast && 'pb-0')}>
+      <motion.div className={cn('min-w-0 flex-1 pb-6', isLast && 'pb-0')}>
         <button
+          type="button"
           onClick={onToggle}
-          className="flex items-center justify-between w-full text-left py-3"
+          className="flex w-full items-center justify-between gap-2 py-3 text-left"
           aria-expanded={isActive}
         >
-          <div>
-            <span className="text-xs font-mono text-brand-blue mr-2">
+          <div className="min-w-0">
+            <span className="mr-2 text-xs font-mono text-brand-blue">
               {stage.index}
             </span>
-            <span className="text-base font-semibold text-text-primary">
+            <span className="text-sm font-semibold text-text-primary sm:text-base">
               {stage.title}
             </span>
           </div>
@@ -253,7 +254,7 @@ function MobileProcessItem({
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </div>
   );
 }

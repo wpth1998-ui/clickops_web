@@ -24,7 +24,7 @@ export function DemoFrame({
       />
       <div
         className={cn(
-          'relative flex items-center justify-center p-5 sm:p-8 lg:p-10 xl:p-12',
+          'relative flex min-w-0 items-center justify-center p-3 sm:p-6 lg:p-10 xl:p-12',
           innerClassName
         )}
       >

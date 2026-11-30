@@ -12,7 +12,7 @@ export function FAQ() {
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section id="faq" className="py-28 lg:py-36 bg-surface" ref={ref}>
+    <section id="faq" className="overflow-x-clip bg-surface py-16 sm:py-24 lg:py-36" ref={ref}>
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -27,7 +27,7 @@ export function FAQ() {
           />
         </motion.div>
 
-        <div className="mt-16 max-w-3xl mx-auto">
+        <div className="mx-auto mt-10 max-w-3xl sm:mt-16">
           <Accordion items={faqItems} />
         </div>
       </Container>

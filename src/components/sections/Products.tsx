@@ -19,7 +19,11 @@ export function Products() {
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section id="products" className="py-28 lg:py-36 bg-surface-secondary" ref={ref}>
+    <section
+      id="products"
+      className="overflow-x-clip bg-surface-secondary py-16 sm:py-24 lg:py-36"
+      ref={ref}
+    >
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -34,7 +38,7 @@ export function Products() {
           />
         </motion.div>
 
-        <div className="mt-16 grid md:grid-cols-3 gap-0 border border-border rounded-xl bg-white">
+        <div className="mt-10 grid gap-0 overflow-hidden rounded-xl border border-border bg-white sm:mt-16 md:grid-cols-3">
           {products.map((product, index) => {
             const Icon = iconMap[product.id] || Bot;
             return (
@@ -43,7 +47,7 @@ export function Products() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className={`interactive-lift group p-8 lg:p-10 flex flex-col ${
+                className={`interactive-lift group flex min-w-0 flex-col p-5 sm:p-8 lg:p-10 ${
                   index < products.length - 1
                     ? 'md:border-r border-border border-b md:border-b-0'
                     : ''

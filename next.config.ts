@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  images: {
+    formats: ["image/webp"],
+    imageSizes: [16, 32, 48, 64, 96, 128, 140, 256, 320, 384, 480, 640, 768, 828, 1080],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

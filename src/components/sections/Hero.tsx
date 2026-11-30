@@ -116,7 +116,7 @@ export function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], [0, reduced || !desktop ? 0 : 24]);
 
   return (
-    <section className="relative pt-[4.75rem] pb-12 lg:pt-[7.5rem] lg:pb-16 overflow-x-clip bg-surface">
+    <section className="relative overflow-x-clip bg-surface pt-[4.75rem] pb-10 sm:pb-12 lg:pt-[7.5rem] lg:pb-16">
       <Container className="relative z-10">
         <ScrollReveal className="max-w-4xl mx-auto text-center" y={26}>
           <h1 className="text-hero text-text-primary mb-6 text-balance">
@@ -127,12 +127,22 @@ export function Hero() {
             lead, and run enrollments and support without hiring a full dev team—you get systems
             your staff can run day to day.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button variant="primary" size="lg" href="#contact">
+          <div className="mx-auto flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
+            <Button
+              variant="primary"
+              size="lg"
+              href="#contact"
+              className="w-full justify-center sm:w-auto"
+            >
               Book a discovery call
               <ArrowRight className="h-4 w-4" />
             </Button>
-            <Button variant="secondary" size="lg" href="#business-solutions">
+            <Button
+              variant="secondary"
+              size="lg"
+              href="#business-solutions"
+              className="w-full justify-center whitespace-normal text-center sm:w-auto sm:whitespace-nowrap"
+            >
               See business solutions
             </Button>
           </div>
@@ -141,7 +151,7 @@ export function Hero() {
         <motion.div
           ref={frameRef}
           style={{ y }}
-          className="relative mt-14 lg:mt-16 max-w-[1100px] mx-auto"
+          className="relative mx-auto mt-10 max-w-[1100px] sm:mt-14 lg:mt-16"
         >
           <ScrollReveal
             delay={0.1}
@@ -149,7 +159,7 @@ export function Hero() {
             duration={0.65}
             viewport={scrollViewportProminent}
           >
-            <DemoFrame innerClassName="min-h-[360px] lg:min-h-[480px]">
+            <DemoFrame innerClassName="min-h-0 py-4 sm:min-h-[320px] sm:py-6 lg:min-h-[480px]">
               <HeroShowcase />
             </DemoFrame>
           </ScrollReveal>
@@ -164,7 +174,7 @@ function HeroShowcase() {
 
   return (
     <motion.div
-      className="relative w-full max-w-5xl"
+      className="relative w-full min-w-0 max-w-5xl"
       initial="hidden"
       animate="show"
       variants={{
@@ -177,7 +187,7 @@ function HeroShowcase() {
       }}
     >
       <WindowChrome title="ClickOps Console" className="shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)]">
-        <div className="flex min-h-[420px]">
+        <div className="flex min-h-0 sm:min-h-[360px]">
           <nav
             className="hidden sm:flex flex-col items-center w-12 shrink-0 border-r border-border/50 bg-surface-secondary/40 py-3 gap-1"
             aria-label="Console navigation"
@@ -241,29 +251,29 @@ function HeroShowcase() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 px-4 sm:px-5 py-2.5 border-b border-border/40 text-[10px] sm:text-[11px] leading-snug">
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 border-b border-border/40 text-[10px] sm:text-[11px] leading-snug">
+              <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue/50 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-blue" />
                 </span>
                 <span className="text-text-primary truncate">AI assistant is replying</span>
               </div>
-              <span className="inline-flex items-center gap-1 text-text-secondary bg-surface-secondary border border-border rounded-full px-2.5 py-1">
+              <span className="inline-flex items-center gap-1 text-text-secondary bg-surface-secondary border border-border rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1">
                 <MessageCircle className="h-3 w-3" />
                 Messenger
               </span>
-              <span className="inline-flex items-center gap-1 text-text-secondary bg-surface-secondary border border-border rounded-full px-2.5 py-1">
+              <span className="inline-flex items-center gap-1 text-text-secondary bg-surface-secondary border border-border rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1">
                 <Send className="h-3 w-3 text-[#229ED9]" />
                 Telegram
               </span>
-              <span className="ml-auto inline-flex items-center rounded-full border border-brand-blue/20 bg-brand-blue-light px-2.5 py-0.5 text-[11px] font-medium text-brand-blue">
+              <span className="inline-flex items-center rounded-full border border-brand-blue/20 bg-brand-blue-light px-2 py-0.5 text-[10px] font-medium text-brand-blue sm:ml-auto sm:px-2.5 sm:text-[11px]">
                 Active
               </span>
             </div>
 
             <motion.div
-              className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 p-4 sm:p-5"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-3 p-3 sm:p-5"
               variants={{
                 hidden: {},
                 show: {
@@ -278,7 +288,7 @@ function HeroShowcase() {
                     hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 8 },
                     show: { opacity: 1, y: 0 },
                   }}
-                  className="rounded-xl border border-border/60 bg-surface-secondary/30 px-3 py-3 sm:px-4 sm:py-3.5"
+                  className="rounded-xl border border-border/60 bg-surface-secondary/30 px-2 py-2.5 sm:px-4 sm:py-3.5"
                 >
                   <p className="text-[11px] sm:text-xs text-text-secondary">{card.label}</p>
                   <p className="text-base font-semibold text-text-primary tabular-nums mt-0.5 flex items-center gap-1.5">

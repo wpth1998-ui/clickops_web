@@ -75,16 +75,19 @@ export function ConsultationCalendar({
   }
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs text-text-secondary">
-          30-minute sessions · times shown in{' '}
+    <div className="min-w-0 w-full space-y-3">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-text-secondary leading-relaxed">
+          30-minute sessions ·{' '}
           <span className="font-medium text-text-primary">Myanmar Time (MMT)</span>
         </p>
+        <p className="text-[10px] text-text-secondary/80 sm:hidden">Swipe dates →</p>
       </div>
 
-      <div className="rounded-lg border border-border bg-surface-secondary/50 p-2">
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-thin">
+      <div className="min-w-0 rounded-lg border border-border bg-surface-secondary/50 p-2">
+        <div
+          className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 snap-x snap-mandatory touch-pan-x [-webkit-overflow-scrolling:touch]"
+        >
           {days.map((ymd) => {
             const { weekday, dayNum, month } = formatDayButtonLabel(ymd);
             const selected = ymd === selectedYmd;
@@ -99,8 +102,8 @@ export function ConsultationCalendar({
                 disabled={!hasFutureSlot}
                 onClick={() => handleDaySelect(ymd)}
                 className={cn(
-                  'flex min-w-[4.25rem] shrink-0 flex-col items-center rounded-lg border px-2 py-2 text-center transition-colors',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/30',
+                  'flex min-h-[3.25rem] min-w-[3.6rem] sm:min-w-[4.25rem] shrink-0 snap-center flex-col items-center justify-center rounded-lg border px-2 py-2 text-center transition-colors',
+                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/30 active:scale-[0.98]',
                   selected
                     ? 'border-brand-blue bg-brand-blue-light text-brand-blue'
                     : 'border-transparent bg-white hover:border-border',
@@ -127,7 +130,7 @@ export function ConsultationCalendar({
             No open slots on this day. Pick another date.
           </p>
         ) : (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2">
             {availableSlots.map(({ h, m }) => {
               const id = consultationSlotId(selectedYmd, h, m);
               const selected = value === id;
@@ -142,8 +145,8 @@ export function ConsultationCalendar({
                   type="button"
                   onClick={() => onChange(id)}
                   className={cn(
-                    'rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors',
-                    'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/30',
+                    'min-h-[2.75rem] w-full rounded-lg border px-3 py-2.5 text-left text-xs font-medium leading-snug transition-colors sm:text-center sm:text-sm',
+                    'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/30 active:scale-[0.99]',
                     selected
                       ? 'border-brand-blue bg-brand-blue text-white'
                       : 'border-border bg-white text-text-primary hover:border-brand-blue/40'

@@ -32,7 +32,7 @@ export function FrontierSection() {
   return (
     <section
       id="integrations"
-      className="border-t border-border bg-surface-secondary py-20 lg:py-28"
+      className="overflow-x-clip border-t border-border bg-surface-secondary py-16 sm:py-20 lg:py-28"
       aria-labelledby="frontier-heading"
     >
       <Container>

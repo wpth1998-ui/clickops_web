@@ -41,13 +41,13 @@ const footerColumns = [
 export function Footer() {
   return (
     <footer
-      className="border-t border-footer-border bg-footer-bg"
+      className="overflow-x-clip border-t border-footer-border bg-footer-bg"
       role="contentinfo"
     >
       <Container>
-        <div className="py-16 lg:py-20">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 lg:gap-8">
-            <div className="col-span-2 md:col-span-3 lg:col-span-2">
+        <div className="py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-2 gap-8 min-w-0 md:grid-cols-3 md:gap-10 lg:grid-cols-6 lg:gap-8">
+            <div className="col-span-2 min-w-0 md:col-span-3 lg:col-span-2">
               <a href="#" aria-label="ClickOps home">
                 <Logo />
               </a>
