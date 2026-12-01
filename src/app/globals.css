@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
 /*
-  Typography: Plus Jakarta Sans site-wide (Myanmar text falls back via system-ui).
-  ClickOps section backgrounds (pick one pattern and stick to it):
-  - surface (#ffffff)     → default content sections
-  - surface-secondary (#f8fafc) → soft gray band (Process, FAQ, every 2nd block)
-  - surface-muted (#f1f5f9)   → slightly stronger band (optional: CTA, mockup frames only)
-
-  Avoid: bright blue fills, cream/beige, or full-width accent colors on sections.
+  Typography: Inter site-wide.
+  ClickOps surfaces:
+  - white #FFFFFF for content
+  - light #EEF1F6 for a single emphasis band
+  - navy #2E4A73 for actions and small labels
 */
 
 @theme inline {
@@ -25,14 +23,14 @@
 
   /* cursor.com theme text */
   --color-text-primary: #26251e;
-  --color-text-secondary: #26251e99;
-  --color-text-muted: #26251e80;
-  --color-text-tertiary: #26251e66;
+  --color-text-secondary: #3f3d36;
+  --color-text-muted: #5c5a52;
+  --color-text-tertiary: #5c5a52;
   --color-surface: #ffffff;
-  --color-surface-secondary: #f8fafc;
-  --color-surface-muted: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-footer-bg: #f2f1ed;
+  --color-surface-secondary: #eef1f6;
+  --color-surface-muted: #eef1f6;
+  --color-border: #e3e6ee;
+  --color-footer-bg: #ffffff;
   --color-footer-heading: #26251e;
   --color-footer-text: #26251e99;
   --color-footer-border: #26251e14;
@@ -118,46 +116,6 @@ body {
 
 .motion-micro {
   transition-duration: var(--motion-micro);
-}
-
-.interactive-lift {
-  transition:
-    transform var(--motion-micro) cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow var(--motion-micro) cubic-bezier(0.22, 1, 0.36, 1),
-    border-color var(--motion-micro) ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .interactive-lift:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-soft);
-    border-color: color-mix(in srgb, var(--color-brand-blue) 28%, var(--color-border));
-  }
-}
-
-.btn-nudge svg:last-child {
-  transition: transform var(--motion-micro) cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-nudge:hover svg:last-child {
-    transform: translateX(3px);
-  }
-}
-
-@keyframes hero-nav-in {
-  from {
-    opacity: 0;
-    transform: translateX(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-nav-icon {
-  animation: hero-nav-in var(--motion-enter) both;
 }
 
 /* cursor.com type scale */
@@ -423,6 +381,25 @@ body {
   outline-offset: 2px;
 }
 
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -433,11 +410,10 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .interactive-lift:hover,
-  .btn-nudge:hover svg:last-child,
-  .hero-nav-icon {
-    transform: none !important;
-    animation: none !important;
+  .fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 

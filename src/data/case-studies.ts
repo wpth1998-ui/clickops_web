@@ -1,46 +1,65 @@
-export interface CaseStudyPoint {
-  text: string;
-}
-
 export interface CaseStudy {
   id: string;
-  category: string;
+  client: string;
+  logo: string;
+  logoWidth: number;
+  logoHeight: number;
   title: string;
-  before: CaseStudyPoint[];
-  after: CaseStudyPoint[];
-  primaryCta: string;
-  secondaryCta: string;
+  problem: string;
+  solution: string;
 }
 
+/**
+ * Rendered case studies. Only work we can describe without invented results.
+ */
 export const caseStudies: CaseStudy[] = [
   {
-    id: 'eduautomate-case',
-    category: 'EDUCATION / ENROLLMENT',
-    title: 'From manual replies to streamlined enrollment.',
-    before: [
-      { text: 'Manual Messenger replies across branches.' },
-      { text: 'Course and fee questions lost after hours.' },
-    ],
-    after: [
-      { text: '24/7 AI enrollment Q&A in Myanmar.' },
-      { text: 'Organized CRM lead pipeline.' },
-    ],
-    primaryCta: 'Read Full Case Study',
-    secondaryCta: 'Build Something Similar',
+    id: 'maths-for-you',
+    client: 'Maths For You',
+    logo: '/clients/maths-for-you.png',
+    logoWidth: 258,
+    logoHeight: 227,
+    title: 'Messenger AI auto-reply system',
+    problem:
+      'Questions about courses arrived on Messenger, and each one needed a person to type a reply.',
+    solution:
+      'We built a Messenger AI auto-reply system that responds to those questions for the team.',
   },
   {
-    id: 'salepilot-case',
-    category: 'LOCAL BUSINESS / RETAIL',
-    title: 'From scattered inquiries to automated support.',
-    before: [
-      { text: 'Business hours only responses.' },
-      { text: 'Repetitive product and price questions.' },
-    ],
-    after: [
-      { text: '24/7 AI product and service Q&A.' },
-      { text: 'Automatic lead capture to CRM.' },
-    ],
-    primaryCta: 'Read Full Case Study',
-    secondaryCta: 'Build Something Similar',
+    id: 'light-computer',
+    client: 'Light Computer',
+    logo: '/clients/light-computer.jpg',
+    logoWidth: 900,
+    logoHeight: 600,
+    title: 'AI customer service',
+    problem:
+      'Customer questions waited until someone on the team was free to answer them in chat.',
+    solution:
+      'We built an AI customer-service system that answers those questions for the business.',
   },
 ];
+
+/**
+ * NOT RENDERED. Do not import this into a page component.
+ *
+ * Wai: fill a field only when you have a figure or a sentence you are
+ * willing to publish. Leave it blank to keep it off the site.
+ */
+export const caseStudyPlaceholders = {
+  'maths-for-you': {
+    // TODO(wai): a real number, such as conversations handled. Do not estimate.
+    metricLabel: '',
+    metricValue: '',
+    // TODO(wai): a client quote, and the name and role of the person who said it.
+    quote: '',
+    quoteAttribution: '',
+  },
+  'light-computer': {
+    // TODO(wai): a real number you can stand behind. Do not estimate.
+    metricLabel: '',
+    metricValue: '',
+    // TODO(wai): a client quote, and the name and role of the person who said it.
+    quote: '',
+    quoteAttribution: '',
+  },
+} as const;

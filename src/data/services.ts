@@ -1,42 +1,33 @@
 export interface Service {
   index: string;
   title: string;
-  description: string;
-  iconName: string;
-  href: string;
+  problem: string;
+  outcome: string;
 }
 
 export const services: Service[] = [
   {
     index: '01',
-    title: 'AI Customer Support',
-    description:
-      'Answer customers 24/7 on Messenger and Telegram, qualify intent, and route serious inquiries to your team in Myanmar and English.',
-    iconName: 'MessageSquare',
-    href: '#contact',
+    title: 'Business Automation',
+    problem:
+      'The same customer questions, handoffs, and records are still done by hand.',
+    outcome:
+      'We connect the tools you already use so routine replies and records move without someone copying them.',
   },
   {
     index: '02',
-    title: 'Workflow Automation',
-    description:
-      'Move leads from ads and inboxes into Sheets, CRM, and team alerts automatically so nothing is lost between channels.',
-    iconName: 'Workflow',
-    href: '#contact',
+    title: 'Web Development',
+    problem:
+      'The website, or the tools behind it, does not match how the business sells and operates.',
+    outcome:
+      'We design and build a site or web app that customers can use and your team can actually run.',
   },
   {
     index: '03',
-    title: 'Web Development',
-    description:
-      'Enrollment portals, admin dashboards, and internal tools shaped around how your business actually runs.',
-    iconName: 'Globe',
-    href: '#contact',
-  },
-  {
-    index: '04',
-    title: 'Mobile Applications',
-    description:
-      'Apps for customers and field staff when your workflow needs check-ins, tasks, or self-service beyond chat.',
-    iconName: 'Smartphone',
-    href: '#contact',
+    title: 'App Development',
+    problem:
+      'A job your staff or customers repeat still lives in chat threads and spreadsheets.',
+    outcome:
+      'We build a focused app for that job, on the phones and computers people already have.',
   },
 ];

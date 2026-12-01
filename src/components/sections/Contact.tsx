@@ -1,28 +1,25 @@
 'use client';
 
-import { useRef, useState, type FormEvent } from 'react';
-import { Mail, MapPin, Calendar, ArrowRight, CheckCircle } from 'lucide-react';
+import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { CheckCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
-import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import {
   TurnstileField,
   isTurnstileConfigured,
 } from '@/components/ui/TurnstileField';
 import { ConsultationCalendar } from '@/components/ui/ConsultationCalendar';
 import { parseConsultationSlotId } from '@/lib/consultation-slots';
+import { CONTACT_EMAIL, MESSENGER_URL } from '@/data/site';
 
-const BOOKING_URL = '#'; // Configurable booking URL
 const turnstileEnabled = isTurnstileConfigured();
 
 const serviceOptions = [
-  'AI Customer Support',
-  'Workflow Automation',
+  'Business Automation',
   'Web Development',
-  'Mobile Application',
-  'Multiple Services',
+  'App Development',
+  'Not sure yet',
 ];
 
 const budgetOptions = [
@@ -129,7 +126,7 @@ export function Contact() {
         }
         setSubmitError(
           payload?.error ??
-            'Something went wrong. Please try again or email clickops.chat@gmail.com directly.'
+            `Something went wrong. Please try again or email ${CONTACT_EMAIL} directly.`
         );
         setTurnstileToken(null);
         turnstileResetRef.current?.();
@@ -145,7 +142,7 @@ export function Contact() {
       setTurnstileToken(null);
     } catch {
       setSubmitError(
-        'Network error. Please check your connection or email clickops.chat@gmail.com directly.'
+        `Network error. Please check your connection or email ${CONTACT_EMAIL} directly.`
       );
       setTurnstileToken(null);
       turnstileResetRef.current?.();
@@ -154,12 +151,8 @@ export function Contact() {
     }
   };
 
-  const handleChange = (
-    field: keyof FormData,
-    value: string
-  ) => {
+  const handleChange = (field: keyof FormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    // Clear error on change
     if (errors[field]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -170,198 +163,164 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="overflow-x-clip py-16 sm:py-24 lg:py-36 bg-surface-secondary">
+    <section id="contact" className="fade-in border-t border-[#E3E6EE] bg-[#F7F8FA] py-20 sm:py-28 lg:py-36">
       <Container>
-        <div className="grid min-w-0 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-20">
-          {/* Left — Contact info */}
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
           <div className="min-w-0">
-            <SectionHeading
-              eyebrow="CONTACT US"
-              title="Tell Us About Your Business"
-              description="We'll come back with a rough scope, timeline, and price — within one business day."
-            />
+            <h2 className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[#26251E] sm:text-4xl">
+              Book a consultation
+            </h2>
+            <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-[#3f3d36]">
+              Tell us what you want to automate or build, and choose a 30-minute
+              time. We reply within one business day. Times are shown in Myanmar Time.
+            </p>
 
-            <div className="mt-10 space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-blue-light shrink-0">
-                  <Calendar className="h-5 w-5 text-brand-blue" />
-                </div>
-                <div>
-                  <p className="font-semibold text-text-primary mb-1">
-                    Free 30-minute consultation
-                  </p>
-                  <p className="text-sm text-text-secondary">
-                    Choose an open 30-minute time in the form. Times are shown in
-                    Myanmar Time.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-blue-light shrink-0">
-                  <Mail className="h-5 w-5 text-brand-blue" />
-                </div>
-                <div>
-                  <p className="font-semibold text-text-primary mb-1">Email</p>
+            <dl className="mt-10 space-y-6 text-sm">
+              <div>
+                <dt className="font-medium text-[#26251E]">Email</dt>
+                <dd className="mt-1">
                   <a
-                    href="mailto:clickops.chat@gmail.com"
-                    className="text-sm text-brand-blue hover:underline"
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="text-[#2E4A73] underline-offset-4 hover:underline"
                   >
-                    clickops.chat@gmail.com
+                    {CONTACT_EMAIL}
                   </a>
-                </div>
+                </dd>
               </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-brand-blue-light shrink-0">
-                  <MapPin className="h-5 w-5 text-brand-blue" />
-                </div>
-                <div>
-                  <p className="font-semibold text-text-primary mb-1">
-                    Location
-                  </p>
-                  <p className="text-sm text-text-secondary">
-                    Yangon, Myanmar · Bangkok, Thailand
-                  </p>
-                </div>
+              <div>
+                <dt className="font-medium text-[#26251E]">Messenger</dt>
+                <dd className="mt-1">
+                  <a
+                    href={MESSENGER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2E4A73] underline-offset-4 hover:underline"
+                  >
+                    Message on Messenger
+                  </a>
+                </dd>
               </div>
-            </div>
-
-            <div className="mt-8 sm:mt-10 rounded-xl border border-border bg-surface-secondary p-4 sm:p-5">
-              <p className="text-sm text-text-secondary">
-                Prefer to pick a time?{' '}
-                <a
-                  href={BOOKING_URL}
-                  className="text-brand-blue font-medium hover:underline"
-                >
-                  Use our full booking page
-                </a>{' '}
-                for a scheduled Google Meet consultation.
-              </p>
-            </div>
+              <div>
+                <dt className="font-medium text-[#26251E]">Location</dt>
+                <dd className="mt-1 text-[#3f3d36]">Yangon, Myanmar · Bangkok, Thailand</dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Right — Contact form */}
-          <ScrollReveal delay={0.12} y={28} className="min-w-0 w-full">
-            {isSuccess ? (
-              <div className="rounded-xl border border-border bg-white p-6 text-center sm:p-10">
-                <div className="flex justify-center mb-4">
-                  <div className="w-14 h-14 rounded-full bg-brand-blue-light flex items-center justify-center">
-                    <CheckCircle className="h-7 w-7 text-brand-blue" />
-                  </div>
-                </div>
-                <h3 className="text-xl font-semibold text-text-primary mb-2">
-                  Message sent
-                </h3>
-                <p className="text-sm text-text-secondary mb-4 max-w-sm mx-auto">
-                  Thanks — that time is reserved. We will reply to your email within one
-                  business day.
-                </p>
-                {confirmationNote ? (
-                  <p className="text-sm text-text-secondary mb-4 max-w-sm mx-auto">
-                    {confirmationNote}
-                  </p>
-                ) : null}
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    setIsSuccess(false);
-                    setSubmitError(null);
-                    setConfirmationNote(null);
-                    setTurnstileToken(null);
-                    turnstileResetRef.current?.();
-                    setFormData({
-                      name: '',
-                      email: '',
-                      company: '',
-                      phone: '',
-                      service: '',
-                      budget: '',
-                      consultationSlot: '',
-                      message: '',
-                    });
-                  }}
-                >
-                  Submit Another
-                </Button>
+          {isSuccess ? (
+            <div className="rounded-lg border border-[#E3E6EE] bg-white p-8 text-center sm:p-10">
+              <div className="mb-4 flex justify-center">
+                <CheckCircle className="h-8 w-8 text-[#2E4A73]" aria-hidden />
               </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="min-w-0 space-y-4 rounded-xl border border-border bg-white p-4 sm:space-y-5 sm:p-6 lg:p-8"
+              <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#26251E]">
+                Time reserved
+              </h3>
+              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#3f3d36]">
+                Thanks. We will reply to your email within one business day.
+              </p>
+              {confirmationNote ? (
+                <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#3f3d36]">
+                  {confirmationNote}
+                </p>
+              ) : null}
+              <Button
+                variant="secondary"
+                size="sm"
+                className="mt-6"
+                onClick={() => {
+                  setIsSuccess(false);
+                  setSubmitError(null);
+                  setConfirmationNote(null);
+                  setTurnstileToken(null);
+                  turnstileResetRef.current?.();
+                  setFormData({
+                    name: '',
+                    email: '',
+                    company: '',
+                    phone: '',
+                    service: '',
+                    budget: '',
+                    consultationSlot: '',
+                    message: '',
+                  });
+                }}
               >
-                {/* Name + Email row */}
-                <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5">
-                  <FormField
-                    label="Name"
-                    required
-                    error={errors.name}
-                  >
+                Submit another
+              </Button>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="min-w-0 space-y-5 rounded-lg border border-[#E3E6EE] bg-white p-5 sm:p-8"
+            >
+              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+                <FormField label="Name" required error={errors.name}>
+                  {(id) => (
                     <input
+                      id={id}
                       type="text"
+                      name="name"
+                      autoComplete="name"
                       value={formData.name}
                       onChange={(e) => handleChange('name', e.target.value)}
-                      placeholder="Your name"
                       className={inputClasses(errors.name)}
                     />
-                  </FormField>
-                  <FormField
-                    label="Email"
-                    required
-                    error={errors.email}
-                  >
+                  )}
+                </FormField>
+                <FormField label="Email" required error={errors.email}>
+                  {(id) => (
                     <input
+                      id={id}
                       type="email"
+                      name="email"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={(e) => handleChange('email', e.target.value)}
-                      placeholder="you@company.com"
                       className={inputClasses(errors.email)}
                     />
-                  </FormField>
-                </div>
+                  )}
+                </FormField>
+              </div>
 
-                {/* Company + Phone row */}
-                <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5">
-                  <FormField label="Company">
+              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+                <FormField label="Company" error={errors.company}>
+                  {(id) => (
                     <input
+                      id={id}
                       type="text"
+                      name="company"
+                      autoComplete="organization"
                       value={formData.company}
                       onChange={(e) => handleChange('company', e.target.value)}
-                      placeholder="Company name"
                       className={inputClasses()}
                     />
-                  </FormField>
-                  <FormField
-                    label="Phone"
-                    required
-                    error={errors.phone}
-                  >
+                  )}
+                </FormField>
+                <FormField label="Phone" required error={errors.phone}>
+                  {(id) => (
                     <input
+                      id={id}
                       type="tel"
+                      name="phone"
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={(e) => handleChange('phone', e.target.value)}
-                      placeholder="+95 9 XXX XXX XXX"
                       className={inputClasses(errors.phone)}
                     />
-                  </FormField>
-                </div>
+                  )}
+                </FormField>
+              </div>
 
-                {/* Service + Budget row */}
-                <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5">
-                  <FormField
-                    label="Service Type"
-                    required
-                    error={errors.service}
-                  >
+              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+                <FormField label="Service" required error={errors.service}>
+                  {(id) => (
                     <select
+                      id={id}
+                      name="service"
                       value={formData.service}
                       onChange={(e) => handleChange('service', e.target.value)}
-                      className={cn(
-                        inputClasses(errors.service),
-                        !formData.service && 'text-text-secondary'
-                      )}
+                      className={cn(inputClasses(errors.service), !formData.service && 'text-[#3f3d36]')}
                     >
                       <option value="">Select a service</option>
                       {serviceOptions.map((opt) => (
@@ -370,101 +329,85 @@ export function Contact() {
                         </option>
                       ))}
                     </select>
-                  </FormField>
-                  <FormField
-                    label="Budget Range"
-                    required
-                    error={errors.budget}
-                  >
+                  )}
+                </FormField>
+                <FormField label="Budget range" required error={errors.budget}>
+                  {(id) => (
                     <select
+                      id={id}
+                      name="budget"
                       value={formData.budget}
                       onChange={(e) => handleChange('budget', e.target.value)}
-                      className={cn(
-                        inputClasses(errors.budget),
-                        !formData.budget && 'text-text-secondary'
-                      )}
+                      className={cn(inputClasses(errors.budget), !formData.budget && 'text-[#3f3d36]')}
                     >
-                      <option value="">Select budget</option>
+                      <option value="">Select a budget</option>
                       {budgetOptions.map((opt) => (
                         <option key={opt} value={opt}>
                           {opt}
                         </option>
                       ))}
                     </select>
-                  </FormField>
-                </div>
+                  )}
+                </FormField>
+              </div>
 
-                <FormField
-                  label="Consultation time"
-                  required
-                  error={errors.consultationSlot}
-                >
+              <FormField label="Consultation time" required error={errors.consultationSlot}>
+                {() => (
                   <ConsultationCalendar
                     value={formData.consultationSlot}
                     onChange={(slotId) => handleChange('consultationSlot', slotId)}
                     reloadToken={slotReload}
                   />
-                </FormField>
+                )}
+              </FormField>
 
-                {/* Message */}
-                <FormField
-                  label="Message"
-                  required
-                  error={errors.message}
-                >
+              <FormField label="Message" required error={errors.message}>
+                {(id) => (
                   <textarea
+                    id={id}
+                    name="message"
                     value={formData.message}
                     onChange={(e) => handleChange('message', e.target.value)}
-                    placeholder="Tell us about your project, goals, and any specific requirements..."
                     rows={4}
-                    className={cn(inputClasses(errors.message), 'resize-none')}
+                    className={cn(inputClasses(errors.message), 'resize-y')}
                   />
-                </FormField>
+                )}
+              </FormField>
 
-                {turnstileEnabled ? (
-                  <div className="w-full max-w-full overflow-x-auto">
-                    <TurnstileField
-                      resetRef={turnstileResetRef}
-                      onToken={setTurnstileToken}
-                      onExpire={() => setTurnstileToken(null)}
-                      onError={() => {
-                        setTurnstileToken(null);
-                        setSubmitError(
-                          'Human verification failed to load. Please refresh and try again.'
-                        );
-                      }}
-                      className="mx-auto min-w-[300px] max-w-full sm:mx-0"
-                    />
-                  </div>
-                ) : null}
+              {turnstileEnabled ? (
+                <div className="w-full max-w-full overflow-x-auto">
+                  <TurnstileField
+                    resetRef={turnstileResetRef}
+                    onToken={setTurnstileToken}
+                    onExpire={() => setTurnstileToken(null)}
+                    onError={() => {
+                      setTurnstileToken(null);
+                      setSubmitError(
+                        'Human verification failed to load. Please refresh and try again.'
+                      );
+                    }}
+                    className="mx-auto min-w-[300px] max-w-full sm:mx-0"
+                  />
+                </div>
+              ) : null}
 
-                {submitError ? (
-                  <p
-                    className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2.5"
-                    role="alert"
-                  >
-                    {submitError}
-                  </p>
-                ) : null}
-
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                  loading={isSubmitting}
-                  disabled={isSubmitting}
+              {submitError ? (
+                <p
+                  className="rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
+                  role="alert"
                 >
-                  Book My Free Strategy Call
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-
-                <p className="text-xs text-text-secondary text-center">
-                  By submitting, you agree to be contacted about your inquiry.
+                  {submitError}
                 </p>
-              </form>
-            )}
-          </ScrollReveal>
+              ) : null}
+
+              <Button type="submit" size="lg" className="w-full" loading={isSubmitting} disabled={isSubmitting}>
+                Book a consultation
+              </Button>
+              <p className="text-center text-xs leading-relaxed text-[#3f3d36]">
+                By submitting, you agree to be contacted about your inquiry.
+              </p>
+            </form>
+          )}
         </div>
       </Container>
     </section>
@@ -480,26 +423,31 @@ function FormField({
   label: string;
   required?: boolean;
   error?: string;
-  children: React.ReactNode;
+  children: (id: string) => ReactNode;
 }) {
+  const id = useId();
+  const errorId = `${id}-error`;
+
   return (
     <div className="min-w-0">
-      <label className="block text-sm font-medium text-text-primary mb-1.5">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-[#26251E]">
         {label}
-        {required && <span className="text-red-500 ml-0.5">*</span>}
+        {required ? <span className="text-red-600"> *</span> : null}
       </label>
-      {children}
-      {error && (
-        <p className="mt-1 text-xs text-red-500">{error}</p>
-      )}
+      {children(id)}
+      {error ? (
+        <p id={errorId} className="mt-1.5 text-xs text-red-600">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }
 
 function inputClasses(error?: string) {
   return cn(
-    'w-full max-w-full rounded-lg border bg-white px-3.5 py-2.5 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors sm:text-sm',
-    'focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue',
-    error ? 'border-red-300' : 'border-border hover:border-text-secondary/30'
+    'w-full max-w-full rounded-md border bg-white px-3.5 py-2.5 text-base text-[#26251E] transition-colors sm:text-sm',
+    'focus:border-[#2E4A73] focus:outline-none focus:ring-2 focus:ring-[#2E4A73]/20',
+    error ? 'border-red-400' : 'border-[#D5DBE6] hover:border-[#2E4A73]/40'
   );
 }
