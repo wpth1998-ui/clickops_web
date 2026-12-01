@@ -1,86 +1,35 @@
-'use client';
-
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import {
-  MessageSquare,
-  Workflow,
-  Globe,
-  Smartphone,
-  ArrowRight,
-} from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { services } from '@/data/services';
-import type { ElementType } from 'react';
-
-const iconMap: Record<string, ElementType> = {
-  MessageSquare,
-  Workflow,
-  Globe,
-  Smartphone,
-};
 
 export function Services() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.1 });
-
   return (
-    <section id="services" className="py-28 lg:py-36" ref={ref}>
+    <section id="services" className="fade-in border-t border-[#E3E6EE] bg-white py-20 sm:py-28 lg:py-36">
       <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <SectionHeading
-            eyebrow="OUR SERVICES"
-            title="What We Build"
-          />
-        </motion.div>
-
-        <div className="mt-16 grid md:grid-cols-2 gap-0">
-          {services.map((service, index) => {
-            const Icon = iconMap[service.iconName] || Globe;
-            return (
-              <motion.div
-                key={service.index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`group p-8 lg:p-10 ${
-                  index >= 2 ? 'border-t border-border' : ''
-                } ${index % 2 === 1 ? 'md:border-l md:border-border' : ''} ${
-                  index < 2 && index % 2 === 1
-                    ? ''
-                    : ''
-                }`}
-              >
-                <span className="text-5xl font-bold text-border/70 leading-none block mb-6">
-                  {service.index}
-                </span>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-brand-blue-light">
-                    <Icon className="h-[18px] w-[18px] text-brand-blue" />
-                  </div>
-                  <h3 className="text-card-heading text-text-primary">
-                    {service.title}
-                  </h3>
-                </div>
-                <p className="text-body mb-6 max-w-md">
-                  {service.description}
-                </p>
-                <a
-                  href={service.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-blue hover:underline underline-offset-4 transition-all group-hover:gap-2.5"
-                >
-                  Explore service
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </motion.div>
-            );
-          })}
+        <div className="max-w-2xl">
+          <h2 className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[#26251E] sm:text-4xl">
+            Three practices
+          </h2>
+          <p className="mt-4 text-pretty text-base leading-relaxed text-[#3f3d36] sm:text-lg">
+            Each one starts from a problem and ends with something your team can run.
+          </p>
         </div>
+
+        <ol className="mt-14 grid list-none gap-12 p-0 sm:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-16">
+          {services.map((service) => (
+            <li key={service.index} className="min-w-0">
+              <p className="text-sm font-medium tracking-[-0.01em] text-[#2E4A73]">
+                {service.index}
+              </p>
+              <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-[#26251E]">
+                {service.title}
+              </h3>
+              <p className="mt-4 text-sm font-medium text-[#26251E]">The problem</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#3f3d36]">{service.problem}</p>
+              <p className="mt-4 text-sm font-medium text-[#26251E]">The outcome</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#3f3d36]">{service.outcome}</p>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   );

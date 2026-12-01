@@ -1,35 +1,28 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
-import { navItems, products } from '@/data/navigation';
+import { navLinks } from '@/data/site';
 import { cn } from '@/lib/utils';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const canPortal = useSyncExternalStore(
     () => () => {},
     () => true,
     () => false
   );
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const closeMobile = useCallback(() => {
-    setMobileOpen(false);
-    setMobileProductsOpen(false);
-  }, []);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => setScrolled(window.scrollY > 8);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -43,152 +36,58 @@ export function Navbar() {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeMobile();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMobile();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [closeMobile, mobileOpen]);
 
-  const handleDropdownEnter = useCallback(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setDropdownOpen(true);
-  }, []);
-
-  const handleDropdownLeave = useCallback(() => {
-    timeoutRef.current = setTimeout(() => setDropdownOpen(false), 150);
-  }, []);
-
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape' && dropdownOpen) {
-        setDropdownOpen(false);
-      }
-    },
-    [dropdownOpen]
-  );
-
-  const desktopLinks = (
-    <>
-      {navItems.map((item) => {
-        if (item.label === 'Products') {
-          return (
-            <div
-              key={item.label}
-              ref={dropdownRef}
-              className="relative inline-flex shrink-0"
-              onMouseEnter={handleDropdownEnter}
-              onMouseLeave={handleDropdownLeave}
-              onKeyDown={handleKeyDown}
-            >
-              <button
-                type="button"
-                className="nav-btn shrink-0"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                aria-expanded={dropdownOpen}
-                aria-haspopup="true"
-              >
-                {item.label}
-                <ChevronDown
-                  className={cn(
-                    'h-3.5 w-3.5 opacity-60 transition-transform duration-200',
-                    dropdownOpen && 'rotate-180'
-                  )}
-                />
-              </button>
-
-              <AnimatePresence>
-                {dropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute top-full left-1/2 z-50 mt-1 w-72 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-xl border border-border bg-surface p-1.5 shadow-lg"
-                  >
-                    {products.map((product) => (
-                      <a
-                        key={product.name}
-                        href={product.href}
-                        {...(product.href.startsWith('http')
-                          ? {
-                              target: '_blank',
-                              rel: 'noopener noreferrer',
-                            }
-                          : {})}
-                        className="block rounded-lg px-3 py-2.5 transition-colors hover:bg-surface-secondary"
-                        onClick={() => setDropdownOpen(false)}
-                      >
-                        <p className="site-chrome-text text-theme-text">
-                          {product.name}
-                        </p>
-                        <p className="type-xs text-theme-text-sec mt-0.5 leading-snug font-normal">
-                          {product.description}
-                        </p>
-                      </a>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        }
-
-        return (
-          <a key={item.label} href={item.href} className="nav-btn shrink-0">
-            {item.label}
-          </a>
-        );
-      })}
-    </>
-  );
-
   return (
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] motion-micro',
+          'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200',
           scrolled
-            ? 'bg-surface/95 backdrop-blur-md border-b border-border shadow-soft'
-            : 'bg-surface/90 backdrop-blur-sm border-b border-border/60'
+            ? 'border-[#E3E6EE] bg-white/95 backdrop-blur-md'
+            : 'border-transparent bg-white/80 backdrop-blur-sm'
         )}
       >
-        <Container className="max-w-full">
+        <Container>
           <nav
-            className="grid h-14 min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 font-sans sm:h-[52px] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-4"
-            role="navigation"
-            aria-label="Main navigation"
+            className="flex h-16 items-center justify-between gap-3 sm:h-[4.25rem]"
+            aria-label="Main"
           >
-            <a
-              href="#"
-              className="col-start-1 row-start-1 min-w-0 max-w-[calc(100%-3rem)] shrink-0 justify-self-start"
-              aria-label="ClickOps home"
-            >
+            <a href="#top" className="min-w-0 shrink" aria-label="ClickOps home">
               <Logo priority />
             </a>
 
-            <div className="col-start-2 row-start-1 hidden min-w-0 items-center justify-center justify-self-center gap-x-0.5 lg:col-start-2 lg:flex lg:flex-wrap">
-              {desktopLinks}
+            <div className="hidden items-center gap-8 md:flex">
+              {navLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm text-[#3f3d36] transition-colors duration-200 hover:text-[#26251E]"
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
 
-            <div className="col-start-2 row-start-1 flex items-center justify-end justify-self-end gap-2 lg:col-start-3">
-              <Button
-                variant="primary"
-                size="sm"
-                href="#contact"
-                className="hidden lg:inline-flex"
-              >
-                Book a call
+            <div className="flex items-center gap-2">
+              <Button href="#contact" size="sm" className="px-3 sm:px-3.5">
+                Book a consultation
               </Button>
-
-              <IconButton
-                className="lg:hidden"
-                open={mobileOpen}
-                onToggle={() => {
-                  if (mobileOpen) closeMobile();
-                  else setMobileOpen(true);
-                }}
-              />
+              <button
+                type="button"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#26251E] hover:bg-[#EEF1F6] md:hidden"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-site-menu"
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                onClick={() => setMobileOpen((open) => !open)}
+              >
+                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
             </div>
           </nav>
         </Container>
@@ -196,172 +95,68 @@ export function Navbar() {
 
       {canPortal
         ? createPortal(
-            <AnimatePresence>
-              {mobileOpen ? (
-                <>
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="fixed inset-0 z-[80] bg-black/30 backdrop-blur-[2px] lg:hidden"
-                    onClick={() => closeMobile()}
-                    aria-hidden
-                  />
-
-                  <motion.div
-                    initial={{ x: '100%' }}
-                    animate={{ x: 0 }}
-                    exit={{ x: '100%' }}
-                    transition={{ type: 'spring', damping: 32, stiffness: 320 }}
-                    id="mobile-site-menu"
-                    className="fixed inset-y-0 right-0 z-[90] flex w-full max-w-none flex-col bg-surface shadow-2xl sm:w-[min(100%,20rem)] lg:hidden"
-                    style={{ height: '100dvh', maxHeight: '100dvh' }}
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Site menu"
+            <div
+              className={cn(
+                'fixed inset-0 z-[80] md:hidden',
+                mobileOpen ? 'visible' : 'invisible'
+              )}
+              {...(!mobileOpen ? { inert: true } : {})}
+            >
+              <button
+                type="button"
+                className={cn(
+                  'absolute inset-0 bg-[#0B1120]/30 transition-opacity duration-200',
+                  mobileOpen ? 'opacity-100' : 'opacity-0'
+                )}
+                aria-label="Close menu"
+                tabIndex={mobileOpen ? 0 : -1}
+                onClick={closeMobile}
+              />
+              <div
+                id="mobile-site-menu"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Site menu"
+                className={cn(
+                  'absolute inset-y-0 right-0 flex w-[min(100%,20rem)] flex-col bg-white shadow-xl transition-opacity duration-200',
+                  mobileOpen ? 'opacity-100' : 'opacity-0'
+                )}
+                hidden={!mobileOpen}
+              >
+                <div className="flex h-16 items-center justify-between border-b border-[#E3E6EE] px-4">
+                  <Logo />
+                  <button
+                    type="button"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-[#EEF1F6]"
+                    aria-label="Close menu"
+                    onClick={closeMobile}
                   >
-                    <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4 sm:px-5">
-                      <Logo />
-                      <button
-                        type="button"
-                        onClick={() => closeMobile()}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-text-primary hover:bg-surface-secondary"
-                        aria-label="Close menu"
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+                <ul className="flex flex-1 flex-col gap-1 px-3 py-4">
+                  {navLinks.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        className="flex min-h-11 items-center rounded-md px-3 text-base text-[#26251E] hover:bg-[#EEF1F6]"
+                        onClick={closeMobile}
                       >
-                        <X className="h-5 w-5" />
-                      </button>
-                    </div>
-
-                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4">
-                      <ul className="m-0 list-none space-y-1 p-0">
-                        {navItems.map((item) => {
-                          if (item.label === 'Products') {
-                            return (
-                              <li key={item.label}>
-                                <button
-                                  type="button"
-                                  className={mobileNavItemClass}
-                                  onClick={() =>
-                                    setMobileProductsOpen(!mobileProductsOpen)
-                                  }
-                                  aria-expanded={mobileProductsOpen}
-                                >
-                                  <span>{item.label}</span>
-                                  <ChevronDown
-                                    className={cn(
-                                      'h-4 w-4 shrink-0 opacity-60 transition-transform duration-200',
-                                      mobileProductsOpen && 'rotate-180'
-                                    )}
-                                  />
-                                </button>
-                                <AnimatePresence initial={false}>
-                                  {mobileProductsOpen ? (
-                                    <motion.ul
-                                      initial={{ height: 0, opacity: 0 }}
-                                      animate={{ height: 'auto', opacity: 1 }}
-                                      exit={{ height: 0, opacity: 0 }}
-                                      transition={{ duration: 0.2 }}
-                                      className="m-0 list-none overflow-hidden p-0"
-                                    >
-                                      {products.map((product) => (
-                                        <li key={product.name}>
-                                          <a
-                                            href={product.href}
-                                            {...(product.href.startsWith('http')
-                                              ? {
-                                                  target: '_blank',
-                                                  rel: 'noopener noreferrer',
-                                                }
-                                              : {})}
-                                            className={mobileNavSubItemClass}
-                                            onClick={() => closeMobile()}
-                                          >
-                                            {product.name}
-                                          </a>
-                                        </li>
-                                      ))}
-                                    </motion.ul>
-                                  ) : null}
-                                </AnimatePresence>
-                              </li>
-                            );
-                          }
-
-                          return (
-                            <li key={item.label}>
-                              <a
-                                href={item.href}
-                                className={mobileNavLinkClass}
-                                onClick={() => closeMobile()}
-                              >
-                                {item.label}
-                              </a>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-
-                    <div
-                      className="shrink-0 border-t border-border px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] [&_a]:w-full [&_a]:justify-center"
-                      onClick={() => closeMobile()}
-                    >
-                      <Button variant="primary" size="md" href="#contact">
-                        Book a call
-                      </Button>
-                    </div>
-                  </motion.div>
-                </>
-              ) : null}
-            </AnimatePresence>,
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="border-t border-[#E3E6EE] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                  <Button href="#contact" className="w-full" onClick={closeMobile}>
+                    Book a consultation
+                  </Button>
+                </div>
+              </div>
+            </div>,
             document.body
           )
         : null}
     </>
-  );
-}
-
-const mobileNavItemClass = cn(
-  'flex w-full min-h-11 items-center justify-between gap-2 rounded-lg px-3 py-2.5',
-  'text-base font-medium text-text-primary transition-colors',
-  'hover:bg-surface-secondary active:bg-surface-secondary'
-);
-
-const mobileNavLinkClass = cn(
-  mobileNavItemClass,
-  'text-left whitespace-normal'
-);
-
-const mobileNavSubItemClass = cn(
-  'flex min-h-10 w-full items-center rounded-lg py-2 pl-6 pr-3',
-  'text-sm text-text-secondary transition-colors',
-  'hover:bg-surface-secondary hover:text-text-primary'
-);
-
-function IconButton({
-  className,
-  open,
-  onToggle,
-}: {
-  className?: string;
-  open: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className={cn(
-        'inline-flex h-10 w-10 items-center justify-center rounded-lg text-text-primary shrink-0',
-        'hover:bg-surface-secondary active:bg-surface-secondary',
-        className
-      )}
-      onClick={onToggle}
-      aria-expanded={open}
-      aria-controls="mobile-site-menu"
-      aria-label={open ? 'Close menu' : 'Open menu'}
-    >
-      {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-    </button>
   );
 }

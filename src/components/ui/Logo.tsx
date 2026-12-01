@@ -1,37 +1,42 @@
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
-const LOGO = {
-  src: '/brand/clickops-logo.png',
-  width: 861,
-  height: 226,
-} as const;
-
 type LogoProps = {
   className?: string;
-  /** Light pill behind logo on dark backgrounds (e.g. footer). */
+  /** Light chip behind the mark on a dark surface. */
   onDark?: boolean;
   priority?: boolean;
 };
 
+/**
+ * Official mark (public/brand/clickops-mark.png) with an Inter wordmark:
+ * Click semibold, Ops regular, tracking -0.02em, color #26251E.
+ */
 export function Logo({ className, onDark = false, priority = false }: LogoProps) {
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center',
-        onDark && 'rounded-md bg-[#f7f7f4] px-2 py-1'
+        'inline-flex items-center gap-2',
+        onDark && 'rounded-md bg-white px-2 py-1',
+        className
       )}
     >
       <Image
-        src={LOGO.src}
-        alt="ClickOps"
-        width={LOGO.width}
-        height={LOGO.height}
+        src="/brand/clickops-mark.png"
+        alt=""
+        width={499}
+        height={458}
         priority={priority}
-        quality={90}
-        sizes="(max-width: 640px) 112px, 128px"
-        className={cn('h-6 w-auto max-w-[7rem] object-contain object-left sm:h-7 sm:max-w-[8.5rem]', className)}
+        sizes="32px"
+        className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
       />
+      <span
+        className="text-[1.05rem] leading-none tracking-[-0.02em] text-[#26251E] sm:text-[1.15rem]"
+        aria-hidden="true"
+      >
+        <span className="font-semibold">Click</span>
+        <span className="font-normal">Ops</span>
+      </span>
     </span>
   );
 }
