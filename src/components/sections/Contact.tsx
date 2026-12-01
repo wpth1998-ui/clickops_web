@@ -66,6 +66,8 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [confirmationNote, setConfirmationNote] = useState<string | null>(null);
+  const [slotReload, setSlotReload] = useState(0);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const turnstileResetRef = useRef<(() => void) | null>(null);
 
@@ -114,9 +116,17 @@ export function Contact() {
         }),
       });
 
-      const payload = (await res.json().catch(() => null)) as { error?: string } | null;
+      const payload = (await res.json().catch(() => null)) as {
+        error?: string;
+        code?: string;
+        confirmationEmail?: string;
+      } | null;
 
       if (!res.ok) {
+        if (res.status === 409 || payload?.code === 'slot_unavailable') {
+          setSlotReload((current) => current + 1);
+          handleChange('consultationSlot', '');
+        }
         setSubmitError(
           payload?.error ??
             'Something went wrong. Please try again or email clickops.chat@gmail.com directly.'
@@ -126,6 +136,11 @@ export function Contact() {
         return;
       }
 
+      setConfirmationNote(
+        payload?.confirmationEmail === 'failed'
+          ? 'We could not send a confirmation email. Your time is still reserved.'
+          : null
+      );
       setIsSuccess(true);
       setTurnstileToken(null);
     } catch {
@@ -175,17 +190,10 @@ export function Contact() {
                   <p className="font-semibold text-text-primary mb-1">
                     Free 30-minute consultation
                   </p>
-                  <ul className="m-0 list-none space-y-1 p-0 text-sm text-text-secondary">
-                    <li>
-                      <span className="font-medium text-text-primary">Sat–Sun:</span>{' '}
-                      10:00 AM–3:00 PM & 8:00–10:00 PM MMT
-                    </li>
-                    <li>
-                      <span className="font-medium text-text-primary">Weekdays:</span>{' '}
-                      8:30–9:30 PM MMT
-                    </li>
-                    <li className="pt-0.5">Pick a 30-minute slot in the form.</li>
-                  </ul>
+                  <p className="text-sm text-text-secondary">
+                    Choose an open 30-minute time in the form. Times are shown in
+                    Myanmar Time.
+                  </p>
                 </div>
               </div>
 
@@ -246,15 +254,21 @@ export function Contact() {
                   Message sent
                 </h3>
                 <p className="text-sm text-text-secondary mb-4 max-w-sm mx-auto">
-                  Thanks — we got your inquiry and will reply to your email within one
+                  Thanks — that time is reserved. We will reply to your email within one
                   business day.
                 </p>
+                {confirmationNote ? (
+                  <p className="text-sm text-text-secondary mb-4 max-w-sm mx-auto">
+                    {confirmationNote}
+                  </p>
+                ) : null}
                 <Button
                   variant="secondary"
                   size="sm"
                   onClick={() => {
                     setIsSuccess(false);
                     setSubmitError(null);
+                    setConfirmationNote(null);
                     setTurnstileToken(null);
                     turnstileResetRef.current?.();
                     setFormData({
@@ -388,6 +402,7 @@ export function Contact() {
                   <ConsultationCalendar
                     value={formData.consultationSlot}
                     onChange={(slotId) => handleChange('consultationSlot', slotId)}
+                    reloadToken={slotReload}
                   />
                 </FormField>
 

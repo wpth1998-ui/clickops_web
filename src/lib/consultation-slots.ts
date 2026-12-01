@@ -1,6 +1,6 @@
 export const YANGON_TZ = 'Asia/Yangon';
 
-const SESSION_MINUTES = 30;
+export const SESSION_MINUTES = 30;
 
 function pad2(n: number) {
   return String(n).padStart(2, '0');
@@ -74,8 +74,60 @@ export function parseConsultationSlotId(id: string): {
   const ymd = match[1];
   const h = Number(match[2]);
   const m = Number(match[3]);
-  if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
+  if (!Number.isInteger(h) || !Number.isInteger(m)) return null;
+  if (h < 0 || h > 23 || (m !== 0 && m !== 30)) return null;
   return { ymd, h, m };
+}
+
+const WEEKDAY_INDEX: Record<string, number> = {
+  Sun: 0,
+  Mon: 1,
+  Tue: 2,
+  Wed: 3,
+  Thu: 4,
+  Fri: 5,
+  Sat: 6,
+};
+
+/** 0 = Sunday … 6 = Saturday, matching Postgres `extract(dow)`. */
+export function yangonWeekdayIndex(ymd: string): number {
+  const short = yangonWeekdayShort(ymd);
+  const index = WEEKDAY_INDEX[short];
+  return index ?? 0;
+}
+
+export function addDaysYmd(ymd: string, days: number): string {
+  const cursor = new Date(`${ymd}T12:00:00+06:30`);
+  return yangonDateKey(new Date(cursor.getTime() + days * 24 * 60 * 60 * 1000));
+}
+
+export function slotIdFromInstant(instant: Date): string | null {
+  if (Number.isNaN(instant.getTime())) return null;
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: YANGON_TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(instant);
+  const pick = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? '';
+  let hour = Number(pick('hour'));
+  if (hour === 24) hour = 0;
+  const minute = Number(pick('minute'));
+  const ymd = `${pick('year')}-${pick('month')}-${pick('day')}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
+  if (!Number.isInteger(hour) || !Number.isInteger(minute)) return null;
+  return consultationSlotId(ymd, hour, minute);
+}
+
+export function formatMinuteOfDay(mins: number): string {
+  if (mins === 1440) return '12:00 AM (next day)';
+  const hour = Math.floor(mins / 60);
+  const minute = mins % 60;
+  return formatSlotTimeMmt(hour, minute);
 }
 
 export function formatSlotTimeMmt(h: number, m: number): string {
