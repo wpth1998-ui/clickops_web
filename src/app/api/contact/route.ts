@@ -1,16 +1,22 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
 import {
   CONTACT_TO_EMAIL,
   formatContactEmailHtml,
   formatContactEmailText,
+  formatVisitorConfirmationHtml,
+  formatVisitorConfirmationText,
+  shouldSendVisitorConfirmation,
   validateContactPayload,
 } from '@/lib/contact';
+import { bookConsultationSlot } from '@/lib/consultation-store';
+import { StoreError } from '@/lib/supabase-admin';
+import { storeErrorResponse } from '@/lib/store-http';
 import {
   getClientIp,
   pickTurnstileToken,
   verifyTurnstileToken,
 } from '@/lib/turnstile';
+import { Resend } from 'resend';
+import { jsonNoStore } from '@/lib/admin-guard';
 
 function getResendClient() {
   const key = process.env.RESEND_API_KEY?.trim();
@@ -22,12 +28,12 @@ export async function POST(request: Request) {
   try {
     json = await request.json();
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
+    return jsonNoStore({ error: 'Invalid JSON' }, 400);
   }
 
   const parsed = validateContactPayload(json);
   if (!parsed.ok) {
-    return NextResponse.json({ error: parsed.message }, { status: 400 });
+    return jsonNoStore({ error: parsed.message }, 400);
   }
 
   const turnstile = await verifyTurnstileToken(
@@ -35,44 +41,77 @@ export async function POST(request: Request) {
     getClientIp(request)
   );
   if (!turnstile.ok) {
-    return NextResponse.json({ error: turnstile.message }, { status: 400 });
+    return jsonNoStore({ error: turnstile.message }, 400);
   }
-
-  const { data } = parsed;
-  const to = process.env.CONTACT_TO_EMAIL?.trim() || CONTACT_TO_EMAIL;
-  const from =
-    process.env.RESEND_FROM_EMAIL?.trim() || 'ClickOps Website <onboarding@resend.dev>';
 
   const resend = getResendClient();
   if (!resend) {
     console.error('[contact] RESEND_API_KEY is not set');
-    return NextResponse.json(
+    return jsonNoStore(
       {
         error:
           'Contact form is not configured yet. Please set RESEND_API_KEY on the server.',
       },
-      { status: 503 }
+      503
     );
   }
 
-  const subject = `ClickOps inquiry — ${data.name}${data.company ? ` (${data.company})` : ''}`;
-
-  const { error } = await resend.emails.send({
-    from,
-    to: [to],
-    replyTo: data.email,
-    subject,
-    text: formatContactEmailText(data),
-    html: formatContactEmailHtml(data),
-  });
-
-  if (error) {
-    console.error('[contact] Resend error:', error);
-    return NextResponse.json(
-      { error: 'Could not send your message. Please try again or email us directly.' },
-      { status: 502 }
-    );
+  const { data } = parsed;
+  let createdAt: string;
+  try {
+    const booked = await bookConsultationSlot(data);
+    createdAt = booked.createdAt;
+  } catch (err) {
+    if (err instanceof StoreError) {
+      console.error('[contact] booking failed', err.code);
+    }
+    return storeErrorResponse(err, 'public');
   }
 
-  return NextResponse.json({ ok: true });
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || CONTACT_TO_EMAIL;
+  const from =
+    process.env.RESEND_FROM_EMAIL?.trim() || 'ClickOps Website <onboarding@resend.dev>';
+  const received = new Date(createdAt);
+  const subject = `ClickOps consultation — ${data.name}${data.company ? ` (${data.company})` : ''}`;
+
+  try {
+    const { error } = await resend.emails.send({
+      from,
+      to: [to],
+      replyTo: data.email,
+      subject,
+      text: formatContactEmailText(data, received),
+      html: formatContactEmailHtml(data, received),
+    });
+    if (error) {
+      console.error('[contact] owner notification failed', error.name);
+    }
+  } catch (err) {
+    console.error('[contact] owner notification threw', err instanceof Error ? err.name : 'error');
+  }
+
+  let confirmationEmail: 'sent' | 'skipped' | 'failed' = 'skipped';
+  if (shouldSendVisitorConfirmation()) {
+    try {
+      const confirmation = await resend.emails.send({
+        from,
+        to: [data.email],
+        replyTo: to,
+        subject: 'Your ClickOps consultation is reserved',
+        text: formatVisitorConfirmationText(data),
+        html: formatVisitorConfirmationHtml(data),
+      });
+      if (confirmation.error) {
+        console.error('[contact] visitor confirmation failed', confirmation.error.name);
+        confirmationEmail = 'failed';
+      } else {
+        confirmationEmail = 'sent';
+      }
+    } catch (err) {
+      console.error('[contact] visitor confirmation threw', err instanceof Error ? err.name : 'error');
+      confirmationEmail = 'failed';
+    }
+  }
+
+  return jsonNoStore({ ok: true, confirmationEmail });
 }

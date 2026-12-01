@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { cn } from '@/lib/utils';
 import {
-  consultationSlotId,
   formatDayButtonLabel,
   formatSlotTimeMmt,
   isSlotInPast,
-  slotStartsForYmd,
+  parseConsultationSlotId,
   upcomingYmdDays,
   yangonDateKey,
 } from '@/lib/consultation-slots';
@@ -15,53 +14,101 @@ import {
 type ConsultationCalendarProps = {
   value: string;
   onChange: (slotId: string) => void;
-  error?: string;
+  reloadToken?: number;
 };
+
+type LoadState = 'loading' | 'ready' | 'error';
+
+function useHydrated() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+}
 
 export function ConsultationCalendar({
   value,
   onChange,
-  error,
+  reloadToken = 0,
 }: ConsultationCalendarProps) {
-  const [mounted, setMounted] = useState(false);
-  const [days, setDays] = useState<string[]>([]);
-  const [selectedYmd, setSelectedYmd] = useState(() => {
-    if (value) {
-      const ymd = value.slice(0, 10);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd;
-    }
-    return '';
+  const mounted = useHydrated();
+  const [slotIds, setSlotIds] = useState<string[]>([]);
+  const [loadState, setLoadState] = useState<LoadState>('loading');
+  const [seenToken, setSeenToken] = useState(reloadToken);
+  const [pickedYmd, setPickedYmd] = useState<string | null>(null);
+
+  if (seenToken !== reloadToken) {
+    setSeenToken(reloadToken);
+    setSlotIds([]);
+    setLoadState('loading');
+  }
+
+  const days = mounted ? upcomingYmdDays(42) : [];
+  const today = mounted ? yangonDateKey(new Date()) : '';
+  const valueYmd = /^\d{4}-\d{2}-\d{2}$/.test(value.slice(0, 10)) ? value.slice(0, 10) : '';
+  const valueRef = useRef(value);
+  const onChangeRef = useRef(onChange);
+
+  useEffect(() => {
+    valueRef.current = value;
+    onChangeRef.current = onChange;
   });
 
   useEffect(() => {
-    const todayYmd = yangonDateKey(new Date());
-    setDays(upcomingYmdDays(42));
-    setSelectedYmd((current) => {
-      if (current) return current;
-      if (value) {
-        const ymd = value.slice(0, 10);
-        if (/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd;
-      }
-      return todayYmd;
-    });
-    setMounted(true);
-  }, [value]);
+    if (!mounted) return;
+    const controller = new AbortController();
 
-  const availableSlots = useMemo(() => {
-    if (!mounted || !selectedYmd) return [];
-    return slotStartsForYmd(selectedYmd).filter(
-      ({ h, m }) => !isSlotInPast(selectedYmd, h, m)
-    );
-  }, [mounted, selectedYmd]);
+    fetch('/api/consultation-slots', { signal: controller.signal, cache: 'no-store' })
+      .then(async (res) => {
+        if (!res.ok) throw new Error('unavailable');
+        const payload = (await res.json()) as { slots?: unknown };
+        const slots = Array.isArray(payload.slots)
+          ? payload.slots.filter((slot): slot is string => typeof slot === 'string')
+          : [];
+        setSlotIds(slots);
+        setLoadState('ready');
+        if (valueRef.current && !slots.includes(valueRef.current)) {
+          onChangeRef.current('');
+        }
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setSlotIds([]);
+        setLoadState('error');
+      });
+
+    return () => controller.abort();
+  }, [mounted, reloadToken]);
+
+  const slotsByDay = useMemo(() => {
+    const map = new Map<string, { id: string; h: number; m: number }[]>();
+    for (const id of slotIds) {
+      const parsed = parseConsultationSlotId(id);
+      if (!parsed || isSlotInPast(parsed.ymd, parsed.h, parsed.m)) continue;
+      const list = map.get(parsed.ymd) ?? [];
+      list.push({ id, h: parsed.h, m: parsed.m });
+      map.set(parsed.ymd, list);
+    }
+    return map;
+  }, [slotIds]);
+
+  let selectedYmd = pickedYmd || valueYmd || today;
+  if (mounted && loadState === 'ready' && !value && (slotsByDay.get(selectedYmd)?.length ?? 0) === 0) {
+    const first = days.find((day) => (slotsByDay.get(day)?.length ?? 0) > 0);
+    if (first) selectedYmd = first;
+  }
+
+  const availableSlots = slotsByDay.get(selectedYmd) ?? [];
 
   const handleDaySelect = (ymd: string) => {
-    setSelectedYmd(ymd);
+    setPickedYmd(ymd);
     if (value && !value.startsWith(ymd)) {
       onChange('');
     }
   };
 
-  if (!mounted) {
+  if (!mounted || loadState === 'loading') {
     return (
       <div className="space-y-3" aria-busy="true">
         <p className="text-xs text-text-secondary">
@@ -71,6 +118,15 @@ export function ConsultationCalendar({
         <div className="h-24 animate-pulse rounded-lg border border-border bg-surface-secondary/50" />
         <div className="h-20 animate-pulse rounded-lg border border-border bg-surface-secondary/30" />
       </div>
+    );
+  }
+
+  if (loadState === 'error') {
+    return (
+      <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-text-secondary">
+        Open times could not be loaded. Refresh the page, or email us and we will
+        find a time.
+      </p>
     );
   }
 
@@ -85,21 +141,17 @@ export function ConsultationCalendar({
       </div>
 
       <div className="min-w-0 rounded-lg border border-border bg-surface-secondary/50 p-2">
-        <div
-          className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 snap-x snap-mandatory touch-pan-x [-webkit-overflow-scrolling:touch]"
-        >
+        <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 snap-x snap-mandatory touch-pan-x [-webkit-overflow-scrolling:touch]">
           {days.map((ymd) => {
             const { weekday, dayNum, month } = formatDayButtonLabel(ymd);
             const selected = ymd === selectedYmd;
-            const hasFutureSlot = slotStartsForYmd(ymd).some(
-              ({ h, m }) => !isSlotInPast(ymd, h, m)
-            );
+            const hasSlot = (slotsByDay.get(ymd)?.length ?? 0) > 0;
 
             return (
               <button
                 key={ymd}
                 type="button"
-                disabled={!hasFutureSlot}
+                disabled={!hasSlot}
                 onClick={() => handleDaySelect(ymd)}
                 className={cn(
                   'flex min-h-[3.25rem] min-w-[3.6rem] sm:min-w-[4.25rem] shrink-0 snap-center flex-col items-center justify-center rounded-lg border px-2 py-2 text-center transition-colors',
@@ -107,7 +159,7 @@ export function ConsultationCalendar({
                   selected
                     ? 'border-brand-blue bg-brand-blue-light text-brand-blue'
                     : 'border-transparent bg-white hover:border-border',
-                  !hasFutureSlot && 'cursor-not-allowed opacity-40'
+                  !hasSlot && 'cursor-not-allowed opacity-40'
                 )}
               >
                 <span className="text-[10px] uppercase tracking-wide text-text-secondary">
@@ -131,11 +183,10 @@ export function ConsultationCalendar({
           </p>
         ) : (
           <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2">
-            {availableSlots.map(({ h, m }) => {
-              const id = consultationSlotId(selectedYmd, h, m);
+            {availableSlots.map(({ id, h, m }) => {
               const selected = value === id;
               const endMin = h * 60 + m + 30;
-              const endH = Math.floor(endMin / 60);
+              const endH = Math.floor(endMin / 60) % 24;
               const endM = endMin % 60;
               const label = `${formatSlotTimeMmt(h, m)} – ${formatSlotTimeMmt(endH, endM)}`;
 
@@ -159,12 +210,6 @@ export function ConsultationCalendar({
           </div>
         )}
       </div>
-
-      {error ? (
-        <p className="text-xs text-red-500" role="alert">
-          {error}
-        </p>
-      ) : null}
     </div>
   );
 }

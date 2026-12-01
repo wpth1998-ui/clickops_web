@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -15,12 +15,17 @@ export function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-  const [canPortal, setCanPortal] = useState(false);
+  const canPortal = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const dropdownRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => {
-    setCanPortal(true);
+  const closeMobile = useCallback(() => {
+    setMobileOpen(false);
+    setMobileProductsOpen(false);
   }, []);
 
   useEffect(() => {
@@ -30,12 +35,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-      setMobileProductsOpen(false);
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -44,11 +44,11 @@ export function Navbar() {
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') closeMobile();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
+  }, [closeMobile, mobileOpen]);
 
   const handleDropdownEnter = useCallback(() => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -184,7 +184,10 @@ export function Navbar() {
               <IconButton
                 className="lg:hidden"
                 open={mobileOpen}
-                onToggle={() => setMobileOpen(!mobileOpen)}
+                onToggle={() => {
+                  if (mobileOpen) closeMobile();
+                  else setMobileOpen(true);
+                }}
               />
             </div>
           </nav>
@@ -202,7 +205,7 @@ export function Navbar() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
                     className="fixed inset-0 z-[80] bg-black/30 backdrop-blur-[2px] lg:hidden"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => closeMobile()}
                     aria-hidden
                   />
 
@@ -222,7 +225,7 @@ export function Navbar() {
                       <Logo />
                       <button
                         type="button"
-                        onClick={() => setMobileOpen(false)}
+                        onClick={() => closeMobile()}
                         className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-text-primary hover:bg-surface-secondary"
                         aria-label="Close menu"
                       >
@@ -272,7 +275,7 @@ export function Navbar() {
                                                 }
                                               : {})}
                                             className={mobileNavSubItemClass}
-                                            onClick={() => setMobileOpen(false)}
+                                            onClick={() => closeMobile()}
                                           >
                                             {product.name}
                                           </a>
@@ -290,7 +293,7 @@ export function Navbar() {
                               <a
                                 href={item.href}
                                 className={mobileNavLinkClass}
-                                onClick={() => setMobileOpen(false)}
+                                onClick={() => closeMobile()}
                               >
                                 {item.label}
                               </a>
@@ -302,7 +305,7 @@ export function Navbar() {
 
                     <div
                       className="shrink-0 border-t border-border px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] [&_a]:w-full [&_a]:justify-center"
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => closeMobile()}
                     >
                       <Button variant="primary" size="md" href="#contact">
                         Book a call

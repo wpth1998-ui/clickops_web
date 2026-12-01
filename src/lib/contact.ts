@@ -68,9 +68,25 @@ function consultationLabel(data: ContactPayload): string {
   return formatSlotLabel(slot.ymd, slot.h, slot.m);
 }
 
-export function formatContactEmailText(data: ContactPayload): string {
+export function formatReceivedAt(date: Date): string {
+  return (
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Yangon',
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(date) + ' MMT'
+  );
+}
+
+export function shouldSendVisitorConfirmation(): boolean {
+  const raw = process.env.BOOKING_SEND_VISITOR_CONFIRMATION?.trim().toLowerCase();
+  if (!raw) return true;
+  return raw !== 'false' && raw !== '0' && raw !== 'off';
+}
+
+export function formatContactEmailText(data: ContactPayload, createdAt?: Date): string {
   return [
-    'New ClickOps contact form submission',
+    'New ClickOps consultation booking',
     '',
     `Name: ${data.name}`,
     `Email: ${data.email}`,
@@ -79,21 +95,22 @@ export function formatContactEmailText(data: ContactPayload): string {
     `Service: ${data.service}`,
     `Budget: ${data.budget}`,
     `Consultation: ${consultationLabel(data)}`,
+    `Received: ${formatReceivedAt(createdAt ?? new Date())}`,
     '',
     'Message:',
     data.message,
   ].join('\n');
 }
 
-export function formatContactEmailHtml(data: ContactPayload): string {
+export function formatContactEmailHtml(data: ContactPayload, createdAt?: Date): string {
   const row = (label: string, value: string) =>
     `<tr><td style="padding:6px 12px;color:#6b7280;vertical-align:top">${escapeHtml(label)}</td><td style="padding:6px 12px;color:#111827">${escapeHtml(value)}</td></tr>`;
 
   return `<!DOCTYPE html>
 <html>
 <body style="font-family:system-ui,sans-serif;font-size:14px;line-height:1.5;color:#111827">
-  <p style="margin:0 0 16px"><strong>New ClickOps contact form submission</strong></p>
-  <table style="border-collapse:collapse;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden">
+  <p style="margin:0 0 16px"><strong>New ClickOps consultation booking</strong></p>
+  <table style="border-collapse:collapse;border:1px solid #e5e7eb">
     ${row('Name', data.name)}
     ${row('Email', data.email)}
     ${row('Company', data.company || '—')}
@@ -101,9 +118,36 @@ export function formatContactEmailHtml(data: ContactPayload): string {
     ${row('Service', data.service)}
     ${row('Budget', data.budget)}
     ${row('Consultation', consultationLabel(data))}
+    ${row('Received', formatReceivedAt(createdAt ?? new Date()))}
   </table>
   <p style="margin:20px 0 8px;color:#6b7280">Message</p>
   <p style="margin:0;white-space:pre-wrap">${escapeHtml(data.message)}</p>
+</body>
+</html>`;
+}
+
+export function formatVisitorConfirmationText(data: ContactPayload): string {
+  return [
+    `Hi ${data.name},`,
+    '',
+    'Your ClickOps consultation is reserved.',
+    '',
+    consultationLabel(data),
+    '',
+    'We will reply within one business day with the meeting details.',
+    '',
+    'ClickOps',
+  ].join('\n');
+}
+
+export function formatVisitorConfirmationHtml(data: ContactPayload): string {
+  return `<!DOCTYPE html>
+<html>
+<body style="font-family:system-ui,sans-serif;font-size:14px;line-height:1.5;color:#111827">
+  <p style="margin:0 0 12px">Hi ${escapeHtml(data.name)},</p>
+  <p style="margin:0 0 12px">Your ClickOps consultation is reserved.</p>
+  <p style="margin:0 0 12px"><strong>${escapeHtml(consultationLabel(data))}</strong></p>
+  <p style="margin:0">We will reply within one business day with the meeting details.</p>
 </body>
 </html>`;
 }
