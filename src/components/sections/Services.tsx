@@ -62,7 +62,7 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 overflow-hidden rounded-lg border border-[rgba(20,33,61,0.08)] bg-surface-secondary" aria-hidden="true">
+                <div className="mt-6 min-h-[148px] flex-1 overflow-hidden rounded-lg border border-[rgba(20,33,61,0.08)] bg-surface-secondary" aria-hidden="true">
                   {service.index === '01' ? <AutoMock /> : service.index === '02' ? <WebMock /> : <AppMock />}
                 </div>
               </Reveal>
@@ -77,7 +77,7 @@ export function Services() {
 function AutoMock() {
   const nodes = ['Enquiry', 'Reply', 'Task', 'Report'];
   return (
-    <div className="flex h-[148px] items-center justify-between gap-1 px-4">
+    <div className="flex h-full min-h-[148px] items-center justify-between gap-1 px-4">
       {nodes.map((node, i) => (
         <div key={node} className="flex flex-1 items-center">
           <span className="rounded-md bg-white px-2 py-1 text-[11px] font-medium text-text-primary shadow-[0_1px_2px_rgba(20,33,61,0.06)]">

@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const canPortal = useSyncExternalStore(
     () => () => {},
@@ -19,6 +20,23 @@ export function Navbar() {
   );
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  useEffect(() => {
+    const nodes = navLinks
+      .map((link) => document.getElementById(link.href.slice(1)))
+      .filter((node): node is HTMLElement => Boolean(node));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActiveHref(`#${visible.target.id}`);
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: [0.15, 0.4] }
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
@@ -48,14 +66,12 @@ export function Navbar() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200',
-          scrolled
-            ? 'border-border bg-white/95 shadow-[0_1px_0_rgba(20,33,61,0.04)] backdrop-blur-md'
-            : 'border-transparent bg-white/80 backdrop-blur-sm'
+          scrolled ? 'border-border bg-white/80' : 'border-transparent bg-white/80'
         )}
       >
         <Container>
           <nav
-            className="flex h-16 items-center justify-between gap-3 sm:h-[4.25rem]"
+            className="flex h-14 items-center justify-between gap-3"
             aria-label="Main"
           >
             <a href="#top" className="min-w-0 shrink" aria-label="ClickOps home">
@@ -67,7 +83,12 @@ export function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-sm font-medium tracking-[-0.011em] text-text-secondary transition-colors duration-200 hover:text-text-primary"
+                  className={cn(
+                    'text-sm font-medium tracking-[-0.011em] transition-colors duration-200',
+                    activeHref === item.href
+                      ? 'text-text-primary shadow-[inset_0_-2px_0_#2563EB]'
+                      : 'text-text-secondary hover:text-text-primary'
+                  )}
                 >
                   {item.label}
                 </a>

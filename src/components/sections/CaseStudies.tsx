@@ -8,7 +8,7 @@ export function CaseStudies() {
     <section id="work" className="section-y bg-cta text-white">
       <Container>
         <Reveal>
-          <h2 className="type-section text-white">Selected work</h2>
+          <h2 className="type-section !text-white">Selected work</h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-[#CBD5E1]">
             Two client systems. The problem, and what we built.
           </p>

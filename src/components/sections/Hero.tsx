@@ -11,7 +11,7 @@ const chips = [
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-white pb-16 pt-24 lg:pb-24 lg:pt-28">
+    <section id="top" className="relative bg-white pb-16 pt-24 lg:pb-24 lg:pt-28">
       <div className="hairline-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <PlusMarkers />
       <Container className="relative">

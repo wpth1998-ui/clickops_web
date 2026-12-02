@@ -164,7 +164,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="border-t border-border bg-surface-secondary py-16 sm:py-20 lg:py-24">
+    <section id="contact" className="section-y bg-surface-secondary">
       <Container>
         <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-16">
           <Reveal className="min-w-0">
@@ -234,7 +234,7 @@ export function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="min-w-0 space-y-5 rounded-lg border border-border bg-white p-5 shadow-[0_16px_40px_-28px_rgba(20,33,61,0.35)] sm:p-8"
+              className="surface-s2 min-w-0 space-y-5 p-5 sm:p-8"
             >
               <div className="grid min-w-0 gap-5 sm:grid-cols-2">
                 <FormField label="Name" required error={errors.name}>
