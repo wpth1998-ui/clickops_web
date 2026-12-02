@@ -7,6 +7,9 @@ export interface CaseStudy {
   title: string;
   problem: string;
   solution: string;
+  /** Set to a public image path to replace the placeholder frame. */
+  screenshot: string;
+  tags: readonly string[];
 }
 
 /**
@@ -24,6 +27,8 @@ export const caseStudies: CaseStudy[] = [
       'Questions about courses arrived on Messenger, and each one needed a person to type a reply.',
     solution:
       'We built a Messenger AI auto-reply system that responds to those questions for the team.',
+    screenshot: '',
+    tags: ['Messenger', 'AI auto-reply'],
   },
   {
     id: 'light-computer',
@@ -36,6 +41,8 @@ export const caseStudies: CaseStudy[] = [
       'Customer questions waited until someone on the team was free to answer them in chat.',
     solution:
       'We built an AI customer-service system that answers those questions for the business.',
+    screenshot: '',
+    tags: ['Customer chat', 'AI replies'],
   },
 ];
 
