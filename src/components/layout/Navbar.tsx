@@ -22,20 +22,23 @@ export function Navbar() {
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   useEffect(() => {
-    const nodes = navLinks
-      .map((link) => document.getElementById(link.href.slice(1)))
-      .filter((node): node is HTMLElement => Boolean(node));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActiveHref(`#${visible.target.id}`);
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: [0.15, 0.4] }
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    const ids = navLinks.map((link) => link.href.slice(1));
+    const update = () => {
+      const marker = window.scrollY + 88;
+      let current = '';
+      for (const id of ids) {
+        const section = document.getElementById(id);
+        if (section && section.offsetTop <= marker) current = `#${id}`;
+      }
+      setActiveHref(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   useEffect(() => {
@@ -84,10 +87,9 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'text-sm font-medium tracking-[-0.011em] transition-colors duration-200',
-                    activeHref === item.href
-                      ? 'text-text-primary shadow-[inset_0_-2px_0_#2563EB]'
-                      : 'text-text-secondary hover:text-text-primary'
+                    'text-sm font-medium tracking-[-0.011em] text-text-secondary transition-colors duration-200 hover:text-text-primary hover:shadow-[inset_0_-2px_0_#2563EB]',
+                    activeHref === item.href &&
+                      'text-text-primary shadow-[inset_0_-2px_0_#2563EB]'
                   )}
                 >
                   {item.label}

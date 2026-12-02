@@ -101,8 +101,8 @@ body {
 }
 
 .type-hero {
-  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
-  line-height: 1.02;
+  font-size: clamp(2.125rem, 2.8vw, 3rem);
+  line-height: 1.05;
   font-weight: 600;
   letter-spacing: -0.03em;
   text-wrap: balance;
