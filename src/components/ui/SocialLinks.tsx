@@ -5,12 +5,25 @@ type SocialLink = {
   label: string;
   href: string;
   icon: 'facebook' | 'linkedin';
+  ariaLabel: string;
 };
 
 const links: SocialLink[] = [
-  { label: 'Facebook', href: FACEBOOK_URL, icon: 'facebook' },
+  {
+    label: 'Facebook',
+    href: FACEBOOK_URL,
+    icon: 'facebook',
+    ariaLabel: 'ClickOps on Facebook (opens in a new tab)',
+  },
   ...(LINKEDIN_URL.trim()
-    ? [{ label: 'LinkedIn', href: LINKEDIN_URL.trim(), icon: 'linkedin' as const }]
+    ? [
+        {
+          label: 'LinkedIn',
+          href: LINKEDIN_URL.trim(),
+          icon: 'linkedin' as const,
+          ariaLabel: 'Wai Phyo Lin on LinkedIn',
+        },
+      ]
     : []),
 ];
 
@@ -25,7 +38,7 @@ export function SocialLinks({ className }: { className?: string }) {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${link.label} (opens in a new tab)`}
+            aria-label={link.ariaLabel}
             className="inline-flex h-10 w-10 items-center justify-center rounded-md text-text-secondary transition-colors duration-200 hover:bg-surface-secondary hover:text-text-primary"
           >
             {link.icon === 'facebook' ? <FacebookIcon /> : <LinkedInIcon />}
