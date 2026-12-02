@@ -9,18 +9,18 @@ export function Founder() {
     <section id="founder" className="section-y bg-surface-secondary">
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4 lg:mt-6">
+          <div className="lg:col-span-5 lg:mt-6">
             <Image
-              src="/founder.png"
+              src="/founder.webp"
               alt="Wai Phyo Lin, Founder of ClickOps"
-              width={400}
-              height={400}
+              width={1600}
+              height={1600}
               quality={90}
-              sizes="320px"
-              className="aspect-[4/5] w-full max-w-[320px] object-cover object-[center_18%]"
+              sizes="(min-width: 1024px) min(800px, 42vw), 100vw"
+              className="aspect-[4/5] h-auto w-full max-w-[800px] object-cover object-[center_18%]"
             />
           </div>
-          <div className="lg:col-span-7 lg:col-start-6">
+          <div className="lg:col-span-6 lg:col-start-7">
             <p className="type-eyebrow">{home.founderIntro.eyebrow}</p>
             <h2 className="type-section mt-3">Wai Phyo Lin</h2>
             <p className="mt-2 text-sm text-text-secondary">{home.founderIntro.role}</p>
