@@ -329,9 +329,42 @@ section[id] {
   }
 }
 
+.flow-track {
+  container-type: inline-size;
+}
+
+@keyframes flow-travel {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100cqi - 8px)); }
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter {
-    animation: hero-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .msg-in {
+    animation: msg-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .msg-d1 { animation-delay: 700ms; }
+  .msg-d2 { animation-delay: 1400ms; }
+
+  .flow-dot {
+    animation: flow-travel 8s linear infinite;
+  }
+
+  .float-card {
+    animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+  }
+
+  .float-card-b {
+    animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
   }
 
   .hero-delay-1 {
