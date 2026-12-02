@@ -5,6 +5,7 @@ import { Services } from '@/components/sections/Services';
 import { Solutions } from '@/components/sections/Solutions';
 import { CaseStudies } from '@/components/sections/CaseStudies';
 import { Product } from '@/components/sections/Product';
+import { Founder } from '@/components/sections/Founder';
 import { MidCta } from '@/components/sections/MidCta';
 import { Process } from '@/components/sections/Process';
 import { Contact } from '@/components/sections/Contact';
@@ -21,6 +22,7 @@ export default function Home() {
         <Solutions />
         <CaseStudies />
         <Product />
+        <Founder />
         <MidCta />
         <Process />
         <Contact />

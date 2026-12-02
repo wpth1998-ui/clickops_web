@@ -2,6 +2,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { CONTACT_EMAIL, navLinks } from '@/data/site';
+import { SocialLinks } from '@/components/ui/SocialLinks';
 
 export function Footer() {
   return (
@@ -58,8 +59,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-border py-5">
+        <div className="flex flex-col gap-4 border-t border-border py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm tracking-[-0.011em] text-text-secondary">© 2026 ClickOps</p>
+          <SocialLinks />
         </div>
       </Container>
     </footer>
