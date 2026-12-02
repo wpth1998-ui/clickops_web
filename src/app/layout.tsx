@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { SITE_URL } from '@/data/site';
 import './globals.css';
 
 const inter = Inter({
@@ -8,8 +9,6 @@ const inter = Inter({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clickops.chat';
-
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -17,7 +16,7 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     template: '%s | ClickOps',
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteUrl,
+    url: SITE_URL,
     siteName: 'ClickOps',
     title: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     description:

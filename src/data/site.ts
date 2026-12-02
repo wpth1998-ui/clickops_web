@@ -1,7 +1,8 @@
 /** Public contact details. */
 export const CONTACT_EMAIL = 'clickops.chat@gmail.com';
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clickops.chat';
+/** Canonical host. Apex clickops.chat 308-redirects here. */
+export const SITE_URL = 'https://www.clickops.chat';
 
 /** Content date for sitemap lastmod and article dates. */
 export const SITE_UPDATED = '2026-12-02';
