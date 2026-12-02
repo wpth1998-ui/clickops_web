@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { SITE_URL } from '@/data/site';
 import './globals.css';
 
 const inter = Inter({
@@ -8,8 +9,6 @@ const inter = Inter({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clickops.chat';
-
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -17,13 +16,13 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'ClickOps — Automation, Web & Apps for Growing Businesses',
+    default: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     template: '%s | ClickOps',
   },
   description:
-    'ClickOps is an agency for business automation, web development, and app development. We work with growing, tech-aware mid-sized businesses.',
+    'ClickOps builds automation, websites and apps for real estate agencies, schools, clinics and shops.',
   keywords: [
     'ClickOps',
     'business automation',
@@ -36,17 +35,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteUrl,
+    url: SITE_URL,
     siteName: 'ClickOps',
-    title: 'ClickOps — Automation, Web & Apps for Growing Businesses',
+    title: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     description:
-      'Business automation, web development, and app development for growing, tech-aware mid-sized businesses.',
+      'Automation, websites and apps for real estate agencies, schools, clinics and shops.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ClickOps — Automation, Web & Apps for Growing Businesses',
+    title: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     description:
-      'Business automation, web development, and app development for growing, tech-aware mid-sized businesses.',
+      'Automation, websites and apps for real estate agencies, schools, clinics and shops.',
   },
   robots: {
     index: true,
@@ -60,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-full flex flex-col font-sans type-base text-theme-text">
         <a
           href="#main-content"
-          className="sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#2e4a73] focus:text-white focus:rounded-full focus:w-auto focus:h-auto focus:overflow-visible focus:whitespace-normal"
+          className="sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-cta focus:text-white focus:rounded-full focus:w-auto focus:h-auto focus:overflow-visible focus:whitespace-normal"
         >
           Skip to main content
         </a>

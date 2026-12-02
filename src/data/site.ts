@@ -1,16 +1,31 @@
-/** Public contact details. Messenger is the secondary CTA. */
+/** Public contact details. */
 export const CONTACT_EMAIL = 'clickops.chat@gmail.com';
 
+/** Canonical host. Apex clickops.chat 308-redirects here. */
+export const SITE_URL = 'https://www.clickops.chat';
+
+/** Content date for sitemap lastmod and article dates. */
+export const SITE_UPDATED = '2026-12-02';
+
+export const BOOK_HREF = '/#contact';
+
+export function absoluteUrl(path: string) {
+  if (path.startsWith('http')) return path;
+  if (path === '/') return SITE_URL;
+  return `${SITE_URL}${path}`;
+}
+
+export const FACEBOOK_URL = 'https://web.facebook.com/profile.php?id=61588093962638';
+
 /**
- * Facebook Page username is not published on clickops.chat.
- * The domain is used as the m.me slug. Replace this string, or set
- * NEXT_PUBLIC_MESSENGER_URL, if the Page username is different.
+ * LinkedIn profile URL. Leave this empty to hide the icon.
+ * Set it to a full https URL to show LinkedIn in the founder section and footer.
  */
-export const MESSENGER_URL =
-  process.env.NEXT_PUBLIC_MESSENGER_URL?.trim() || 'https://m.me/clickops.chat';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/wai-phyo-lin-clickops/';
 
 export const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Process', href: '#process' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Solutions', href: '/#solutions' },
+  { label: 'Work', href: '/#work' },
+  { label: 'About', href: '/#founder' },
 ] as const;

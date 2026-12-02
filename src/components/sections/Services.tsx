@@ -1,35 +1,43 @@
 import { Container } from '@/components/ui/Container';
+import { home } from '@/data/home';
 import { services } from '@/data/services';
 
 export function Services() {
+  const [primary, ...rest] = services;
+
   return (
-    <section id="services" className="fade-in border-t border-[#E3E6EE] bg-white py-20 sm:py-28 lg:py-36">
+    <section id="services" className="section-y bg-white">
       <Container>
-        <div className="max-w-2xl">
-          <h2 className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[#26251E] sm:text-4xl">
-            Three practices
-          </h2>
-          <p className="mt-4 text-pretty text-base leading-relaxed text-[#3f3d36] sm:text-lg">
-            Each one starts from a problem and ends with something your team can run.
-          </p>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="type-eyebrow">{home.servicesIntro.eyebrow}</p>
+            <h2 className="type-section mt-3">{home.servicesIntro.title}</h2>
+          </div>
+          <p className="type-lede lg:col-span-5 lg:pt-10">{home.servicesIntro.lede}</p>
         </div>
 
-        <ol className="mt-14 grid list-none gap-12 p-0 sm:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-16">
-          {services.map((service) => (
-            <li key={service.index} className="min-w-0">
-              <p className="text-sm font-medium tracking-[-0.01em] text-[#2E4A73]">
-                {service.index}
-              </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-[#26251E]">
-                {service.title}
-              </h3>
-              <p className="mt-4 text-sm font-medium text-[#26251E]">The problem</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#3f3d36]">{service.problem}</p>
-              <p className="mt-4 text-sm font-medium text-[#26251E]">The outcome</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#3f3d36]">{service.outcome}</p>
-            </li>
+        <div className="rule mt-12 grid gap-8 py-10 lg:grid-cols-12 lg:gap-12">
+          <p className="type-mono lg:col-span-2">{primary.index}</p>
+          <div className="lg:col-span-5">
+            <h3 className="text-[1.75rem] font-semibold tracking-[-0.03em] text-text-primary lg:text-[2.25rem]">
+              {primary.title}
+            </h3>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="type-body">{primary.problem}</p>
+            <p className="type-body mt-3">{primary.outcome}</p>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-12">
+          {rest.map((service) => (
+            <article key={service.index} className="rule py-8 lg:col-span-6 lg:odd:pr-10 lg:even:pl-10">
+              <p className="type-mono">{service.index}</p>
+              <h3 className="type-card mt-3">{service.title}</h3>
+              <p className="type-body mt-3 max-w-[42ch]">{service.outcome}</p>
+            </article>
           ))}
-        </ol>
+        </div>
       </Container>
     </section>
   );

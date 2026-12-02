@@ -10,7 +10,7 @@ type LogoProps = {
 
 /**
  * Official mark (public/brand/clickops-mark.png) with an Inter wordmark:
- * Click semibold, Ops regular, tracking -0.02em, color #26251E.
+ * Click semibold, Ops regular, tracking -0.02em, navy.
  */
 export function Logo({ className, onDark = false, priority = false }: LogoProps) {
   return (
@@ -31,7 +31,7 @@ export function Logo({ className, onDark = false, priority = false }: LogoProps)
         className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
       />
       <span
-        className="text-[1.05rem] leading-none tracking-[-0.02em] text-[#26251E] sm:text-[1.15rem]"
+        className="text-[1.05rem] leading-none tracking-[-0.02em] text-text-primary sm:text-[1.15rem]"
         aria-hidden="true"
       >
         <span className="font-semibold">Click</span>
