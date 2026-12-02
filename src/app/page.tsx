@@ -50,7 +50,17 @@ export default function Home() {
         name: 'ClickOps',
         url: siteUrl,
         email: CONTACT_EMAIL,
+        description: home.seo.description,
         areaServed: ['Thailand', 'Myanmar'],
+        knowsAbout: [
+          'Business automation',
+          'Websites',
+          'Apps',
+          'Real estate agencies',
+          'Schools',
+          'Clinics',
+          'Shops',
+        ],
         knowsLanguage: ['en', 'my'],
       },
       {

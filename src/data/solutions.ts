@@ -23,4 +23,10 @@ export const solutions: Solution[] = [
     description:
       'Take orders, answer customer questions, and keep inventory matched to what sells.',
   },
+  {
+    index: '04',
+    title: 'Clinic',
+    description:
+      'Book appointments, answer patient inquiries on Messenger, and send reminders.',
+  },
 ];

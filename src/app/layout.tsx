@@ -19,11 +19,11 @@ export const viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ClickOps — Automation, Web & Apps for Growing Businesses',
+    default: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     template: '%s | ClickOps',
   },
   description:
-    'ClickOps is an agency for business automation, web development, and app development. We work with growing, tech-aware mid-sized businesses.',
+    'ClickOps builds automation, websites and apps for real estate agencies, schools, clinics and shops.',
   keywords: [
     'ClickOps',
     'business automation',
@@ -38,15 +38,15 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'ClickOps',
-    title: 'ClickOps — Automation, Web & Apps for Growing Businesses',
+    title: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     description:
-      'Business automation, web development, and app development for growing, tech-aware mid-sized businesses.',
+      'Automation, websites and apps for real estate agencies, schools, clinics and shops.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ClickOps — Automation, Web & Apps for Growing Businesses',
+    title: 'ClickOps — Automation, Web & Apps for Agencies, Schools, Clinics and Shops',
     description:
-      'Business automation, web development, and app development for growing, tech-aware mid-sized businesses.',
+      'Automation, websites and apps for real estate agencies, schools, clinics and shops.',
   },
   robots: {
     index: true,
