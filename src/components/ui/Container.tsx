@@ -14,7 +14,7 @@ export function Container({
   return (
     <Component
       className={cn(
-        'mx-auto w-full min-w-0 max-w-6xl px-4 sm:px-8 lg:px-10',
+        'mx-auto w-full min-w-0 max-w-[1200px] px-6 lg:px-8',
         className
       )}
     >
