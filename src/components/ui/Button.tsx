@@ -4,6 +4,8 @@ interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>
   variant?: 'primary' | 'secondary' | 'ghost' | 'inverted' | 'ghostOnDark';
   size?: 'sm' | 'md' | 'lg';
   href?: string;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
   loading?: boolean;
   onClick?: React.MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   children: React.ReactNode;
@@ -13,6 +15,8 @@ export function Button({
   variant = 'primary',
   size = 'md',
   href,
+  target,
+  rel,
   loading = false,
   children,
   className,
@@ -53,6 +57,8 @@ export function Button({
     return (
       <a
         href={href}
+        target={target}
+        rel={target === '_blank' ? rel ?? 'noopener noreferrer' : rel}
         className={classes}
         onClick={onClick}
         aria-disabled={isInactive || undefined}

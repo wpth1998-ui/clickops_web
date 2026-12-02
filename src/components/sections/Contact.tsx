@@ -12,7 +12,7 @@ import {
 import { ConsultationCalendar } from '@/components/ui/ConsultationCalendar';
 import { Reveal } from '@/components/ui/Reveal';
 import { parseConsultationSlotId } from '@/lib/consultation-slots';
-import { CONTACT_EMAIL, MESSENGER_URL } from '@/data/site';
+import { CONTACT_EMAIL } from '@/data/site';
 
 const turnstileEnabled = isTurnstileConfigured();
 
@@ -183,19 +183,6 @@ export function Contact() {
                     className="text-sm tracking-[-0.011em] text-brand-blue underline-offset-4 transition-colors duration-200 hover:text-brand-blue-hover hover:underline"
                   >
                     {CONTACT_EMAIL}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="type-label">Messenger</dt>
-                <dd className="mt-1">
-                  <a
-                    href={MESSENGER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm tracking-[-0.011em] text-brand-blue underline-offset-4 transition-colors duration-200 hover:text-brand-blue-hover hover:underline"
-                  >
-                    Message on Messenger
                   </a>
                 </dd>
               </div>

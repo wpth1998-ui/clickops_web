@@ -62,7 +62,7 @@ export function Navbar() {
               <Logo priority />
             </a>
 
-            <div className="hidden items-center gap-7 md:flex">
+            <div className="hidden items-center gap-6 lg:flex xl:gap-7">
               {navLinks.map((item) => (
                 <a
                   key={item.href}
@@ -80,7 +80,7 @@ export function Navbar() {
               </Button>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-text-primary transition-colors duration-200 hover:bg-surface-secondary md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-text-primary transition-colors duration-200 hover:bg-surface-secondary lg:hidden"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-site-menu"
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -97,7 +97,7 @@ export function Navbar() {
         ? createPortal(
             <div
               className={cn(
-                'fixed inset-0 z-[80] md:hidden',
+                'fixed inset-0 z-[80] lg:hidden',
                 mobileOpen ? 'visible' : 'invisible'
               )}
               {...(!mobileOpen ? { inert: true } : {})}

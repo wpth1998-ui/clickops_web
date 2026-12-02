@@ -1,7 +1,7 @@
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
-import { CONTACT_EMAIL, MESSENGER_URL, navLinks } from '@/data/site';
+import { CONTACT_EMAIL, navLinks } from '@/data/site';
 
 export function Footer() {
   return (
@@ -15,16 +15,8 @@ export function Footer() {
             <p className="type-body mt-4 max-w-[18rem]">
               Automation, web, and apps for growing businesses.
             </p>
-            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <div className="mt-6">
               <Button href="#contact">Book a consultation</Button>
-              <a
-                href={MESSENGER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm font-medium tracking-[-0.011em] text-brand-blue underline-offset-4 transition-colors duration-200 hover:text-brand-blue-hover hover:underline"
-              >
-                Message on Messenger
-              </a>
             </div>
           </div>
 
