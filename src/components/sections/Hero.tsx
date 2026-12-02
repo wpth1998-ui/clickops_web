@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { home } from '@/data/home';
+import { BOOK_HREF } from '@/data/site';
 
 export function Hero() {
   return (
@@ -12,7 +13,7 @@ export function Hero() {
             <h1 className="type-hero max-w-[18em]">{home.hero.headline}</h1>
             <p className="type-lede mt-6 max-w-[38ch]">{home.hero.lede}</p>
             <div className="mt-8">
-              <Button href="#contact">{home.hero.cta}</Button>
+              <Button href={BOOK_HREF}>{home.hero.cta}</Button>
             </div>
           </div>
           <div className="relative lg:col-span-6 lg:pt-2">

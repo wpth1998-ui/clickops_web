@@ -3,6 +3,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { home } from '@/data/home';
+import { BOOK_HREF } from '@/data/site';
 
 export function Founder() {
   return (
@@ -32,7 +33,7 @@ export function Founder() {
               ))}
             </div>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Button href="#contact">Book a consultation</Button>
+              <Button href={BOOK_HREF}>Book a consultation</Button>
               <SocialLinks />
             </div>
           </div>

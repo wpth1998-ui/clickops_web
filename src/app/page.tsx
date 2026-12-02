@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Hero } from '@/components/sections/Hero';
 import { Proof } from '@/components/sections/Proof';
 import { Services } from '@/components/sections/Services';
@@ -10,11 +9,10 @@ import { Process } from '@/components/sections/Process';
 import { Founder } from '@/components/sections/Founder';
 import { Product } from '@/components/sections/Product';
 import { Contact } from '@/components/sections/Contact';
-import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { home } from '@/data/home';
-import { CONTACT_EMAIL, FACEBOOK_URL, LINKEDIN_URL } from '@/data/site';
+import { absoluteUrl, CONTACT_EMAIL, FACEBOOK_URL, LINKEDIN_URL } from '@/data/site';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clickops.chat';
+const siteUrl = absoluteUrl('/');
 
 export const metadata: Metadata = {
   title: home.seo.title,
@@ -77,9 +75,8 @@ export default function Home() {
 
   return (
     <>
+      <SiteFrame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ScrollProgress />
-      <Navbar />
       <main id="main-content" className="flex-1 min-w-0 overflow-x-clip">
         <Hero />
         <Proof />
@@ -91,7 +88,7 @@ export default function Home() {
         <Product />
         <Contact />
       </main>
-      <Footer />
+      </SiteFrame>
     </>
   );
 }

@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { home } from '@/data/home';
-import { solutions } from '@/data/solutions';
+import { solutionPages } from '@/data/solutions';
 
 export function Solutions() {
   return (
@@ -11,10 +12,10 @@ export function Solutions() {
           <p className="type-eyebrow">{home.solutionsIntro.eyebrow}</p>
           <h2 className="type-section mt-3 max-w-[14ch]">{home.solutionsIntro.title}</h2>
           <div className="mt-12">
-            {solutions.map((solution) => (
-              <a
+            {solutionPages.map((solution) => (
+              <Link
                 key={solution.index}
-                href="#contact"
+                href={solution.href}
                 className="rule group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-baseline gap-4 py-6 sm:grid-cols-[4rem_14rem_minmax(0,1fr)_auto]"
               >
                 <span className="type-mono">{solution.index}</span>
@@ -26,7 +27,7 @@ export function Solutions() {
                   className="h-4 w-4 text-text-tertiary transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
                   aria-hidden
                 />
-              </a>
+              </Link>
             ))}
             <div className="rule" />
           </div>

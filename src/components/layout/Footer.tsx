@@ -1,7 +1,12 @@
+import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { SocialLinks } from '@/components/ui/SocialLinks';
-import { CONTACT_EMAIL, navLinks } from '@/data/site';
+import { caseStudies } from '@/data/case-studies';
 import { home } from '@/data/home';
+import { CONTACT_EMAIL } from '@/data/site';
+import { solutionPages } from '@/data/solutions';
+
+const linkClass = 'text-sm text-text-secondary hover:text-text-primary';
 
 export function Footer() {
   return (
@@ -13,15 +18,37 @@ export function Footer() {
             <p className="type-body mt-3 max-w-[18rem]">{home.footerNote}</p>
           </div>
           <div>
-            <p className="type-eyebrow">Explore</p>
+            <p className="type-eyebrow">Solutions</p>
             <ul className="mt-3 space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="text-sm text-text-secondary hover:text-text-primary">
-                    {link.label}
-                  </a>
+              {solutionPages.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href} className={linkClass}>
+                    {page.title}
+                  </Link>
                 </li>
               ))}
+            </ul>
+          </div>
+          <div>
+            <p className="type-eyebrow">Work</p>
+            <ul className="mt-3 space-y-2">
+              {caseStudies.map((study) => (
+                <li key={study.href}>
+                  <Link href={study.href} className={linkClass}>
+                    {study.client}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/#services" className={linkClass}>
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/#founder" className={linkClass}>
+                  About
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -34,10 +61,7 @@ export function Footer() {
               </li>
               <li>Yangon · Bangkok</li>
             </ul>
-          </div>
-          <div>
-            <p className="type-eyebrow">Social</p>
-            <SocialLinks className="mt-2" />
+            <SocialLinks className="mt-4" />
           </div>
         </div>
         <p className="border-t border-[rgba(20,33,61,0.12)] py-5 text-sm text-text-tertiary">© 2026 ClickOps</p>

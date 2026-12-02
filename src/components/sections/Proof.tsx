@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { home } from '@/data/home';
 import { caseStudies } from '@/data/case-studies';
@@ -11,9 +12,9 @@ export function Proof() {
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
             {caseStudies.map((study) => (
               <li key={study.id}>
-                <a href={`#${study.id}`} className="text-sm text-text-primary hover:text-brand-blue">
+                <Link href={study.href} className="text-sm text-text-primary hover:text-brand-blue">
                   {study.client}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

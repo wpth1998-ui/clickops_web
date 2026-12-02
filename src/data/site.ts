@@ -1,6 +1,19 @@
 /** Public contact details. */
 export const CONTACT_EMAIL = 'clickops.chat@gmail.com';
 
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clickops.chat';
+
+/** Content date for sitemap lastmod and article dates. */
+export const SITE_UPDATED = '2026-12-02';
+
+export const BOOK_HREF = '/#contact';
+
+export function absoluteUrl(path: string) {
+  if (path.startsWith('http')) return path;
+  if (path === '/') return SITE_URL;
+  return `${SITE_URL}${path}`;
+}
+
 export const FACEBOOK_URL = 'https://web.facebook.com/profile.php?id=61588093962638';
 
 /**
@@ -10,8 +23,8 @@ export const FACEBOOK_URL = 'https://web.facebook.com/profile.php?id=61588093962
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/wai-phyo-lin-clickops/';
 
 export const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#founder' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Solutions', href: '/#solutions' },
+  { label: 'Work', href: '/#work' },
+  { label: 'About', href: '/#founder' },
 ] as const;
