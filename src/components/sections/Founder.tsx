@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
@@ -9,15 +10,17 @@ export function Founder() {
   return (
     <section id="founder" className="border-t border-border bg-white py-16 sm:py-20 lg:py-24">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
           <Reveal>
-            <div
-              className="mx-auto flex aspect-[4/5] w-full max-w-[15rem] items-center justify-center rounded-lg border border-border bg-surface-secondary lg:mx-0"
-              role="img"
-              aria-label="Portrait placeholder"
-            >
-              <span className="type-kicker text-text-secondary">Portrait</span>
-            </div>
+            <Image
+              src="/founder.png"
+              alt="Wai Phyo Lin, Founder of ClickOps"
+              width={400}
+              height={400}
+              quality={90}
+              sizes="288px"
+              className="mx-auto aspect-square w-full max-w-[18rem] rounded-lg object-cover object-center lg:mx-0"
+            />
           </Reveal>
 
           <Reveal delay={80}>
