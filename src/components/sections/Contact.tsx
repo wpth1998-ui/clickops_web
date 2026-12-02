@@ -10,6 +10,7 @@ import {
   isTurnstileConfigured,
 } from '@/components/ui/TurnstileField';
 import { ConsultationCalendar } from '@/components/ui/ConsultationCalendar';
+import { Reveal } from '@/components/ui/Reveal';
 import { parseConsultationSlotId } from '@/lib/consultation-slots';
 import { CONTACT_EMAIL, MESSENGER_URL } from '@/data/site';
 
@@ -163,65 +164,59 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="fade-in border-t border-[#E3E6EE] bg-[#F7F8FA] py-20 sm:py-28 lg:py-36">
+    <section id="contact" className="border-t border-border bg-surface-secondary py-16 sm:py-20 lg:py-24">
       <Container>
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
-          <div className="min-w-0">
-            <h2 className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[#26251E] sm:text-4xl">
-              Book a consultation
-            </h2>
-            <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-[#3f3d36]">
+        <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-16">
+          <Reveal className="min-w-0">
+            <h2 className="type-section">Book a consultation</h2>
+            <p className="type-lede mt-3 max-w-md">
               Tell us what you want to automate or build, and choose a 30-minute
               time. We reply within one business day. Times are shown in Myanmar Time.
             </p>
 
-            <dl className="mt-10 space-y-6 text-sm">
+            <dl className="mt-8 space-y-5">
               <div>
-                <dt className="font-medium text-[#26251E]">Email</dt>
+                <dt className="type-label">Email</dt>
                 <dd className="mt-1">
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-[#2E4A73] underline-offset-4 hover:underline"
+                    className="text-sm tracking-[-0.011em] text-brand-blue underline-offset-4 transition-colors duration-200 hover:text-brand-blue-hover hover:underline"
                   >
                     {CONTACT_EMAIL}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="font-medium text-[#26251E]">Messenger</dt>
+                <dt className="type-label">Messenger</dt>
                 <dd className="mt-1">
                   <a
                     href={MESSENGER_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#2E4A73] underline-offset-4 hover:underline"
+                    className="text-sm tracking-[-0.011em] text-brand-blue underline-offset-4 transition-colors duration-200 hover:text-brand-blue-hover hover:underline"
                   >
                     Message on Messenger
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="font-medium text-[#26251E]">Location</dt>
-                <dd className="mt-1 text-[#3f3d36]">Yangon, Myanmar · Bangkok, Thailand</dd>
+                <dt className="type-label">Location</dt>
+                <dd className="type-body mt-1">Yangon, Myanmar · Bangkok, Thailand</dd>
               </div>
             </dl>
-          </div>
+          </Reveal>
 
           {isSuccess ? (
-            <div className="rounded-lg border border-[#E3E6EE] bg-white p-8 text-center sm:p-10">
+            <div className="rounded-lg border border-border bg-white p-8 text-center sm:p-10">
               <div className="mb-4 flex justify-center">
-                <CheckCircle className="h-8 w-8 text-[#2E4A73]" aria-hidden />
+                <CheckCircle className="h-8 w-8 text-brand-blue" aria-hidden />
               </div>
-              <h3 className="text-xl font-semibold tracking-[-0.02em] text-[#26251E]">
-                Time reserved
-              </h3>
-              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#3f3d36]">
+              <h3 className="type-card">Time reserved</h3>
+              <p className="type-body mx-auto mt-3 max-w-sm">
                 Thanks. We will reply to your email within one business day.
               </p>
               {confirmationNote ? (
-                <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#3f3d36]">
-                  {confirmationNote}
-                </p>
+                <p className="type-body mx-auto mt-3 max-w-sm">{confirmationNote}</p>
               ) : null}
               <Button
                 variant="secondary"
@@ -252,7 +247,7 @@ export function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="min-w-0 space-y-5 rounded-lg border border-[#E3E6EE] bg-white p-5 sm:p-8"
+              className="min-w-0 space-y-5 rounded-lg border border-border bg-white p-5 shadow-[0_16px_40px_-28px_rgba(20,33,61,0.35)] sm:p-8"
             >
               <div className="grid min-w-0 gap-5 sm:grid-cols-2">
                 <FormField label="Name" required error={errors.name}>
@@ -320,7 +315,7 @@ export function Contact() {
                       name="service"
                       value={formData.service}
                       onChange={(e) => handleChange('service', e.target.value)}
-                      className={cn(inputClasses(errors.service), !formData.service && 'text-[#3f3d36]')}
+                      className={cn(inputClasses(errors.service), !formData.service && 'text-text-secondary')}
                     >
                       <option value="">Select a service</option>
                       {serviceOptions.map((opt) => (
@@ -338,7 +333,7 @@ export function Contact() {
                       name="budget"
                       value={formData.budget}
                       onChange={(e) => handleChange('budget', e.target.value)}
-                      className={cn(inputClasses(errors.budget), !formData.budget && 'text-[#3f3d36]')}
+                      className={cn(inputClasses(errors.budget), !formData.budget && 'text-text-secondary')}
                     >
                       <option value="">Select a budget</option>
                       {budgetOptions.map((opt) => (
@@ -403,7 +398,7 @@ export function Contact() {
               <Button type="submit" size="lg" className="w-full" loading={isSubmitting} disabled={isSubmitting}>
                 Book a consultation
               </Button>
-              <p className="text-center text-xs leading-relaxed text-[#3f3d36]">
+              <p className="text-center text-xs leading-relaxed tracking-[-0.006em] text-text-secondary">
                 By submitting, you agree to be contacted about your inquiry.
               </p>
             </form>
@@ -430,7 +425,7 @@ function FormField({
 
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-[#26251E]">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium tracking-[-0.011em] text-text-primary">
         {label}
         {required ? <span className="text-red-600"> *</span> : null}
       </label>
@@ -446,8 +441,8 @@ function FormField({
 
 function inputClasses(error?: string) {
   return cn(
-    'w-full max-w-full rounded-md border bg-white px-3.5 py-2.5 text-base text-[#26251E] transition-colors sm:text-sm',
-    'focus:border-[#2E4A73] focus:outline-none focus:ring-2 focus:ring-[#2E4A73]/20',
-    error ? 'border-red-400' : 'border-[#D5DBE6] hover:border-[#2E4A73]/40'
+    'w-full max-w-full rounded-md border bg-white px-3.5 py-2.5 text-base tracking-[-0.011em] text-text-primary transition-colors sm:text-sm',
+    'focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20',
+    error ? 'border-red-400' : 'border-border hover:border-brand-blue/40'
   );
 }

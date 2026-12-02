@@ -1,33 +1,37 @@
 import { Container } from '@/components/ui/Container';
+import { Reveal } from '@/components/ui/Reveal';
 import { services } from '@/data/services';
 
 export function Services() {
   return (
-    <section id="services" className="fade-in border-t border-[#E3E6EE] bg-white py-20 sm:py-28 lg:py-36">
+    <section id="services" className="border-t border-border bg-white py-16 sm:py-20 lg:py-24">
       <Container>
-        <div className="max-w-2xl">
-          <h2 className="text-balance text-3xl font-semibold tracking-[-0.02em] text-[#26251E] sm:text-4xl">
-            Three practices
-          </h2>
-          <p className="mt-4 text-pretty text-base leading-relaxed text-[#3f3d36] sm:text-lg">
-            Each one starts from a problem and ends with something your team can run.
-          </p>
-        </div>
+        <Reveal>
+          <div className="max-w-[34rem]">
+            <h2 className="type-section">Three practices</h2>
+            <p className="type-lede mt-3">
+              Each one starts from a problem and ends with something your team can run.
+            </p>
+          </div>
+        </Reveal>
 
-        <ol className="mt-14 grid list-none gap-12 p-0 sm:mt-16 lg:mt-20 lg:grid-cols-3 lg:gap-16">
-          {services.map((service) => (
-            <li key={service.index} className="min-w-0">
-              <p className="text-sm font-medium tracking-[-0.01em] text-[#2E4A73]">
+        <ol className="mt-10 grid list-none gap-8 p-0 sm:mt-12 lg:mt-14 lg:grid-cols-3 lg:gap-10">
+          {services.map((service, index) => (
+            <Reveal
+              as="li"
+              key={service.index}
+              delay={index * 70}
+              className="group min-w-0 border-t border-border pt-5"
+            >
+              <p className="type-kicker transition-colors duration-200 group-hover:text-cta">
                 {service.index}
               </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-[#26251E]">
-                {service.title}
-              </h3>
-              <p className="mt-4 text-sm font-medium text-[#26251E]">The problem</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#3f3d36]">{service.problem}</p>
-              <p className="mt-4 text-sm font-medium text-[#26251E]">The outcome</p>
-              <p className="mt-1 text-sm leading-relaxed text-[#3f3d36]">{service.outcome}</p>
-            </li>
+              <h3 className="type-card mt-2">{service.title}</h3>
+              <p className="type-label mt-5">The problem</p>
+              <p className="type-body mt-1.5">{service.problem}</p>
+              <p className="type-label mt-4">The outcome</p>
+              <p className="type-body mt-1.5">{service.outcome}</p>
+            </Reveal>
           ))}
         </ol>
       </Container>

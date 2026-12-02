@@ -23,14 +23,14 @@ export function Button({
   const isInactive = Boolean(disabled || loading);
 
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 rounded-md font-sans text-sm font-medium leading-none tracking-[-0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E4A73] disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0';
+    'inline-flex items-center justify-center gap-2 rounded-md font-sans text-sm font-medium leading-none tracking-[-0.011em] transition-[color,background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none [&_svg]:shrink-0';
 
   const variants = {
-    primary: 'bg-[#2E4A73] text-white hover:bg-[#243d5f]',
+    primary: 'bg-cta text-on-cta hover:bg-cta-hover',
     secondary:
-      'border border-[#D5DBE6] bg-white text-[#26251E] hover:border-[#2E4A73] hover:bg-[#EEF1F6]',
-    ghost: 'text-[#3f3d36] hover:bg-[#EEF1F6] hover:text-[#26251E]',
-    inverted: 'border border-[#D5DBE6] bg-white text-[#26251E] hover:bg-[#EEF1F6]',
+      'border border-border bg-white text-text-primary hover:border-cta/30 hover:bg-surface-secondary',
+    ghost: 'text-text-secondary hover:bg-surface-secondary hover:text-text-primary',
+    inverted: 'border border-border bg-white text-text-primary hover:bg-surface-secondary',
     ghostOnDark:
       'border border-white/25 text-white/90 hover:bg-white/10 hover:text-white',
   };

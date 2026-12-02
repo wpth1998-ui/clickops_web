@@ -24,28 +24,17 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'max-w-3xl',
+        'max-w-[34rem]',
         align === 'center' && 'mx-auto text-center',
         className
       )}
     >
-      {eyebrow && (
-        <p className="text-eyebrow mb-4 text-text-secondary">{eyebrow}</p>
-      )}
-      <h2
-        id={titleId}
-        className={cn('text-section-heading text-text-primary', titleClassName)}
-      >
+      {eyebrow && <p className="type-kicker mb-3">{eyebrow}</p>}
+      <h2 id={titleId} className={cn('type-section', titleClassName)}>
         {title}
       </h2>
       {description && (
-        <p
-          className={cn(
-            'copy mt-5 max-w-2xl',
-            align === 'center' && 'mx-auto',
-            descriptionClassName
-          )}
-        >
+        <p className={cn('type-lede mt-3', align === 'center' && 'mx-auto', descriptionClassName)}>
           {description}
         </p>
       )}

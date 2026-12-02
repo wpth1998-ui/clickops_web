@@ -49,7 +49,7 @@ export function Navbar() {
         className={cn(
           'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200',
           scrolled
-            ? 'border-[#E3E6EE] bg-white/95 backdrop-blur-md'
+            ? 'border-border bg-white/95 shadow-[0_1px_0_rgba(20,33,61,0.04)] backdrop-blur-md'
             : 'border-transparent bg-white/80 backdrop-blur-sm'
         )}
       >
@@ -62,12 +62,12 @@ export function Navbar() {
               <Logo priority />
             </a>
 
-            <div className="hidden items-center gap-8 md:flex">
+            <div className="hidden items-center gap-7 md:flex">
               {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-[#3f3d36] transition-colors duration-200 hover:text-[#26251E]"
+                  className="text-sm font-medium tracking-[-0.011em] text-text-secondary transition-colors duration-200 hover:text-text-primary"
                 >
                   {item.label}
                 </a>
@@ -80,7 +80,7 @@ export function Navbar() {
               </Button>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#26251E] hover:bg-[#EEF1F6] md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-text-primary transition-colors duration-200 hover:bg-surface-secondary md:hidden"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-site-menu"
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -105,7 +105,7 @@ export function Navbar() {
               <button
                 type="button"
                 className={cn(
-                  'absolute inset-0 bg-[#0B1120]/30 transition-opacity duration-200',
+                  'absolute inset-0 bg-cta/30 transition-opacity duration-200',
                   mobileOpen ? 'opacity-100' : 'opacity-0'
                 )}
                 aria-label="Close menu"
@@ -123,11 +123,11 @@ export function Navbar() {
                 )}
                 hidden={!mobileOpen}
               >
-                <div className="flex h-16 items-center justify-between border-b border-[#E3E6EE] px-4">
+                <div className="flex h-16 items-center justify-between border-b border-border px-4">
                   <Logo />
                   <button
                     type="button"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-[#EEF1F6]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-surface-secondary"
                     aria-label="Close menu"
                     onClick={closeMobile}
                   >
@@ -139,7 +139,7 @@ export function Navbar() {
                     <li key={item.href}>
                       <a
                         href={item.href}
-                        className="flex min-h-11 items-center rounded-md px-3 text-base text-[#26251E] hover:bg-[#EEF1F6]"
+                        className="flex min-h-11 items-center rounded-md px-3 text-base text-text-primary hover:bg-surface-secondary"
                         onClick={closeMobile}
                       >
                         {item.label}
@@ -147,7 +147,7 @@ export function Navbar() {
                     </li>
                   ))}
                 </ul>
-                <div className="border-t border-[#E3E6EE] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <div className="border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                   <Button href="#contact" className="w-full" onClick={closeMobile}>
                     Book a consultation
                   </Button>

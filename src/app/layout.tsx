@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-full flex flex-col font-sans type-base text-theme-text">
         <a
           href="#main-content"
-          className="sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#2e4a73] focus:text-white focus:rounded-full focus:w-auto focus:h-auto focus:overflow-visible focus:whitespace-normal"
+          className="sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-cta focus:text-white focus:rounded-full focus:w-auto focus:h-auto focus:overflow-visible focus:whitespace-normal"
         >
           Skip to main content
         </a>
