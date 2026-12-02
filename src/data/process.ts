@@ -1,3 +1,7 @@
+/**
+ * PLACEHOLDER durations are intentionally omitted.
+ * Wai can add real week counts later. Do not invent them.
+ */
 export interface ProcessStage {
   index: string;
   title: string;
@@ -8,30 +12,20 @@ export interface ProcessStage {
 export const processStages: ProcessStage[] = [
   {
     index: '01',
-    title: 'Discover',
-    description:
-      'We learn the work, the tools, and what a useful first version is.',
+    title: 'Discovery',
+    description: 'We look at how the team handles the work now, on a real afternoon.',
     youGet: 'A written scope',
   },
   {
     index: '02',
-    title: 'Build',
-    description:
-      'We design and build the automation, site, or app, and review it with you while changes are still easy.',
-    youGet: 'A working first version',
+    title: 'Pilot',
+    description: 'We build one workflow and use it with you before anything else is added.',
+    youGet: 'One workflow in daily use',
   },
   {
     index: '03',
-    title: 'Launch',
-    description:
-      'We put it into daily use and show the people who will run it.',
-    youGet: 'Live, with the team shown how to run it',
-  },
-  {
-    index: '04',
-    title: 'Support',
-    description:
-      'We stay available for fixes, content changes, and the next improvement.',
-    youGet: 'Fixes and the next improvement',
+    title: 'Production',
+    description: 'We leave that workflow running, and stay for the fixes that show up.',
+    youGet: 'The system your team keeps',
   },
 ];

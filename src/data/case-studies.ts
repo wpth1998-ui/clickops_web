@@ -9,6 +9,7 @@ export interface CaseStudy {
   solution: string;
   /** Set to a public image path to replace the placeholder frame. */
   screenshot: string;
+  screenshotAlt: string;
   tags: readonly string[];
 }
 
@@ -27,7 +28,8 @@ export const caseStudies: CaseStudy[] = [
       'Questions about courses arrived on Messenger, and each one needed a person to type a reply.',
     solution:
       'We built a Messenger AI auto-reply system that responds to those questions for the team.',
-    screenshot: '',
+    screenshot: '/work/maths-for-you.webp',
+    screenshotAlt: 'Maths For You dashboard for courses, FAQs and leads',
     tags: ['Messenger', 'AI auto-reply'],
   },
   {
@@ -41,7 +43,8 @@ export const caseStudies: CaseStudy[] = [
       'Customer questions waited until someone on the team was free to answer them in chat.',
     solution:
       'We built an AI customer-service system that answers those questions for the business.',
-    screenshot: '',
+    screenshot: '/work/light-computer.webp',
+    screenshotAlt: 'Light Computer dashboard for inquiries and the assistant',
     tags: ['Customer chat', 'AI replies'],
   },
 ];

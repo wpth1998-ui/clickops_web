@@ -13,6 +13,7 @@ import { ConsultationCalendar } from '@/components/ui/ConsultationCalendar';
 import { Reveal } from '@/components/ui/Reveal';
 import { parseConsultationSlotId } from '@/lib/consultation-slots';
 import { CONTACT_EMAIL } from '@/data/site';
+import { home } from '@/data/home';
 
 const turnstileEnabled = isTurnstileConfigured();
 
@@ -168,11 +169,8 @@ export function Contact() {
       <Container>
         <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-16">
           <Reveal className="min-w-0">
-            <h2 className="type-section">Book a consultation</h2>
-            <p className="type-lede mt-3 max-w-md">
-              Tell us what you want to automate or build, and choose a 30-minute
-              time. We reply within one business day. Times are shown in Myanmar Time.
-            </p>
+            <h2 className="type-section">{home.finalCta.title}</h2>
+            <p className="type-lede mt-3 max-w-md">{home.finalCta.lede}</p>
 
             <dl className="mt-8 space-y-5">
               <div>
