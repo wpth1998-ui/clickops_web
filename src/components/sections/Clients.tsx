@@ -29,9 +29,9 @@ export function Clients() {
   return (
     <section className="bg-white" aria-label="Clients we've worked with">
       <Container>
-        <div className="flex flex-col items-center gap-2.5 py-3 sm:flex-row sm:gap-12 sm:py-3">
+        <div className="flex flex-col items-center gap-2.5 py-3 sm:flex-row sm:items-center sm:justify-start sm:gap-8 sm:py-3">
           <p className="type-eyebrow shrink-0">Clients we&apos;ve worked with</p>
-          <ul className="flex w-full items-center justify-evenly sm:flex-1">
+          <ul className="flex items-center justify-center gap-6 sm:gap-10">
             {clients.map((client) => (
               <li key={client.name} className="flex items-center justify-center">
                 <Image
