@@ -339,6 +339,32 @@ section[id] {
   }
 }
 
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -364,7 +390,72 @@ section[id] {
   to { opacity: 1; transform: none; }
 }
 
+.hero-rotator {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: baseline;
+  color: var(--color-brand-blue);
+}
+
+.hero-rotator > span {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+
+.hero-rotator > span.is-on {
+  visibility: visible;
+}
+
+.hero-stroke-frame {
+  position: relative;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .hero-fade {
+    animation: hero-fade-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-d1 { animation-delay: 40ms; }
+  .hero-d2 { animation-delay: 80ms; }
+  .hero-d3 { animation-delay: 120ms; }
+  .hero-d4 { animation-delay: 160ms; }
+
+  .hero-rotator > span.is-on {
+    animation: hero-fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-stroke-frame {
+    border-color: transparent;
+  }
+
+  .hero-stroke rect {
+    fill: none;
+    stroke: rgba(20, 33, 61, 0.28);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: hero-stroke 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-stroke-frame .hero-bar {
+    transform-origin: left center;
+    animation: hero-bar 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-stroke-frame .hero-bar-late {
+    animation-delay: 140ms;
+  }
+
+  .hero-draw,
+  .hero-draw-late {
+    animation: hero-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-draw-late {
+    animation-delay: 180ms;
+  }
+
   .hero-enter {
     animation: hero-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -414,9 +505,23 @@ section[id] {
   .reveal,
   .work-shot,
   .card-lift,
-  .card-lift:hover {
+  .card-lift:hover,
+  .hero-fade,
+  .hero-draw,
+  .hero-draw-late,
+  .hero-rotator > span.is-on,
+  .hero-stroke-frame .hero-bar {
+    animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .hero-stroke {
+    display: none;
+  }
+
+  .hero-stroke-frame {
+    border-color: var(--color-line);
   }
 }
 
