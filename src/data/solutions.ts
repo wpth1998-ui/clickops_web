@@ -76,8 +76,8 @@ export const solutionPages: SolutionPage[] = [
     cta: 'Book a consultation',
     relatedWork: {
       href: '/work/maths-for-you',
-      label: 'Maths For You',
-      note: 'Maths For You is a published project about course questions on Messenger.',
+      label: 'Course questions on Messenger',
+      note: 'A published note about answering course questions on Messenger.',
     },
   },
   {

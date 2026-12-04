@@ -20,7 +20,7 @@ export const home = {
     placeholder: true,
   },
   proof: {
-    label: 'Things we have built',
+    label: 'Who it is for',
     placeholder: true,
   },
   servicesIntro: {

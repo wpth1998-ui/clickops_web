@@ -32,6 +32,15 @@
   --color-surface-secondary: #f3f5f8;
   --color-surface-muted: #f3f5f8;
   --color-border: rgba(20, 33, 61, 0.08);
+  --color-line: rgba(20, 33, 61, 0.14);
+  --color-on-navy: #f3f5f8;
+  --color-on-navy-muted: #d5dce6;
+
+  --radius-control: 0.5rem;
+  --radius-frame: 0px;
+
+  --spacing-section: 4.5rem;
+  --spacing-section-lg: 7rem;
   --color-footer-bg: #ffffff;
   --color-footer-heading: #14213d;
   --color-footer-text: #64748b;
@@ -101,25 +110,31 @@ body {
 }
 
 .type-hero {
-  font-size: clamp(2.125rem, 2.8vw, 3rem);
-  line-height: 1.05;
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+  line-height: 0.98;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.038em;
   text-wrap: balance;
   color: var(--color-text-primary);
 }
 
 .type-section {
-  font-size: clamp(1.875rem, 3vw, 2.75rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 3.1vw, 3.25rem);
+  line-height: 1.02;
   font-weight: 600;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.032em;
   text-wrap: balance;
   color: var(--color-text-primary);
 }
 
 .rule {
-  border-top: 1px solid rgba(20, 33, 61, 0.12);
+  border-top: 1px solid var(--color-line);
+}
+
+.frame {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-frame);
+  background: #fff;
 }
 
 .work-shot {
@@ -213,35 +228,24 @@ body {
 }
 
 .section-y {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
 }
 
 @media (min-width: 1024px) {
   .section-y {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+    padding-top: var(--spacing-section-lg);
+    padding-bottom: var(--spacing-section-lg);
   }
 }
 
-.surface-s0 {
-  border: 1px solid rgba(20, 33, 61, 0.08);
-  border-radius: 12px;
-  background: #fff;
-}
-
-.surface-s1 {
-  border: 1px solid rgba(20, 33, 61, 0.08);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--shadow-s1);
-}
-
+.surface-s0,
+.surface-s1,
 .surface-s2 {
-  border: 1px solid rgba(20, 33, 61, 0.08);
-  border-radius: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-frame);
   background: #fff;
-  box-shadow: var(--shadow-s2);
+  box-shadow: none;
 }
 
 .icon-tile {
