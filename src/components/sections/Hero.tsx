@@ -16,8 +16,9 @@ export function Hero() {
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <p className="type-eyebrow">ClickOps · Bangkok</p>
-            <h1 className="type-hero mt-4 max-w-[11em]">{home.hero.headline}</h1>
-            <p className="type-lede mt-6 max-w-[36ch]">{home.hero.lede}</p>
+            <h1 className="type-hero mt-4 max-w-[12em]">{home.hero.headline}</h1>
+            <p className="mt-5 max-w-[36ch] text-base leading-relaxed text-text-secondary">{home.hero.examples}</p>
+            <p className="type-lede mt-4 max-w-[36ch]">{home.hero.lede}</p>
             <CtaPair className="mt-8" />
           </div>
           <div className="lg:col-span-5 lg:pt-6">

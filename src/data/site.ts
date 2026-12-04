@@ -29,6 +29,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/wai-phyo-lin-clickops/'
 export const navLinks = [
   { label: 'Services', href: '/#services' },
   { label: 'Solutions', href: '/#solutions' },
+  { label: 'Pricing', href: '/#pricing' },
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/#founder' },
 ] as const;

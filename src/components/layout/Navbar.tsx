@@ -106,6 +106,9 @@ export function Navbar() {
                   </Link>
                 ))}
               </NavMenu>
+              <SectionLink href="/#pricing" active={pathname === '/' && activeHref === '#pricing'}>
+                Pricing
+              </SectionLink>
               <NavMenu
                 label="Work"
                 active={pathname.startsWith('/work') || (pathname === '/' && activeHref === '#work')}
@@ -201,6 +204,9 @@ export function Navbar() {
                       {page.title}
                     </MobileLink>
                   ))}
+                  <MobileLink href="/#pricing" onClick={closeMobile}>
+                    Pricing
+                  </MobileLink>
                   <li className="px-3 pt-4">
                     <p className="type-eyebrow">Work</p>
                   </li>

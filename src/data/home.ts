@@ -8,13 +8,14 @@
 
 export const home = {
   seo: {
-    title: 'Automation for schools, clinics, shops and agencies',
+    title: 'Automation, web and apps for growing businesses',
     description:
-      'ClickOps builds automation, websites and apps for real estate agencies, schools, clinics and shops. Based in Bangkok. Book a consultation.',
+      'ClickOps builds automation, websites and apps for growing businesses, including real estate agencies, schools, clinics and shops. Based in Bangkok. Book a consultation.',
     placeholder: true,
   },
   hero: {
-    headline: 'Automation, web and apps for real estate agencies, schools, clinics and shops.',
+    headline: 'Automation, web and apps for growing businesses.',
+    examples: 'Built for real estate agencies, schools, clinics and shops, and any growing business.',
     lede: 'We build the system your team uses on Monday. One workflow at a time.',
     cta: 'Book a consultation',
     placeholder: true,
@@ -32,6 +33,12 @@ export const home = {
   solutionsIntro: {
     eyebrow: 'Solutions',
     title: 'Who it is for',
+    placeholder: true,
+  },
+  pricingIntro: {
+    eyebrow: 'Pricing',
+    title: 'Starting points',
+    lede: 'Estimates. Final quote after a free discovery call.',
     placeholder: true,
   },
   workIntro: {

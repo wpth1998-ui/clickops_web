@@ -45,6 +45,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/#pricing" className={linkClass}>
+                  Pricing
+                </Link>
+              </li>
+              <li>
                 <Link href="/#founder" className={linkClass}>
                   About
                 </Link>
