@@ -7,46 +7,41 @@ const clients = [
     src: '/clients/maths-for-you.png',
     width: 258,
     height: 227,
-    logoClass: 'h-12 w-auto sm:h-[4.5rem]',
+    logoClass: 'h-9 w-auto sm:h-12',
   },
   {
     name: 'December Guitar Store',
     src: '/clients/december-guitar.png',
     width: 750,
     height: 750,
-    logoClass: 'h-11 w-11 sm:h-16 sm:w-16',
+    logoClass: 'h-[2.125rem] w-[2.125rem] sm:h-11 sm:w-11',
   },
   {
     name: 'Light Computer',
     src: '/clients/light-computer.jpg',
     width: 900,
     height: 600,
-    logoClass: 'h-[4.75rem] w-auto sm:h-24',
+    logoClass: 'h-[3.25rem] w-auto sm:h-[4.25rem]',
   },
 ] as const;
 
 export function Clients() {
   return (
-    <section className="bg-surface-secondary" aria-label="Clients we've worked with">
+    <section className="bg-white" aria-label="Clients we've worked with">
       <Container>
-        <div className="border-b border-line py-6 lg:py-8">
-          <p className="type-eyebrow">Clients we&apos;ve worked with</p>
-          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="flex flex-col items-center gap-2.5 py-3 sm:flex-row sm:gap-12 sm:py-3">
+          <p className="type-eyebrow shrink-0">Clients we&apos;ve worked with</p>
+          <ul className="flex w-full items-center justify-evenly sm:flex-1">
             {clients.map((client) => (
-              <li key={client.name} className="client-card frame card-lift flex flex-col items-center px-4 py-4 sm:px-5 sm:py-5">
-                <div className="flex h-[4.75rem] items-center justify-center sm:h-24">
-                  <Image
-                    src={client.src}
-                    alt={`${client.name} logo`}
-                    width={client.width}
-                    height={client.height}
-                    sizes="(min-width: 640px) 200px, 240px"
-                    className={`client-logo object-contain ${client.logoClass}`}
-                  />
-                </div>
-                <p className="mt-2 text-center text-xs font-medium leading-snug text-balance text-text-secondary">
-                  {client.name}
-                </p>
+              <li key={client.name} className="flex items-center justify-center">
+                <Image
+                  src={client.src}
+                  alt={`${client.name} logo`}
+                  width={client.width}
+                  height={client.height}
+                  sizes="(min-width: 640px) 120px, 90px"
+                  className={`client-logo object-contain ${client.logoClass}`}
+                />
               </li>
             ))}
           </ul>

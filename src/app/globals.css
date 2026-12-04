@@ -511,7 +511,7 @@ section[id] {
     transition: filter 200ms ease, opacity 200ms ease;
   }
 
-  .client-card:hover .client-logo {
+  .client-logo:hover {
     filter: none;
     opacity: 1;
   }
@@ -550,7 +550,7 @@ section[id] {
   }
 
   .client-logo,
-  .client-card:hover .client-logo {
+  .client-logo:hover {
     filter: none;
     opacity: 1;
   }
