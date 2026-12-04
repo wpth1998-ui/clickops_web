@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Hero } from '@/components/sections/Hero';
+import { Clients } from '@/components/sections/Clients';
 import { Proof } from '@/components/sections/Proof';
 import { Services } from '@/components/sections/Services';
 import { Solutions } from '@/components/sections/Solutions';
@@ -80,6 +81,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main id="main-content" className="flex-1 min-w-0 overflow-x-clip">
         <Hero />
+        <Clients />
         <Proof />
         <Services />
         <Solutions />

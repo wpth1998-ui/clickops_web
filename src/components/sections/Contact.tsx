@@ -428,7 +428,7 @@ function FormField({
 
 function inputClasses(error?: string) {
   return cn(
-    'w-full max-w-full rounded-md border bg-white px-3.5 py-2.5 text-base tracking-[-0.011em] text-text-primary transition-colors sm:text-sm',
+    'min-h-11 w-full max-w-full rounded-[0.75rem] border bg-white px-3.5 py-2.5 text-base tracking-[-0.011em] text-text-primary transition-colors sm:text-sm',
     'focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20',
     error ? 'border-red-400' : 'border-border hover:border-brand-blue/40'
   );

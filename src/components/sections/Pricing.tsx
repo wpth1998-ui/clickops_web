@@ -1,5 +1,6 @@
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
+import { SectionIntro } from '@/components/ui/SectionIntro';
 import { home } from '@/data/home';
 import { monthlyCare, pricingPlans } from '@/data/pricing';
 import { BOOK_HREF, MESSENGER_URL } from '@/data/site';
@@ -7,17 +8,15 @@ import { cn } from '@/lib/utils';
 
 export function Pricing() {
   return (
-    <section id="pricing" className="section-y bg-surface-secondary">
+    <section id="pricing" className="section-y bg-white">
       <Container>
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="type-eyebrow">{home.pricingIntro.eyebrow}</p>
-            <h2 className="type-section mt-3 max-w-[12ch]">{home.pricingIntro.title}</h2>
-          </div>
-          <p className="type-lede lg:col-span-5">{home.pricingIntro.lede}</p>
-        </div>
+        <SectionIntro
+          eyebrow={home.pricingIntro.eyebrow}
+          title={home.pricingIntro.title}
+          lede={home.pricingIntro.lede}
+        />
 
-        <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-3">
+        <div className="mt-10 grid items-stretch gap-4 lg:mt-12 lg:grid-cols-3">
           {pricingPlans.map((plan) => (
             <article
               key={plan.id}
@@ -29,7 +28,7 @@ export function Pricing() {
               <p className={plan.recommended ? 'text-xs font-semibold tracking-[0.08em] text-on-navy uppercase' : 'type-eyebrow'}>
                 {plan.label}
               </p>
-              <h3 className={cn('mt-3 text-[1.75rem] font-semibold tracking-[-0.03em]', plan.recommended ? 'text-on-navy' : 'text-text-primary')}>
+              <h3 className={cn('type-panel mt-3', plan.recommended ? 'text-on-navy' : 'text-text-primary')}>
                 {plan.name}
               </h3>
               <p className={plan.recommended ? 'mt-3 text-[0.9375rem] leading-relaxed text-on-navy-muted' : 'type-body mt-3'}>
@@ -65,7 +64,7 @@ export function Pricing() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    'text-sm font-medium underline-offset-4 hover:underline',
+                    'inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline',
                     plan.recommended ? 'text-on-navy' : 'text-text-primary'
                   )}
                 >
@@ -79,7 +78,7 @@ export function Pricing() {
         <article className="frame mt-4 flex flex-col gap-6 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
           <div className="max-w-[36rem]">
             <p className="type-eyebrow">Add-on</p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-text-primary">{monthlyCare.name}</h3>
+            <h3 className="type-panel mt-2 text-text-primary">{monthlyCare.name}</h3>
             <p className="type-body mt-3">{monthlyCare.summary}</p>
           </div>
           <p className="sm:text-right">

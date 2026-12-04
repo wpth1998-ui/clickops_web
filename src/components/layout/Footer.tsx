@@ -6,7 +6,7 @@ import { home } from '@/data/home';
 import { CONTACT_EMAIL, MESSENGER_URL } from '@/data/site';
 import { solutionPages } from '@/data/solutions';
 
-const linkClass = 'text-sm text-on-navy-muted hover:text-on-navy';
+const linkClass = 'inline-flex min-h-11 items-center text-sm text-on-navy-muted hover:text-on-navy';
 
 export function Footer() {
   return (
