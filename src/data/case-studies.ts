@@ -1,10 +1,10 @@
 export interface CaseStudy {
   id: string;
   href: string;
+  /** Used in metadata only. Do not render this as a headline or a logo. */
   client: string;
-  logo: string;
-  logoWidth: number;
-  logoHeight: number;
+  /** Short label for nav, footer, and breadcrumbs. */
+  navLabel: string;
   title: string;
   seoTitle: string;
   seoDescription: string;
@@ -16,9 +16,6 @@ export interface CaseStudy {
    */
   outcome: string;
   outcomePlaceholder: true;
-  /** Set to a public image path to replace the placeholder frame. */
-  screenshot: string;
-  screenshotAlt: string;
   tags: readonly string[];
   /** A solution page this project can point to without inventing a result. */
   relatedSolution: {
@@ -36,9 +33,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'maths-for-you',
     href: '/work/maths-for-you',
     client: 'Maths For You',
-    logo: '/clients/maths-for-you.png',
-    logoWidth: 258,
-    logoHeight: 227,
+    navLabel: 'Course questions',
     title: 'Messenger AI auto-reply system',
     seoTitle: 'Maths For You Messenger replies',
     seoDescription:
@@ -49,8 +44,6 @@ export const caseStudies: CaseStudy[] = [
       'We built a Messenger AI auto-reply system that responds to those questions for the team.',
     outcome: 'Course questions on Messenger get a reply without a person typing each one.',
     outcomePlaceholder: true,
-    screenshot: '/work/maths-for-you.webp',
-    screenshotAlt: 'Maths For You dashboard for courses, FAQs and leads',
     tags: ['Messenger', 'AI auto-reply'],
     relatedSolution: {
       href: '/solutions/schools',
@@ -62,9 +55,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'light-computer',
     href: '/work/light-computer',
     client: 'Light Computer',
-    logo: '/clients/light-computer.jpg',
-    logoWidth: 900,
-    logoHeight: 600,
+    navLabel: 'Customer questions',
     title: 'AI customer service',
     seoTitle: 'Light Computer customer questions',
     seoDescription:
@@ -75,8 +66,6 @@ export const caseStudies: CaseStudy[] = [
       'We built an AI customer-service system that answers those questions for the business.',
     outcome: 'Customer questions in chat get a reply without waiting until someone on the team is free.',
     outcomePlaceholder: true,
-    screenshot: '/work/light-computer.webp',
-    screenshotAlt: 'Light Computer dashboard for inquiries and the assistant',
     tags: ['Customer chat', 'AI replies'],
     relatedSolution: null,
   },

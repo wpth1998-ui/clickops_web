@@ -1,12 +1,18 @@
-import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { WorkflowFrame } from '@/components/ui/WorkflowFrame';
 import { home } from '@/data/home';
 import { product } from '@/data/product';
 
+const rows = [
+  { index: '01', title: 'Enrolment', note: product.benefits[0] },
+  { index: '02', title: 'Payments', note: product.benefits[1] },
+  { index: '03', title: 'Questions', note: product.benefits[2] },
+];
+
 export function Product() {
   return (
-    <section id="product" className="bg-white">
+    <section id="product" className="bg-surface-secondary">
       <Container>
         <div className="rule grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
           <div className="lg:col-span-5">
@@ -24,15 +30,8 @@ export function Product() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
-          <div className="lg:col-span-7 lg:-mr-[8vw]">
-            <Image
-              src={product.screenshot}
-              alt={product.screenshotAlt}
-              width={product.screenshotWidth}
-              height={product.screenshotHeight}
-              sizes="(min-width: 1024px) 68vw, 100vw"
-              className="h-auto w-full border border-[rgba(20,33,61,0.12)]"
-            />
+          <div className="lg:col-span-7">
+            <WorkflowFrame label="EduAutomate" rows={rows} />
           </div>
         </div>
       </Container>

@@ -27,7 +27,7 @@ export function Button({
   const isInactive = Boolean(disabled || loading);
 
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 rounded-lg font-sans text-sm font-medium leading-none tracking-[-0.011em] transition-[color,background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none [&_svg]:shrink-0';
+    'inline-flex items-center justify-center gap-2 rounded-[0.75rem] font-sans text-sm font-medium leading-none tracking-[-0.011em] shadow-[var(--shadow-rest)] transition-[color,background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-raised)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none [&_svg]:shrink-0';
 
   const variants = {
     primary: 'bg-cta text-on-cta hover:bg-cta-hover',

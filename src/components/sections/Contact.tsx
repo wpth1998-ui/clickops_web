@@ -13,6 +13,7 @@ import { ConsultationCalendar } from '@/components/ui/ConsultationCalendar';
 import { Reveal } from '@/components/ui/Reveal';
 import { parseConsultationSlotId } from '@/lib/consultation-slots';
 import { CONTACT_EMAIL } from '@/data/site';
+import { CtaPair } from '@/components/ui/CtaPair';
 import { home } from '@/data/home';
 
 const turnstileEnabled = isTurnstileConfigured();
@@ -171,6 +172,7 @@ export function Contact() {
           <Reveal className="min-w-0">
             <h2 className="type-section">{home.finalCta.title}</h2>
             <p className="type-lede mt-3 max-w-md">{home.finalCta.lede}</p>
+            <CtaPair className="mt-6" />
 
             <dl className="mt-8 space-y-5">
               <div>
@@ -192,7 +194,7 @@ export function Contact() {
           </Reveal>
 
           {isSuccess ? (
-            <div className="rounded-lg border border-border bg-white p-8 text-center sm:p-10">
+            <div className="frame p-8 text-center sm:p-10">
               <div className="mb-4 flex justify-center">
                 <CheckCircle className="h-8 w-8 text-brand-blue" aria-hidden />
               </div>

@@ -9,7 +9,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import { caseStudies } from '@/data/case-studies';
-import { BOOK_HREF, navLinks } from '@/data/site';
+import { BOOK_HREF, MESSENGER_URL, navLinks } from '@/data/site';
 import { solutionPages } from '@/data/solutions';
 import { cn } from '@/lib/utils';
 
@@ -17,7 +17,6 @@ const menuLinkClass =
   'block px-4 py-2 text-sm text-text-secondary hover:text-text-primary';
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const canPortal = useSyncExternalStore(
@@ -54,13 +53,6 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
@@ -80,13 +72,12 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200',
-          scrolled ? 'border-border bg-white/80' : 'border-transparent bg-white/80'
+          'fixed inset-x-0 top-0 z-50 border-b border-line bg-white'
         )}
       >
         <Container>
           <nav
-            className="flex h-14 items-center justify-between gap-3"
+            className="flex h-16 items-center justify-between gap-3"
             aria-label="Main"
           >
             <Link href="/" className="min-w-0 shrink" aria-label="ClickOps home">
@@ -115,6 +106,9 @@ export function Navbar() {
                   </Link>
                 ))}
               </NavMenu>
+              <SectionLink href="/#pricing" active={pathname === '/' && activeHref === '#pricing'}>
+                Pricing
+              </SectionLink>
               <NavMenu
                 label="Work"
                 active={pathname.startsWith('/work') || (pathname === '/' && activeHref === '#work')}
@@ -129,7 +123,7 @@ export function Navbar() {
                     className={menuLinkClass}
                     aria-current={pathname === study.href ? 'page' : undefined}
                   >
-                    {study.client}
+                    {study.navLabel}
                   </Link>
                 ))}
               </NavMenu>
@@ -210,21 +204,27 @@ export function Navbar() {
                       {page.title}
                     </MobileLink>
                   ))}
+                  <MobileLink href="/#pricing" onClick={closeMobile}>
+                    Pricing
+                  </MobileLink>
                   <li className="px-3 pt-4">
                     <p className="type-eyebrow">Work</p>
                   </li>
                   {caseStudies.map((study) => (
                     <MobileLink key={study.href} href={study.href} onClick={closeMobile}>
-                      {study.client}
+                      {study.navLabel}
                     </MobileLink>
                   ))}
                   <MobileLink href="/#founder" onClick={closeMobile}>
                     About
                   </MobileLink>
                 </ul>
-                <div className="border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <div className="space-y-2 border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                   <Button href={BOOK_HREF} className="w-full" onClick={closeMobile}>
                     Book a consultation
+                  </Button>
+                  <Button href={MESSENGER_URL} target="_blank" variant="secondary" className="w-full" onClick={closeMobile}>
+                    Message on Messenger
                   </Button>
                 </div>
               </div>
@@ -277,7 +277,7 @@ function NavMenu({
       >
         {label}
       </summary>
-      <div className="absolute left-0 top-full z-50 mt-3 min-w-56 border border-[rgba(20,33,61,0.12)] bg-white py-2">
+      <div className="frame absolute left-0 top-full z-50 mt-3 min-w-56 py-2">
         {children}
       </div>
     </details>

@@ -1,40 +1,40 @@
-import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
-import { Button } from '@/components/ui/Button';
+import { CtaPair } from '@/components/ui/CtaPair';
+import { WorkflowFrame } from '@/components/ui/WorkflowFrame';
 import { home } from '@/data/home';
-import { BOOK_HREF } from '@/data/site';
+
+const rows = [
+  { index: '01', title: 'Enquiry', note: 'A question arrives in the channel the team already uses.' },
+  { index: '02', title: 'Reply', note: 'The first answer goes back without a second inbox.' },
+  { index: '03', title: 'Record', note: 'The next step stays with the person who owns it.' },
+] as const;
 
 export function Hero() {
   return (
-    <section id="top" className="bg-white pb-20 pt-32 lg:pb-28 lg:pt-40">
+    <section id="top" className="bg-white pb-16 pt-32 lg:pb-20 lg:pt-40">
       <Container>
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
-            <h1 className="type-hero max-w-[18em]">{home.hero.headline}</h1>
-            <p className="type-lede mt-6 max-w-[38ch]">{home.hero.lede}</p>
-            <div className="mt-8">
-              <Button href={BOOK_HREF}>{home.hero.cta}</Button>
-            </div>
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-7">
+            <p className="type-eyebrow">ClickOps · Bangkok</p>
+            <h1 className="type-hero mt-4 max-w-[12em]">{home.hero.headline}</h1>
+            <p className="mt-5 max-w-[36ch] text-base leading-relaxed text-text-secondary">{home.hero.examples}</p>
+            <p className="type-lede mt-4 max-w-[36ch]">{home.hero.lede}</p>
+            <CtaPair className="mt-8" />
           </div>
-          <div className="relative lg:col-span-6 lg:pt-2">
-            <Image
-              src="/work/maths-for-you.webp"
-              alt="Maths For You dashboard for courses, FAQs and leads"
-              width={1600}
-              height={854}
-              priority
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              className="h-auto w-full border border-[rgba(20,33,61,0.12)]"
-            />
-            <div className="relative z-10 mt-4 ml-6 w-[72%] border border-[rgba(20,33,61,0.12)] bg-white sm:ml-10 sm:w-[62%]">
-              <Image
-                src="/work/light-computer.webp"
-                alt="Light Computer dashboard for inquiries and the assistant"
-                width={1600}
-                height={854}
-                sizes="(min-width: 1024px) 26vw, 62vw"
-                className="h-auto w-full"
-              />
+          <div className="lg:col-span-5 lg:pt-6">
+            <WorkflowFrame label="One workflow" rows={rows} />
+            <div className="frame mt-4 grid grid-cols-3">
+              {['Automation', 'Web', 'Apps'].map((item, index) => (
+                <p
+                  key={item}
+                  className={`px-3 py-4 text-sm font-semibold tracking-[-0.02em] text-text-primary ${
+                    index > 0 ? 'border-l border-line' : ''
+                  }`}
+                >
+                  <span className="type-mono mb-2 block">0{index + 1}</span>
+                  {item}
+                </p>
+              ))}
             </div>
           </div>
         </div>

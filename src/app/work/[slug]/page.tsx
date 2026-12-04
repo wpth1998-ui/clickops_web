@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { CtaPair } from '@/components/ui/CtaPair';
+import { WorkflowFrame } from '@/components/ui/WorkflowFrame';
 import { caseStudies, getCaseStudy } from '@/data/case-studies';
-import { absoluteUrl, BOOK_HREF, SITE_UPDATED } from '@/data/site';
+import { absoluteUrl, SITE_UPDATED } from '@/data/site';
 import { solutionPages } from '@/data/solutions';
 
 export function generateStaticParams() {
@@ -53,7 +53,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     headline: `${study.client} — ${study.title}`,
     name: study.client,
     description: study.seoDescription,
-    image: absoluteUrl(study.screenshot),
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     author: { '@type': 'Organization', name: 'ClickOps', url: absoluteUrl('/') },
@@ -65,47 +64,31 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <SiteFrame>
       <JsonLd data={jsonLd} />
-      <main id="main-content" className="flex-1 min-w-0 overflow-x-clip bg-white pb-20 pt-28 lg:pb-28 lg:pt-32">
+      <main id="main-content" className="flex-1 min-w-0 overflow-x-clip bg-white pb-20 pt-32 lg:pb-28 lg:pt-40">
         <Container>
           <Breadcrumbs
             items={[
               { name: 'Home', href: '/' },
               { name: 'Work', href: '/#work' },
-              { name: study.client, href: study.href },
+              { name: study.navLabel, href: study.href },
             ]}
           />
-          <p className="type-eyebrow mt-10">Work</p>
-          <h1 className="type-hero mt-3 max-w-[16em]">{study.client}</h1>
-          <p className="type-lede mt-6 max-w-[42ch]">{study.title}</p>
-
-          <div className="mt-14 grid max-w-[40rem] gap-10">
-            <section>
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">The old process</h2>
-              <p className="type-body mt-3">{study.problem}</p>
-            </section>
-            <section>
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">What we built</h2>
-              <p className="type-body mt-3">{study.solution}</p>
-            </section>
-          </div>
-
-          <Image
-            src={study.screenshot}
-            alt={study.screenshotAlt}
-            width={1600}
-            height={854}
-            priority
-            sizes="(min-width: 1024px) 960px, 100vw"
-            className="mt-12 h-auto w-full border border-[rgba(20,33,61,0.12)]"
-          />
-
-          <section className="mt-12 max-w-[40rem]">
-            <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">Outcome</h2>
-            <p className="type-body mt-3">{study.outcome}</p>
-          </section>
-
-          <div className="mt-10">
-            <Button href={BOOK_HREF}>Book a consultation</Button>
+          <div className="mt-10 grid items-start gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="type-eyebrow">Selected work</p>
+              <h1 className="type-hero mt-3 max-w-[12em]">{study.title}</h1>
+              <p className="type-lede mt-6 max-w-[42ch]">{study.outcome}</p>
+              <CtaPair className="mt-8" />
+            </div>
+            <WorkflowFrame
+              className="lg:col-span-5"
+              label="The note"
+              rows={[
+                { index: '01', title: 'The old process', note: study.problem },
+                { index: '02', title: 'What we built', note: study.solution },
+                { index: '03', title: 'Outcome', note: study.outcome },
+              ]}
+            />
           </div>
 
           <div className="mt-16 grid gap-12 lg:grid-cols-2">
@@ -115,7 +98,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 {others.map((item) => (
                   <li key={item.href} className="rule">
                     <Link href={item.href} className="block py-4 font-semibold tracking-[-0.02em] text-text-primary">
-                      {item.client}
+                      {item.navLabel}
                     </Link>
                   </li>
                 ))}

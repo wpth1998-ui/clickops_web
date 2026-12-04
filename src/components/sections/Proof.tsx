@@ -1,24 +1,24 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { home } from '@/data/home';
-import { caseStudies } from '@/data/case-studies';
+import { solutionPages } from '@/data/solutions';
 
 export function Proof() {
   return (
-    <section id="proof" className="bg-white" aria-label={home.proof.label}>
+    <section className="bg-surface-secondary py-8 lg:py-10" aria-label={home.proof.label}>
       <Container>
-        <div className="rule flex flex-col gap-4 py-6 sm:flex-row sm:items-baseline sm:justify-between">
-          <p className="type-eyebrow">{home.proof.label}</p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2">
-            {caseStudies.map((study) => (
-              <li key={study.id}>
-                <Link href={study.href} className="text-sm text-text-primary hover:text-brand-blue">
-                  {study.client}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {solutionPages.map((page) => (
+            <li key={page.href}>
+              <Link href={page.href} className="frame card-lift group flex min-h-28 flex-col justify-between p-6 sm:p-7">
+                <span className="type-mono">{page.index}</span>
+                <span className="mt-4 text-lg font-semibold tracking-[-0.02em] text-text-primary group-hover:text-brand-blue">
+                  {page.title}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

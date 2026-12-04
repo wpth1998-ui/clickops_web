@@ -3,9 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteFrame } from '@/components/layout/SiteFrame';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
-import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
-import { BOOK_HREF } from '@/data/site';
+import { CtaPair } from '@/components/ui/CtaPair';
 import { getSolutionPage, solutionPages } from '@/data/solutions';
 
 export function generateStaticParams() {
@@ -46,7 +45,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
   return (
     <SiteFrame>
-      <main id="main-content" className="flex-1 min-w-0 overflow-x-clip bg-white pb-20 pt-28 lg:pb-28 lg:pt-32">
+      <main id="main-content" className="flex-1 min-w-0 overflow-x-clip bg-white pb-20 pt-32 lg:pb-28 lg:pt-40">
         <Container>
           <Breadcrumbs
             items={[
@@ -55,29 +54,40 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               { name: page.title, href: page.href },
             ]}
           />
-          <p className="type-eyebrow mt-10">Solutions · {page.index}</p>
-          <h1 className="type-hero mt-3 max-w-[16em]">{page.h1}</h1>
-          <p className="type-lede mt-6 max-w-[42ch]">{page.description}</p>
-
-          <div className="mt-14 max-w-[40rem] space-y-10">
-            <section>
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">The problem</h2>
-              <p className="type-body mt-3">{page.problem}</p>
-            </section>
-            <section>
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">What we build</h2>
-              <p className="type-body mt-3">{page.build}</p>
-            </section>
-            <section>
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">
-                How it works with Messenger
-              </h2>
-              <p className="type-body mt-3">{page.messenger}</p>
-            </section>
-          </div>
-
-          <div className="mt-10">
-            <Button href={BOOK_HREF}>{page.cta}</Button>
+          <div className="mt-10 grid items-start gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="type-eyebrow">Solutions · {page.index}</p>
+              <h1 className="type-hero mt-3 max-w-[12em]">{page.h1}</h1>
+              <p className="type-lede mt-6 max-w-[42ch]">{page.description}</p>
+              <div className="mt-10 space-y-8">
+                <section>
+                  <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">The problem</h2>
+                  <p className="type-body mt-3">{page.problem}</p>
+                </section>
+                <section>
+                  <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">What we build</h2>
+                  <p className="type-body mt-3">{page.build}</p>
+                </section>
+                <section>
+                  <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">
+                    How it works with Messenger
+                  </h2>
+                  <p className="type-body mt-3">{page.messenger}</p>
+                </section>
+              </div>
+              <CtaPair className="mt-10" />
+            </div>
+            <aside className="frame p-1 lg:col-span-4 lg:col-start-9 lg:mt-16">
+              <p className="type-mono border-b border-line px-5 py-3">On this page</p>
+              <ol>
+                {['The problem', 'What we build', 'Messenger'].map((item, index) => (
+                  <li key={item} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-line px-5 py-4 last:border-b-0">
+                    <span className="type-mono">0{index + 1}</span>
+                    <span className="text-sm font-semibold tracking-[-0.02em] text-text-primary">{item}</span>
+                  </li>
+                ))}
+              </ol>
+            </aside>
           </div>
 
           {page.relatedWork ? (
