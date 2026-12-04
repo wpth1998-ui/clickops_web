@@ -16,15 +16,17 @@ export function Founder() {
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="frame lg:col-span-5">
-            <Image
-              src="/founder.webp"
-              alt="Wai Phyo Lin, Founder of ClickOps"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1024px) min(800px, 42vw), 100vw"
-              className="aspect-[4/5] h-auto w-full max-w-[800px] object-cover object-[center_18%]"
-            />
+            <div className="p-6 sm:p-8">
+              <Image
+                src="/founder.webp"
+                alt="Wai Phyo Lin, Founder of ClickOps"
+                width={1600}
+                height={1600}
+                quality={90}
+                sizes="(min-width: 1024px) min(800px, 42vw), 100vw"
+                className="aspect-square h-auto w-full max-w-[800px] rounded-full border border-line object-cover object-[center_38%]"
+              />
+            </div>
             <p className="border-t border-line px-4 py-3 text-sm font-medium text-text-primary">
               Wai Phyo Lin · Founder
             </p>
