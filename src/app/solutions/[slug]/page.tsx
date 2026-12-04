@@ -77,7 +77,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               </div>
               <CtaPair className="mt-10" />
             </div>
-            <aside className="frame lg:col-span-4 lg:col-start-9 lg:mt-16">
+            <aside className="frame p-1 lg:col-span-4 lg:col-start-9 lg:mt-16">
               <p className="type-mono border-b border-line px-5 py-3">On this page</p>
               <ol>
                 {['The problem', 'What we build', 'Messenger'].map((item, index) => (

@@ -4,7 +4,7 @@ import { services } from '@/data/services';
 
 export function Services() {
   return (
-    <section id="services" className="section-y bg-white">
+    <section id="services" className="section-y bg-surface-secondary">
       <Container>
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -14,14 +14,14 @@ export function Services() {
           <p className="type-lede lg:col-span-5">{home.servicesIntro.lede}</p>
         </div>
 
-        <div className="mt-12 grid border border-line lg:grid-cols-3">
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {services.map((service, index) => (
             <article
               key={service.index}
               className={
                 index === 0
-                  ? 'bg-cta p-6 text-on-navy sm:p-8 lg:border-r lg:border-line'
-                  : 'border-t border-line p-6 sm:p-8 lg:border-t-0 lg:border-r lg:border-line lg:last:border-r-0'
+                  ? 'surface-navy card-lift p-7 text-on-navy sm:p-9'
+                  : 'frame card-lift p-7 sm:p-9'
               }
             >
               <ServiceMark name={service.title} onNavy={index === 0} />

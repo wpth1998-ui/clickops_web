@@ -35,8 +35,12 @@ Inter, with `cv11` and `ss03`. Sizes live in the `.type-*` classes in `src/app/g
 ## Space, radius, shadow
 
 - Section padding: `4.5rem`, `7rem` from `1024px` (`.section-y`).
-- Frames use `--radius-frame: 0`. Buttons and inputs use `--radius-control: 0.5rem`.
-- Shadows are off on frames. Separation is a 1px line, not a floating card.
+- Cards and buttons share `--radius-frame` and `--radius-control`: `0.75rem`.
+- A card is a white surface, a 1px hairline (`rgba(20, 33, 61, 0.1)`), and a layered navy shadow. On `#F3F5F8` bands the white surface is what lifts the card. Navy panels use the same shadow.
+- `--shadow-rest`: `0 1px 2px rgba(20, 33, 61, 0.05), 0 10px 24px -12px rgba(20, 33, 61, 0.16)`.
+- `--shadow-raised`: `0 2px 4px rgba(20, 33, 61, 0.06), 0 22px 40px -16px rgba(20, 33, 61, 0.22)`.
+- `.frame`, `.surface-s0`, `.surface-s1`, and `.surface-s2` sit at rest. `.card-lift` rises 4px and takes the raised shadow on hover. Reduced motion keeps the shadow and skips the move.
+- Card padding is `1.75rem`, `2.25rem` from `640px`.
 - Container max width is `1200px`.
 
 ## Components

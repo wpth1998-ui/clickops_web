@@ -17,7 +17,7 @@ export function Solutions() {
             Four kinds of business. The same practice: one workflow, then the next.
           </p>
         </div>
-        <div className="mt-12 grid border border-line bg-white sm:grid-cols-2">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {solutionPages.map((solution, index) => {
             const navy = index === 3;
             return (
@@ -26,10 +26,8 @@ export function Solutions() {
                 href={solution.href}
                 className={
                   navy
-                    ? 'group flex min-h-64 flex-col justify-between bg-cta p-6 text-on-navy sm:p-8'
-                    : `group flex min-h-64 flex-col justify-between border-line p-6 sm:p-8 ${
-                        index % 2 === 0 ? 'sm:border-r' : ''
-                      } ${index < 2 ? 'border-b' : 'max-sm:border-b'}`
+                    ? 'surface-navy card-lift group flex min-h-64 flex-col justify-between p-7 text-on-navy sm:p-9'
+                    : 'frame card-lift group flex min-h-64 flex-col justify-between p-7 sm:p-9'
                 }
               >
                 <span className="flex items-center justify-between">

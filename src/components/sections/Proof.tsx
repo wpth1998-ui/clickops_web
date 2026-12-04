@@ -5,12 +5,12 @@ import { solutionPages } from '@/data/solutions';
 
 export function Proof() {
   return (
-    <section className="border-y border-line bg-white" aria-label={home.proof.label}>
+    <section className="bg-surface-secondary py-8 lg:py-10" aria-label={home.proof.label}>
       <Container>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {solutionPages.map((page) => (
-            <li key={page.href} className="border-line sm:odd:border-r lg:border-r lg:last:border-r-0">
-              <Link href={page.href} className="group flex min-h-24 flex-col justify-between py-5 sm:px-5 lg:px-6">
+            <li key={page.href}>
+              <Link href={page.href} className="frame card-lift group flex min-h-28 flex-col justify-between p-6 sm:p-7">
                 <span className="type-mono">{page.index}</span>
                 <span className="mt-4 text-lg font-semibold tracking-[-0.02em] text-text-primary group-hover:text-brand-blue">
                   {page.title}

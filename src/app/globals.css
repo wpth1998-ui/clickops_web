@@ -36,8 +36,8 @@
   --color-on-navy: #f3f5f8;
   --color-on-navy-muted: #d5dce6;
 
-  --radius-control: 0.5rem;
-  --radius-frame: 0px;
+  --radius-control: 0.75rem;
+  --radius-frame: 0.75rem;
 
   --spacing-section: 4.5rem;
   --spacing-section-lg: 7rem;
@@ -56,9 +56,12 @@
   --text-md: 1.375rem;
   --text-md-lg: 1.625rem;
 
-  --shadow-s1: 0 1px 2px rgba(20, 33, 61, 0.06), 0 8px 24px -8px rgba(20, 33, 61, 0.1);
-  --shadow-s2: 0 2px 4px rgba(20, 33, 61, 0.06), 0 24px 48px -16px rgba(20, 33, 61, 0.18);
-  --shadow-soft: var(--shadow-s1);
+  /* Layered navy shadows. A tight contact shadow plus a soft drop. No glow. */
+  --shadow-rest: 0 1px 2px rgba(20, 33, 61, 0.05), 0 10px 24px -12px rgba(20, 33, 61, 0.16);
+  --shadow-raised: 0 2px 4px rgba(20, 33, 61, 0.06), 0 22px 40px -16px rgba(20, 33, 61, 0.22);
+  --shadow-s1: var(--shadow-rest);
+  --shadow-s2: var(--shadow-raised);
+  --shadow-soft: var(--shadow-rest);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -131,10 +134,32 @@ body {
   border-top: 1px solid var(--color-line);
 }
 
-.frame {
-  border: 1px solid var(--color-line);
+.frame,
+.surface-s0,
+.surface-s1,
+.surface-s2 {
+  border: 1px solid rgba(20, 33, 61, 0.1);
   border-radius: var(--radius-frame);
   background: #fff;
+  box-shadow: var(--shadow-rest);
+}
+
+.surface-navy {
+  border: 1px solid rgba(20, 33, 61, 0.4);
+  border-radius: var(--radius-frame);
+  background: #14213d;
+  box-shadow: var(--shadow-rest);
+}
+
+.card-lift {
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-raised);
 }
 
 .work-shot {
@@ -239,14 +264,6 @@ body {
   }
 }
 
-.surface-s0,
-.surface-s1,
-.surface-s2 {
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-frame);
-  background: #fff;
-  box-shadow: none;
-}
 
 .icon-tile {
   display: inline-flex;
@@ -395,7 +412,9 @@ section[id] {
   }
 
   .reveal,
-  .work-shot {
+  .work-shot,
+  .card-lift,
+  .card-lift:hover {
     opacity: 1 !important;
     transform: none !important;
   }

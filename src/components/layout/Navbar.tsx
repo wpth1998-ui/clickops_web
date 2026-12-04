@@ -271,7 +271,7 @@ function NavMenu({
       >
         {label}
       </summary>
-      <div className="absolute left-0 top-full z-50 mt-3 min-w-56 border border-[rgba(20,33,61,0.12)] bg-white py-2">
+      <div className="frame absolute left-0 top-full z-50 mt-3 min-w-56 py-2">
         {children}
       </div>
     </details>

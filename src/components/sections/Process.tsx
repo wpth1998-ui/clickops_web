@@ -13,11 +13,11 @@ export function Process() {
           </div>
           <p className="type-lede lg:col-span-5 lg:col-start-8">{home.processIntro.lede}</p>
         </div>
-        <ol className="mt-12 grid border border-line bg-white lg:grid-cols-3">
+        <ol className="mt-12 grid gap-4 lg:grid-cols-3">
           {processStages.map((stage) => (
             <li
               key={stage.index}
-              className="flex flex-col border-line p-6 sm:p-8 max-lg:border-b max-lg:last:border-b-0 lg:border-r lg:last:border-r-0"
+              className="frame card-lift flex flex-col p-7 sm:p-9"
             >
               <span className="flex h-11 w-11 items-center justify-center border border-line text-sm font-semibold tracking-[-0.02em] text-text-primary">
                 {stage.index}

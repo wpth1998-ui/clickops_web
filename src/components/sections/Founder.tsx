@@ -40,9 +40,9 @@ export function Founder() {
                 </p>
               ))}
             </div>
-            <ul className="mt-8 border-y border-line">
+            <ul className="frame mt-8">
               {facts.map((fact) => (
-                <li key={fact.index} className="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line py-4 last:border-b-0">
+                <li key={fact.index} className="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line px-5 py-4 last:border-b-0">
                   <span className="type-mono">{fact.index}</span>
                   <span className="text-sm font-medium text-text-primary">{fact.label}</span>
                 </li>

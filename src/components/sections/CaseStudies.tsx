@@ -5,7 +5,7 @@ import { caseStudies } from '@/data/case-studies';
 
 export function CaseStudies() {
   return (
-    <section id="work" className="section-y bg-white">
+    <section id="work" className="section-y bg-surface-secondary">
       <Container>
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -15,11 +15,11 @@ export function CaseStudies() {
           <p className="type-lede lg:col-span-5">{home.workIntro.lede}</p>
         </div>
 
-        <div className="mt-12 grid border border-line lg:grid-cols-2">
+        <div className="mt-12 grid gap-4 lg:grid-cols-2">
           {caseStudies.map((study, index) => (
             <article
               key={study.id}
-              className="flex flex-col border-line p-6 sm:p-8 lg:border-r lg:last:border-r-0 max-lg:border-b max-lg:last:border-b-0"
+              className="frame card-lift flex flex-col p-7 sm:p-9"
             >
               <p className="type-mono">0{index + 1}</p>
               <h3 className="mt-4 text-[1.75rem] font-semibold tracking-[-0.03em] text-text-primary">

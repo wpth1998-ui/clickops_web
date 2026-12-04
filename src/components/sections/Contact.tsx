@@ -194,7 +194,7 @@ export function Contact() {
           </Reveal>
 
           {isSuccess ? (
-            <div className="rounded-lg border border-border bg-white p-8 text-center sm:p-10">
+            <div className="frame p-8 text-center sm:p-10">
               <div className="mb-4 flex justify-center">
                 <CheckCircle className="h-8 w-8 text-brand-blue" aria-hidden />
               </div>
