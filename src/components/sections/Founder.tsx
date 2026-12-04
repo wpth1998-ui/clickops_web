@@ -12,11 +12,11 @@ const facts = [
 
 export function Founder() {
   return (
-    <section id="founder" className="section-y bg-white">
+    <section id="founder" className="section-y bg-surface-secondary">
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="frame lg:col-span-5">
-            <div className="p-6 sm:p-8">
+            <div className="p-7 sm:p-9">
               <Image
                 src="/founder.webp"
                 alt="Wai Phyo Lin, Founder of ClickOps"

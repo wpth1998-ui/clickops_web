@@ -10,9 +10,9 @@ export function Proof() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {solutionPages.map((page) => (
             <li key={page.href}>
-              <Link href={page.href} className="frame card-lift group flex min-h-28 flex-col justify-between p-6 sm:p-7">
+              <Link href={page.href} className="frame card-lift group flex min-h-28 flex-col justify-between p-7 sm:p-9">
                 <span className="type-mono">{page.index}</span>
-                <span className="mt-4 text-lg font-semibold tracking-[-0.02em] text-text-primary group-hover:text-brand-blue">
+                <span className="mt-4 text-lg font-semibold leading-tight tracking-[-0.02em] text-balance text-text-primary group-hover:text-brand-blue">
                   {page.title}
                 </span>
               </Link>

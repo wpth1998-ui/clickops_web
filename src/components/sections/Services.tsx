@@ -1,20 +1,19 @@
 import { Container } from '@/components/ui/Container';
+import { SectionIntro } from '@/components/ui/SectionIntro';
 import { home } from '@/data/home';
 import { services } from '@/data/services';
 
 export function Services() {
   return (
-    <section id="services" className="section-y bg-surface-secondary">
+    <section id="services" className="section-y bg-white">
       <Container>
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="type-eyebrow">{home.servicesIntro.eyebrow}</p>
-            <h2 className="type-section mt-3 max-w-[12ch]">{home.servicesIntro.title}</h2>
-          </div>
-          <p className="type-lede lg:col-span-5">{home.servicesIntro.lede}</p>
-        </div>
+        <SectionIntro
+          eyebrow={home.servicesIntro.eyebrow}
+          title={home.servicesIntro.title}
+          lede={home.servicesIntro.lede}
+        />
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 lg:mt-12 lg:grid-cols-3">
           {services.map((service, index) => (
             <article
               key={service.index}
@@ -28,13 +27,7 @@ export function Services() {
               <p className={index === 0 ? 'mt-8 font-mono text-xs tracking-[0.08em] text-on-navy-muted' : 'type-mono mt-8'}>
                 {service.index}
               </p>
-              <h3
-                className={
-                  index === 0
-                    ? 'mt-3 text-[1.65rem] font-semibold tracking-[-0.03em] text-on-navy'
-                    : 'type-card mt-3'
-                }
-              >
+              <h3 className={index === 0 ? 'type-panel mt-3 text-on-navy' : 'type-panel mt-3'}>
                 {service.title}
               </h3>
               <p className={index === 0 ? 'mt-4 text-[0.9375rem] leading-relaxed text-on-navy-muted' : 'type-body mt-4'}>

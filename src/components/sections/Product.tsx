@@ -12,9 +12,9 @@ const rows = [
 
 export function Product() {
   return (
-    <section id="product" className="bg-surface-secondary">
+    <section id="product" className="section-y bg-white">
       <Container>
-        <div className="rule grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <p className="type-eyebrow">{home.productIntro.eyebrow}</p>
             <h2 className="type-section mt-3">{home.productIntro.title}</h2>
@@ -23,7 +23,7 @@ export function Product() {
               href={product.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-text-primary"
+              className="group mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-text-primary"
             >
               {home.productIntro.cta}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />

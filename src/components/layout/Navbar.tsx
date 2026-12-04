@@ -249,7 +249,7 @@ function SectionLink({
     <Link
       href={href}
       className={cn(
-        'text-sm font-medium tracking-[-0.011em] text-text-secondary transition-colors duration-200 hover:text-text-primary hover:shadow-[inset_0_-2px_0_#2563EB]',
+        'inline-flex min-h-11 items-center text-sm font-medium tracking-[-0.011em] text-text-secondary transition-colors duration-200 hover:text-text-primary hover:shadow-[inset_0_-2px_0_#2563EB]',
         active && 'text-text-primary shadow-[inset_0_-2px_0_#2563EB]'
       )}
     >
@@ -271,7 +271,7 @@ function NavMenu({
     <details className="relative">
       <summary
         className={cn(
-          'cursor-pointer list-none text-sm font-medium tracking-[-0.011em] text-text-secondary transition-colors duration-200 hover:text-text-primary hover:shadow-[inset_0_-2px_0_#2563EB] [&::-webkit-details-marker]:hidden',
+          'inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-medium tracking-[-0.011em] text-text-secondary transition-colors duration-200 hover:text-text-primary hover:shadow-[inset_0_-2px_0_#2563EB] [&::-webkit-details-marker]:hidden',
           active && 'text-text-primary shadow-[inset_0_-2px_0_#2563EB]'
         )}
       >

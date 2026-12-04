@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { SectionIntro } from '@/components/ui/SectionIntro';
 import { home } from '@/data/home';
 import { solutionPages } from '@/data/solutions';
 
@@ -8,16 +9,12 @@ export function Solutions() {
   return (
     <section id="solutions" className="section-y bg-surface-secondary">
       <Container>
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="type-eyebrow">{home.solutionsIntro.eyebrow}</p>
-            <h2 className="type-section mt-3 max-w-[10ch]">{home.solutionsIntro.title}</h2>
-          </div>
-          <p className="type-lede lg:col-span-5">
-            Four kinds of business. The same practice: one workflow, then the next.
-          </p>
-        </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        <SectionIntro
+          eyebrow={home.solutionsIntro.eyebrow}
+          title={home.solutionsIntro.title}
+          lede="Four kinds of business. The same practice: one workflow, then the next."
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12">
           {solutionPages.map((solution, index) => {
             const navy = index === 3;
             return (
@@ -40,13 +37,7 @@ export function Solutions() {
                   />
                 </span>
                 <span>
-                  <span
-                    className={
-                      navy
-                        ? 'block text-[1.75rem] font-semibold tracking-[-0.03em]'
-                        : 'block text-[1.75rem] font-semibold tracking-[-0.03em] text-text-primary'
-                    }
-                  >
+                  <span className={navy ? 'type-panel block' : 'type-panel block text-text-primary'}>
                     {solution.title}
                   </span>
                   <span className={navy ? 'mt-3 block text-[0.9375rem] leading-relaxed text-on-navy-muted' : 'type-body mt-3 block'}>

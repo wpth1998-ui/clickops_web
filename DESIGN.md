@@ -26,7 +26,8 @@ Inter, with `cv11` and `ss03`. Sizes live in the `.type-*` classes in `src/app/g
 | --- | --- |
 | `.type-hero` | Page title. `clamp(2.5rem, 4.4vw, 4.25rem)`, line-height 0.98 |
 | `.type-section` | Section title. `clamp(2rem, 3.1vw, 3.25rem)` |
-| `.type-title` / `.type-card` | Card and row titles |
+| `.type-title` / `.type-card` | Smaller card labels |
+| `.type-panel` | Card titles. `1.5rem`, `1.75rem` from `1024px`, line-height 1.2, balanced |
 | `.type-lede` | Intro under a title |
 | `.type-body` | Paragraphs, `#475569` |
 | `.type-eyebrow` | Blue small-caps label |

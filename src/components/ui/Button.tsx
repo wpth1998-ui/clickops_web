@@ -40,7 +40,7 @@ export function Button({
   };
 
   const sizes = {
-    sm: 'min-h-10 px-3.5 py-2',
+    sm: 'min-h-11 px-3.5 py-2',
     md: 'min-h-11 px-5 py-2.5',
     lg: 'min-h-12 px-6 py-3',
   };
