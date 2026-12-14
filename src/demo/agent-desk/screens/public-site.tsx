@@ -418,18 +418,21 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
           </div>
         </div>
         {menu ? (
-          <>
-            <button type="button" className="lux-backdrop" aria-label={t.close} onClick={() => setMenu(false)} />
             <nav className="lux-sheet" aria-label={t.menu}>
-              <a href="#listings" onClick={(event) => { event.preventDefault(); scrollTo('listings'); }}>{t.homes}</a>
-              <a href="#areas" onClick={(event) => { event.preventDefault(); scrollTo('areas'); }}>{t.areas}</a>
-              <a href="#agent" onClick={(event) => { event.preventDefault(); scrollTo('agent'); }}>{t.agent}</a>
-              <a href="#faq" onClick={(event) => { event.preventDefault(); scrollTo('faq'); }}>{t.faq}</a>
-              <a href="#contact" onClick={(event) => { event.preventDefault(); scrollTo('contact'); }}>{t.contact}</a>
+              <div className="lux-sheet-links">
+                <a href="#listings" onClick={(event) => { event.preventDefault(); scrollTo('listings'); }}>{t.homes}</a>
+                <a href="#areas" onClick={(event) => { event.preventDefault(); scrollTo('areas'); }}>{t.areas}</a>
+                <a href="#agent" onClick={(event) => { event.preventDefault(); scrollTo('agent'); }}>{t.agent}</a>
+                <a href="#faq" onClick={(event) => { event.preventDefault(); scrollTo('faq'); }}>{t.faq}</a>
+              </div>
+              <div className="lux-sheet-actions">
+                <a className="lux-fill" href="#contact" onClick={(event) => { event.preventDefault(); scrollTo('contact'); }}>{t.contact}</a>
+                <a className="lux-phone" href="#contact" onClick={(event) => { event.preventDefault(); scrollTo('contact'); }}><Phone className="lux-icon" aria-hidden="true" />{t.phone}</a>
+              </div>
             </nav>
-          </>
         ) : null}
       </header>
+      {menu ? <button type="button" className="lux-backdrop" aria-label={t.close} onClick={() => setMenu(false)} /> : null}
 
       <main id="top">
         <section className="lux-hero">

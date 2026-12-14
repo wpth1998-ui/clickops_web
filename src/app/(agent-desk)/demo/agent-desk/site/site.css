@@ -162,15 +162,18 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(250, 247, 242, 0.94);
+  background: var(--paper);
   border-bottom: 1px solid rgba(176, 138, 78, 0.2);
 }
 
 .lux-nav-row {
+  position: relative;
+  z-index: 2;
   min-height: 72px;
   display: flex;
   align-items: center;
   gap: 16px;
+  background: var(--paper);
 }
 
 .lux-brand {
@@ -1232,7 +1235,7 @@
 .lux-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 25;
+  z-index: 20;
   border: 0;
   background: rgba(42, 36, 32, 0.45);
   cursor: pointer;
@@ -1292,22 +1295,68 @@
     padding: 0;
   }
 
+  .lux-nav .lux-wrap {
+    width: min(var(--container), calc(100% - 48px));
+  }
+
   .lux-sheet {
     display: flex;
     flex-direction: column;
     position: relative;
-    z-index: 26;
+    z-index: 2;
+    padding: 4px 24px 20px;
     border-top: 1px solid var(--line);
     background: var(--paper);
   }
 
-  .lux-sheet a {
+  .site .lux-sheet .lux-sheet-links a {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 10px 20px;
-    border-bottom: 1px solid var(--line);
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
     font-size: var(--type-body);
+    line-height: 1.4;
+  }
+
+  .site .lux-sheet .lux-sheet-links a + a {
+    border-top: 1px solid var(--line);
+  }
+
+  .site .lux-sheet .lux-sheet-links a:hover {
+    color: var(--gold-deep);
+  }
+
+  .lux-sheet-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .site .lux-sheet a.lux-fill {
+    width: 100%;
+    min-height: 48px;
+    background: var(--gold);
+    color: #fff;
+  }
+
+  .site .lux-sheet a.lux-phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1;
+    text-decoration: none;
   }
 
   .lux-banner {
