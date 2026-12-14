@@ -1,4 +1,18 @@
+html:has(.site) {
+  overflow-x: clip;
+  background: #faf7f2;
+}
+
+body:has(.site) {
+  overflow-x: visible;
+  background: #faf7f2;
+}
+
 .agent-desk:has(.site) {
+  display: block;
+  flex: none;
+  width: 100%;
+  min-height: 100vh;
   background: #faf7f2;
 }
 
@@ -161,7 +175,11 @@
 .lux-nav {
   position: sticky;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 30;
+  margin: 0;
+  width: 100%;
   background: var(--paper);
   border-bottom: 1px solid rgba(176, 138, 78, 0.2);
 }
@@ -529,9 +547,13 @@
 
 .lux-track {
   grid-auto-flow: column;
-  grid-auto-columns: 100%;
+  grid-auto-columns: calc((100% - 16px) / 1.15);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
   padding-bottom: 4px;
 }
@@ -1471,7 +1493,9 @@
 
   .lux-card .lux-photo,
   .lux-area .lux-photo {
-    max-height: 150px;
+    width: 100%;
+    max-height: none;
+    height: auto;
   }
 
   .lux-portrait,

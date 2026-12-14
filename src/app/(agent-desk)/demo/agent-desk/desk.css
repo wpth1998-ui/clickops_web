@@ -756,6 +756,11 @@
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding-right: 20px;
+  scroll-padding-right: 20px;
 }
 
 .desk-col {
@@ -1164,8 +1169,9 @@
   .desk-top {
     flex-wrap: nowrap;
     gap: 6px;
-    padding-left: 8px;
-    padding-right: 8px;
+    height: auto;
+    min-height: 48px;
+    padding: 6px 8px;
   }
 
   .desk-crumb {
@@ -1190,6 +1196,22 @@
     min-width: 0;
     width: 108px;
     max-width: 34vw;
+  }
+
+  .desk-top .desk-select {
+    width: auto;
+    min-width: max-content;
+    max-width: 100%;
+    height: auto;
+    min-height: 36px;
+    line-height: 1.55;
+    padding: 6px 28px 6px 10px;
+  }
+
+  .agent-desk[lang='my'] .desk-top .desk-select {
+    font-family: var(--font-desk-my), var(--font-desk-ui), sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
   }
 
   .desk-kbd {
