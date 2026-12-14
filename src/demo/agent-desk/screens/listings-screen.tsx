@@ -59,48 +59,59 @@ export function ListingsScreen() {
           {c.listings.staleOnly}
         </label>
       </div>
-      {shown.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
-      <div className="desk-grid-3">
-        {shown.map((listing, index) => {
-          const stale = isStale(listing.lastChecked);
-          const agent = TEAM.find((item) => item.id === listing.agentId);
-          const title = lang === 'my' ? listing.nameMy : listing.nameEn;
-          return (
-            <article key={listing.id} className="desk-card desk-card-hover">
-              <div style={{ position: 'relative' }}>
-                <ListingPhoto src={listing.image} alt={`${title}, ${areaLabel(listing.area, lang)}`} priority={index < 3} />
-                <span className="desk-flag"><StatusPill status={listing.status} /></span>
-                {stale ? <span className="desk-flag desk-flag-right desk-pill is-stale">{c.stale}</span> : null}
-              </div>
-              <div className="desk-listing-body">
-                <h2>{title}</h2>
-                <p className="desk-meta">{c.listings.unit} {listing.unit} · {bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</p>
-                <p className="desk-money">
-                  <span className="desk-num desk-money-num">{baht(listing.rent)}</span>
-                  <span className="desk-muted">{c.month}</span>
-                </p>
-                <p className="desk-meta">{bahtCompact(listing.sale)} {c.sale}</p>
-                <p className="desk-meta">{areaLabel(listing.area, lang)} · {lang === 'my' ? listing.stationMy : listing.stationEn}</p>
-                <p className="desk-meta">{agent ? personName(agent, lang) : ''}</p>
-                <div className="desk-actions">
-                  <select
-                    className="desk-select"
-                    aria-label={c.status}
-                    value={listing.status}
-                    onChange={(event) => patchListing(listing.id, { status: event.target.value as ListingStatus })}
-                  >
-                    <option value="available">{c.available}</option>
-                    <option value="rented">{c.rented}</option>
-                    <option value="sold">{c.sold}</option>
-                  </select>
-                  <button type="button" className="desk-btn desk-btn-tiny desk-btn-quiet" onClick={() => patchListing(listing.id, { lastChecked: DEMO_DAY })}>
-                    {c.recheck}
-                  </button>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+      <div className="desk-table-wrap">
+        <table className="desk-table">
+          <thead>
+            <tr>
+              <th />
+              <th>{c.listings.title}</th>
+              <th>{c.listings.unit}</th>
+              <th>{c.area}</th>
+              <th>{c.station}</th>
+              <th>{c.rent}</th>
+              <th>{c.sale}</th>
+              <th>{c.status}</th>
+              <th>{c.agent}</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((listing) => {
+              const stale = isStale(listing.lastChecked);
+              const agent = TEAM.find((item) => item.id === listing.agentId);
+              return (
+                <tr key={listing.id}>
+                  <td><ListingPhoto src={listing.image} alt={listing.nameEn} /></td>
+                  <td>
+                    {listing.nameEn}
+                    <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                  </td>
+                  <td>{listing.unit}</td>
+                  <td>{areaLabel(listing.area, lang)}</td>
+                  <td>{listing.stationEn}</td>
+                  <td>{baht(listing.rent)}</td>
+                  <td>{bahtCompact(listing.sale)}</td>
+                  <td>
+                    <StatusPill status={listing.status} />
+                    {stale ? <div className="desk-status" style={{ marginTop: 4 }}><i className="desk-dot is-amber" aria-hidden="true" />{c.stale}</div> : null}
+                  </td>
+                  <td>{agent ? personName(agent, lang) : ''}</td>
+                  <td>
+                    <div className="desk-actions">
+                      <select className="desk-select" aria-label={c.status} value={listing.status} onChange={(event) => patchListing(listing.id, { status: event.target.value as ListingStatus })}>
+                        <option value="available">{c.available}</option>
+                        <option value="rented">{c.rented}</option>
+                        <option value="sold">{c.sold}</option>
+                      </select>
+                      <button type="button" className="desk-btn desk-btn-tiny" onClick={() => patchListing(listing.id, { lastChecked: DEMO_DAY })}>{c.recheck}</button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {shown.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
       </div>
     </div>
   );

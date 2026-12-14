@@ -61,47 +61,40 @@ export function CopyButton({ text, label, copied }: { text: string; label: strin
   );
 }
 
-export function ListingPhoto({
-  src,
-  alt,
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  priority?: boolean;
-}) {
-  return (
-    <div className="desk-photo">
-      <Image src={src} alt={alt} fill sizes="(max-width: 720px) 100vw, 33vw" quality={75} priority={priority} />
-    </div>
-  );
+export function ListingPhoto({ src, alt }: { src: string; alt: string; priority?: boolean }) {
+  return <Image src={src} alt={alt} width={40} height={40} quality={75} className="desk-thumb" />;
 }
 
 export function StatusPill({ status }: { status: ListingStatus }) {
   const c = useCopy();
   const label = status === 'available' ? c.available : status === 'rented' ? c.rented : c.sold;
-  return <span className={clsx('desk-pill', `is-${status}`)}>{label}</span>;
+  const tone = status === 'available' ? 'is-green' : status === 'rented' ? 'is-amber' : 'is-red';
+  return (
+    <span className="desk-status">
+      <i className={clsx('desk-dot', tone)} aria-hidden="true" />
+      {label}
+    </span>
+  );
 }
 
 export function PageHead({
-  kicker,
   title,
   lede,
   pro = false,
 }: {
-  kicker: string;
+  kicker?: string;
   title: string;
-  lede: string;
+  lede?: string;
   pro?: boolean;
 }) {
   return (
-    <header className="desk-page-head desk-rise">
-      <p className="desk-kicker">
-        {kicker}
-        {pro ? <ProBadge /> : null}
-      </p>
-      <h1 className="desk-h1">{title}</h1>
-      <p className="desk-lede">{lede}</p>
+    <header className="desk-page-head">
+      <div>
+        <h1 className="desk-h1">
+          {title} {pro ? <ProBadge /> : null}
+        </h1>
+        {lede ? <p className="desk-lede">{lede}</p> : null}
+      </div>
     </header>
   );
 }

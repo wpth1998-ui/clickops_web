@@ -33,7 +33,7 @@ export function MatchScreen() {
           <button
             key={lead.id}
             type="button"
-            className={clsx('desk-btn desk-btn-tiny', lead.id === selected?.id ? '' : 'desk-btn-quiet')}
+            className={clsx('desk-btn desk-btn-tiny', lead.id === selected?.id && 'desk-btn-solid')}
             onClick={() => setMatchLead(lead.id)}
             aria-pressed={lead.id === selected?.id}
           >
@@ -53,32 +53,40 @@ export function MatchScreen() {
             <p className="desk-meta">{c.people}: {selected.people}</p>
             <p>{lang === 'my' ? selected.noteMy : selected.noteEn}</p>
           </aside>
-          <div className="desk-stack">
+          <div className="desk-table-wrap">
+            <table className="desk-table">
+              <thead>
+                <tr>
+                  <th />
+                  <th>{c.calendar.home}</th>
+                  <th>{c.match.best}</th>
+                  <th>{c.rent}</th>
+                  <th>{c.station}</th>
+                  <th>{c.note}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {matches.map((match, index) => {
+                  const listing = match.listing;
+                  const amount = selected.intent === 'rent' ? priceLabel(listing.rent, 'rent', lang) : bahtCompact(listing.sale);
+                  const rank = RANKS[index] ?? 'also';
+                  return (
+                    <tr key={listing.id}>
+                      <td><ListingPhoto src={listing.image} alt={listing.nameEn} /></td>
+                      <td>
+                        {listing.nameEn}
+                        <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                      </td>
+                      <td>{c.match[rank]}</td>
+                      <td>{amount}</td>
+                      <td>{listing.stationEn}</td>
+                      <td className="desk-wrap">{match.reasons.map((reason) => reasonText(reason, listing, selected, lang)).join(' · ')}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
             {matches.length === 0 ? <p className="desk-empty">{c.match.none}</p> : null}
-            {matches.map((match, index) => {
-              const listing = match.listing;
-              const title = lang === 'my' ? listing.nameMy : listing.nameEn;
-              const amount = selected.intent === 'rent' ? priceLabel(listing.rent, 'rent', lang) : bahtCompact(listing.sale);
-              const rank = RANKS[index] ?? 'also';
-              return (
-                <article key={listing.id} className="desk-card desk-match-card">
-                  <ListingPhoto src={listing.image} alt={`${title}, ${areaLabel(listing.area, lang)}`} priority={index === 0} />
-                  <div className="desk-listing-body">
-                    <p className="desk-kicker">{c.match[rank]}</p>
-                    <h2>{title}</h2>
-                    <p className="desk-num" style={{ fontSize: '2rem' }}>{amount}</p>
-                    <p className="desk-meta">
-                      {bedroomLabel(listing.beds, lang)} · {listing.sqm} m² · {lang === 'my' ? listing.stationMy : listing.stationEn}
-                    </p>
-                    <ul className="desk-stack" style={{ margin: '8px 0 0', paddingLeft: 18 }}>
-                      {match.reasons.map((reason) => (
-                        <li key={reason}>{reasonText(reason, listing, selected, lang)}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              );
-            })}
           </div>
         </div>
       ) : (

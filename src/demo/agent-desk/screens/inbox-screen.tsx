@@ -56,7 +56,7 @@ export function InboxScreen({ channel }: { channel: 'messenger' | 'line' }) {
               const other = lang === 'en' ? line.en : line.my;
               const showOther = (lang === 'en' ? line.originalLang !== 'en' : line.originalLang !== 'my') && other !== line.original;
               return (
-                <article key={line.id} className={clsx('desk-bubble', line.from === 'desk' && 'is-desk')}>
+                <article key={line.id} className={clsx('desk-msg', line.from === 'desk' && 'is-desk')}>
                   <header>
                     <span>
                       {line.from === 'customer' ? c.customer : line.auto ? c.ai : channel === 'line' ? c.oa : c.agent}
@@ -95,7 +95,7 @@ function Qual({ thread, lead }: { thread: Thread; lead: Lead | undefined }) {
       <header>
         <strong>{c.inbox.qualify}</strong>
       </header>
-      <dl>
+      <dl className="desk-kv">
         <dt>{c.budget}</dt>
         <dd>{priceLabel(note.budget, note.intent, lang)}</dd>
         <dt>{c.area}</dt>

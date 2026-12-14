@@ -6,7 +6,7 @@ import { useDeskState } from '../store';
 import { FilterNote, PageHead, useCopy, useLang } from '../ui';
 
 const FUNNEL = ['inquiries', 'qualified', 'viewings', 'negotiating', 'deals'] as const;
-const COLORS = ['#efe6d6', '#e4d3b4', '#cbb892', '#8a7049', '#1c1915'];
+const COLORS = ['#e5e5e5', '#d4d4d4', '#a3a3a3', '#525252', '#171717'];
 
 export function ReportScreen() {
   const { assignee } = useDeskState();
@@ -29,10 +29,10 @@ export function ReportScreen() {
           <ol className="desk-funnel">
             {rows.map((row, index) => {
               const width = 46 + (row.value / max) * 54;
-              const ink = index >= 3;
+              const ink = index >= 2;
               return (
                 <li key={row.key}>
-                  <div className="desk-funnel-bar" style={{ width: `${width}%`, background: COLORS[index], color: ink ? '#f6f1e8' : '#1c1915' }}>
+                  <div className="desk-funnel-bar" style={{ width: `${width}%`, background: COLORS[index], color: ink ? '#fff' : '#171717' }}>
                     <span>{row.label}</span>
                     <strong>{row.value}</strong>
                   </div>
@@ -48,7 +48,7 @@ export function ReportScreen() {
             {WEEK.byArea.map((item) => (
               <div key={item.area} className="desk-bar-row">
                 <span>{areaLabel(item.area, lang)}</span>
-                <span className="desk-bar"><span style={{ width: `${(item.n / areaMax) * 100}%` }} /></span>
+                <span className="desk-bar"><span style={{ width: `${(item.n / areaMax) * 100}%`, background: '#171717' }} /></span>
                 <span>{item.n}</span>
               </div>
             ))}

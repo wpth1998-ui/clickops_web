@@ -29,7 +29,7 @@ export function PublicSite() {
     <div className="desk-public">
       <header className="desk-public-bar">
         <Link href="/demo/agent-desk/site" className="desk-brand" style={{ color: 'inherit' }}>
-          <span className="desk-mark" aria-hidden="true" style={{ color: '#8a7049', borderColor: 'rgba(138,112,73,0.45)' }}>မ</span>
+          <span className="desk-mark" aria-hidden="true">A</span>
           <span>
             <span className="desk-brand-name">{c.brand}</span>
             <span className="desk-brand-sub">{c.site.from}</span>
@@ -44,10 +44,11 @@ export function PublicSite() {
         </div>
       </header>
       <main id="main-content" className="desk-public-main">
-        <section className="desk-hero">
-          <p className="desk-kicker">{c.site.kicker} <ProBadge /></p>
-          <h1 className="desk-h1">{c.site.title}</h1>
-          <p className="desk-lede">{c.site.lede}</p>
+        <section className="desk-page-head">
+          <div>
+            <h1 className="desk-h1">{c.site.title} <ProBadge /></h1>
+            <p className="desk-lede">{c.site.lede}</p>
+          </div>
         </section>
         <div className="desk-filters">
           <button type="button" className={intent === 'rent' ? 'desk-btn desk-btn-tiny' : 'desk-btn desk-btn-tiny desk-btn-quiet'} onClick={() => setIntent('rent')}>{c.rent}</button>
@@ -63,29 +64,40 @@ export function PublicSite() {
             {c.site.showTaken}
           </label>
         </div>
-        {shown.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
-        <div className="desk-grid-3">
-          {shown.map((listing, index) => {
-            const title = lang === 'my' ? listing.nameMy : listing.nameEn;
-            const price = intent === 'rent'
-              ? `฿${listing.rent.toLocaleString('en-US')}`
-              : `฿${(listing.sale / 1_000_000).toFixed(1)}M`;
-            return (
-              <article key={listing.id} className="desk-card desk-card-hover">
-                <div style={{ position: 'relative' }}>
-                  <ListingPhoto src={listing.image} alt={`${title}, ${areaLabel(listing.area, lang)}, ${lang === 'my' ? listing.stationMy : listing.stationEn}`} priority={index < 2} />
-                  {listing.status !== 'available' ? <span className="desk-flag"><StatusPill status={listing.status} /></span> : null}
-                </div>
-                <div className="desk-listing-body">
-                  <h2>{title}</h2>
-                  <p className="desk-num desk-money-num">{price}</p>
-                  <p className="desk-meta">{intent === 'rent' ? c.month : c.sale}</p>
-                  <p className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</p>
-                  <p className="desk-meta">{areaLabel(listing.area, lang)} · {lang === 'my' ? listing.stationMy : listing.stationEn}</p>
-                </div>
-              </article>
-            );
-          })}
+        <div className="desk-table-wrap">
+          <table className="desk-table">
+            <thead>
+              <tr>
+                <th />
+                <th>{c.listings.title}</th>
+                <th>{c.area}</th>
+                <th>{c.station}</th>
+                <th>{intent === 'rent' ? c.rent : c.buy}</th>
+                <th>{c.status}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((listing) => {
+                const price = intent === 'rent'
+                  ? `฿${listing.rent.toLocaleString('en-US')}`
+                  : `฿${(listing.sale / 1_000_000).toFixed(1)}M`;
+                return (
+                  <tr key={listing.id}>
+                    <td><ListingPhoto src={listing.image} alt={listing.nameEn} /></td>
+                    <td>
+                      {listing.nameEn}
+                      <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                    </td>
+                    <td>{areaLabel(listing.area, lang)}</td>
+                    <td>{listing.stationEn}</td>
+                    <td>{price} <span className="desk-meta">{intent === 'rent' ? c.month : c.sale}</span></td>
+                    <td>{listing.status === 'available' ? c.available : <StatusPill status={listing.status} />}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {shown.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
         </div>
         <footer className="desk-public-foot">
           <p>{c.samplePublic}</p>

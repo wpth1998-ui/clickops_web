@@ -94,13 +94,13 @@ export function reasonText(code: ReasonCode, listing: Listing, lead: Lead, lang:
   const station = lang === 'my' ? listing.stationMy : listing.stationEn;
   const near = areaLabel(listing.area, lang);
   if (lang === 'my') {
-    if (code === 'sameArea') return `${area} ဧရိယာထဲမှာရှိသည်`;
-    if (code === 'nearby') return `${area} မှ ${near} သို့ အချိန်တို`;
-    if (code === 'withinBudget') return 'ပြောထားသော ဘတ်ဂျက်ထဲဝင်သည်';
-    if (code === 'closeBudget') return 'ဘတ်ဂျက်ထက် အနည်းငယ်သာ ပိုသည်';
-    if (code === 'space') return `လူ ${lead.people} ယောက်အတွက် လုံလောက်သည်`;
-    if (code === 'fresh') return '၇ ရက်အတွင်း ပြန်စစ်ထားသည်';
-    return `${station} အနီး`;
+    if (code === 'sameArea') return `${area} ထဲမှာပါ`;
+    if (code === 'nearby') return `${area} နဲ့နီးတယ် · ${near}`;
+    if (code === 'withinBudget') return 'ဘတ်ဂျက်ထဲဝင်တယ်';
+    if (code === 'closeBudget') return 'ဘတ်ဂျက်ထက် နည်းနည်းပိုတယ်';
+    if (code === 'space') return `လူ ${lead.people} ယောက်အတွက် လုံလောက်တယ်`;
+    if (code === 'fresh') return '၇ ရက်အတွင်း စစ်ထားတယ်';
+    return `${station} နား`;
   }
   if (code === 'sameArea') return `Same neighbourhood · ${area}`;
   if (code === 'nearby') return `A short ride from ${area} · ${near}`;

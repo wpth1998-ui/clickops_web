@@ -96,17 +96,29 @@ export function FaqScreen() {
           </div>
         </form>
       ) : null}
-      <div className="desk-stack" style={{ marginTop: 16 }}>
-        {shown.map((item) => (
-          <article key={item.id} className="desk-card desk-card-pad desk-stack">
-            <p className="desk-kicker">{c.topics[item.topic]}</p>
-            <h2>{lang === 'my' ? item.qMy : item.qEn}</h2>
-            <p className="desk-lede">{lang === 'my' ? item.aMy : item.aEn}</p>
-            <button type="button" className="desk-btn desk-btn-tiny desk-btn-quiet" onClick={() => { setDraft(item); setError(''); }}>
-              {c.edit}
-            </button>
-          </article>
-        ))}
+      <div className="desk-table-wrap">
+        <table className="desk-table">
+          <thead>
+            <tr>
+              <th>{c.faq.topic}</th>
+              <th>{lang === 'my' ? 'မေးခွန်း' : 'Question'}</th>
+              <th>{lang === 'my' ? 'အဖြေ' : 'Answer'}</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((item) => (
+              <tr key={item.id}>
+                <td>{c.topics[item.topic]}</td>
+                <td className="desk-wrap">{lang === 'my' ? item.qMy : item.qEn}</td>
+                <td className="desk-wrap">{lang === 'my' ? item.aMy : item.aEn}</td>
+                <td>
+                  <button type="button" className="desk-btn desk-btn-tiny" onClick={() => { setDraft(item); setError(''); }}>{c.edit}</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

@@ -38,7 +38,7 @@ export function ContractsScreen() {
               return (
                 <tr key={item.id} className={clsx(tone === 'alert' && 'is-alert')}>
                   <td>{lang === 'my' ? item.partyMy : item.partyEn}</td>
-                  <td>{home ? (lang === 'my' ? home.nameMy : home.nameEn) : ''}</td>
+                  <td>{home ? home.nameEn : ''}</td>
                   <td>{item.kind === 'rent' ? c.rent : c.buy}</td>
                   <td>{formatDay(item.ends, lang)}</td>
                   <td>

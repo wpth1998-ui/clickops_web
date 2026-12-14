@@ -38,7 +38,7 @@ export function CommissionsScreen() {
                 <tr key={item.id}>
                   <td>
                     <strong>{lang === 'my' ? item.titleMy : item.titleEn}</strong>
-                    <span className="desk-meta">{home ? (lang === 'my' ? home.nameMy : home.nameEn) : ''}</span>
+                    <span className="desk-meta">{home ? home.nameEn : ''}</span>
                   </td>
                   <td>{member(item.agentId)}</td>
                   <td>{member(item.coAgentId)}</td>

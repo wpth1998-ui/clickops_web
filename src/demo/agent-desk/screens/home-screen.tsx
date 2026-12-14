@@ -28,7 +28,7 @@ export function HomeScreen() {
   const homeName = (id: string) => {
     const listing = state.listings.find((item) => item.id === id);
     if (!listing) return '';
-    return lang === 'my' ? listing.nameMy : listing.nameEn;
+    return listing.nameEn;
   };
 
   const open = leads.filter(openLead);
@@ -94,52 +94,59 @@ export function HomeScreen() {
 
   return (
     <div>
-      <PageHead
-        kicker={c.home.kicker}
-        title={`${c.home.greet}`}
-        lede={`${formatWeekday(DEMO_DAY, lang)}, ${formatDay(DEMO_DAY, lang)}. ${c.home.lede}`}
-      />
-      <section className="desk-kpis" aria-label={c.home.kicker}>
-        {kpis.map((item, index) => (
-          <article key={item.label} className="desk-card desk-kpi desk-rise" style={{ animationDelay: `${index * 40}ms` }}>
-            <p className="desk-kicker">{item.label}</p>
-            <div>
-              <p className="desk-num desk-kpi-value">{item.value}</p>
-              <p className="desk-muted">{item.hint}</p>
-            </div>
-          </article>
+      <PageHead title={c.home.greet} lede={`${formatWeekday(DEMO_DAY, lang)}, ${formatDay(DEMO_DAY, lang)}. ${c.home.lede}`} />
+      <section className="desk-stats" aria-label={c.home.greet}>
+        {kpis.map((item) => (
+          <div key={item.label} className="desk-stat">
+            <span>{item.label}</span>
+            <b>{item.value}</b>
+            <em>{item.hint}</em>
+          </div>
         ))}
       </section>
       <div className="desk-home-grid">
-        <section className="desk-card desk-card-pad">
+        <section>
           <h2 className="desk-section-title">{c.home.contacts}</h2>
-          {rows.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
-          {rows.map((row) => (
-            <Link key={row.id} href={row.href} className="desk-contact">
-              <span>{row.time}</span>
-              <span>
-                <strong>{row.name}</strong>
-                <span className="desk-meta">{row.detail}</span>
-              </span>
-              <span className="desk-pill is-open">{row.kind}</span>
-            </Link>
-          ))}
-        </section>
-        <aside className="desk-card desk-card-pad">
-          <h2 className="desk-section-title">{c.home.hand}</h2>
-          <div className="desk-hand">
-            {manual.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
-            {manual.map((lead) => (
-              <Link key={lead.id} href="/demo/agent-desk/crm">
-                <span>
-                  <strong>{personName(lead, lang)}</strong>
-                  <span className="desk-meta">{c.sendManually}</span>
-                </span>
-                <span className="desk-pill is-manual">{c.sendManually}</span>
-              </Link>
-            ))}
+          <div className="desk-table-wrap">
+            <table className="desk-table">
+              <thead>
+                <tr>
+                  <th>{c.calendar.time}</th>
+                  <th>{c.customer}</th>
+                  <th>{c.note}</th>
+                  <th>{c.status}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.id}>
+                    <td>{row.time}</td>
+                    <td><Link className="desk-row-link" href={row.href}>{row.name}</Link></td>
+                    <td className="desk-wrap">{row.detail}</td>
+                    <td><span className="desk-status"><i className="desk-dot is-green" aria-hidden="true" />{row.kind}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {rows.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
           </div>
-        </aside>
+        </section>
+        <section>
+          <h2 className="desk-section-title">{c.home.hand}</h2>
+          <div className="desk-table-wrap">
+            <table className="desk-table" style={{ minWidth: 0 }}>
+              <tbody>
+                {manual.map((lead) => (
+                  <tr key={lead.id}>
+                    <td><Link className="desk-row-link" href="/demo/agent-desk/crm">{personName(lead, lang)}</Link></td>
+                    <td><span className="desk-status"><i className="desk-dot is-amber" aria-hidden="true" />{c.sendManually}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {manual.length === 0 ? <p className="desk-empty">{c.empty}</p> : null}
+          </div>
+        </section>
       </div>
     </div>
   );

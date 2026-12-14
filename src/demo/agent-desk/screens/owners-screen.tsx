@@ -49,7 +49,7 @@ export function OwnersScreen() {
             <select className="desk-field" value={listing?.id ?? ''} onChange={(event) => setListingId(event.target.value)}>
               {available.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {lang === 'my' ? item.nameMy : item.nameEn} · {item.unit}
+                  {item.nameEn} · {item.unit}
                 </option>
               ))}
             </select>
@@ -96,7 +96,7 @@ export function OwnersScreen() {
             const label = item.answer === 'available' ? c.ownerYes : item.answer === 'unavailable' ? c.ownerNo : c.waiting;
             return (
               <article key={item.id} className="desk-contact" style={{ gridTemplateColumns: '1fr' }}>
-                <strong>{home ? (lang === 'my' ? home.nameMy : home.nameEn) : item.listingId}</strong>
+                <strong>{home ? home.nameEn : item.listingId}</strong>
                 <span className="desk-meta">
                   {formatDay(item.slotDate, lang)} · {item.slotTime} · {formatThaiDay(item.slotDate)}
                 </span>

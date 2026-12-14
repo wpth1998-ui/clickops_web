@@ -68,7 +68,7 @@ export function CalendarScreen() {
                   onClick={() => setDay(cell)}
                 >
                   <span>{Number(cell.slice(8))}</span>
-                  <span>{Array.from({ length: Math.min(count, 3) }, (_, dot) => <i key={dot} className="desk-dot" />)}</span>
+                  <span>{Array.from({ length: Math.min(count, 3) }, (_, dot) => <i key={dot} className="desk-cal-mark" />)}</span>
                 </button>
               );
             })}
@@ -87,7 +87,7 @@ export function CalendarScreen() {
                   <span className="desk-num">{clock(item.at)}</span>
                   <span>
                     <strong>{lead ? personName(lead, lang) : ''}</strong>
-                    <span className="desk-meta">{listing ? (lang === 'my' ? listing.nameMy : listing.nameEn) : ''}</span>
+                    <span className="desk-meta">{listing ? listing.nameEn : ''}</span>
                   </span>
                 </p>
               );
@@ -123,7 +123,7 @@ export function CalendarScreen() {
               <select className="desk-field" value={listingId} onChange={(event) => setListingId(event.target.value)}>
                 {state.listings.map((listing) => (
                   <option key={listing.id} value={listing.id}>
-                    {lang === 'my' ? listing.nameMy : listing.nameEn}
+                    {listing.nameEn}
                   </option>
                 ))}
               </select>
