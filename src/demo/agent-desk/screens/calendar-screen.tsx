@@ -78,20 +78,37 @@ export function CalendarScreen() {
           <section className="desk-card desk-card-pad">
             <h2 className="desk-section-title">{c.calendar.agenda}</h2>
             <p className="desk-muted">{formatDay(day, lang)}</p>
-            {onDay.length === 0 ? <p className="desk-empty">{c.calendar.none}</p> : null}
-            {onDay.map((item) => {
-              const lead = state.leads.find((row) => row.id === item.leadId);
-              const listing = state.listings.find((row) => row.id === item.listingId);
-              return (
-                <p key={item.id} className="desk-contact" style={{ gridTemplateColumns: '64px 1fr' }}>
-                  <span className="desk-num">{clock(item.at)}</span>
-                  <span>
-                    <strong>{lead ? personName(lead, lang) : ''}</strong>
-                    <span className="desk-meta">{listing ? listing.nameEn : ''}</span>
-                  </span>
-                </p>
-              );
-            })}
+            {onDay.length === 0 ? <p className="desk-empty">{c.calendar.none}</p> : (
+              <div className="desk-table-wrap">
+                <table className="desk-table" style={{ minWidth: 0 }}>
+                  <thead>
+                    <tr>
+                      <th>{c.calendar.time}</th>
+                      <th>{c.calendar.lead}</th>
+                      <th>{c.calendar.home}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {onDay.map((item) => {
+                      const lead = state.leads.find((row) => row.id === item.leadId);
+                      const listing = state.listings.find((row) => row.id === item.listingId);
+                      const who = lead ? personName(lead, lang) : '';
+                      const where = listing ? listing.nameEn : '';
+                      return (
+                        <tr key={item.id}>
+                          <td data-role="hide">{clock(item.at)}</td>
+                          <td data-role="name">
+                            {who}
+                            <span className="desk-meta desk-m-only">{clock(item.at)} · {where}</span>
+                          </td>
+                          <td data-role="badge">{where}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
           <form
             className="desk-card desk-card-pad desk-stack"

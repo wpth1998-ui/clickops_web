@@ -57,7 +57,6 @@ export function MatchScreen() {
             <table className="desk-table">
               <thead>
                 <tr>
-                  <th />
                   <th>{c.calendar.home}</th>
                   <th>{c.match.best}</th>
                   <th>{c.rent}</th>
@@ -72,15 +71,20 @@ export function MatchScreen() {
                   const rank = RANKS[index] ?? 'also';
                   return (
                     <tr key={listing.id}>
-                      <td><ListingPhoto src={listing.image} alt={listing.nameEn} /></td>
-                      <td>
-                        {listing.nameEn}
-                        <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                      <td data-role="name">
+                        <div className="desk-namecell">
+                          <ListingPhoto src={listing.image} alt="" />
+                          <div>
+                            {listing.nameEn}
+                            <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                            <div className="desk-meta desk-m-only">{amount} · {listing.stationEn}</div>
+                          </div>
+                        </div>
                       </td>
-                      <td>{c.match[rank]}</td>
-                      <td>{amount}</td>
-                      <td>{listing.stationEn}</td>
-                      <td className="desk-wrap">{match.reasons.map((reason) => reasonText(reason, listing, selected, lang)).join(' · ')}</td>
+                      <td data-role="badge">{c.match[rank]}</td>
+                      <td data-role="hide">{amount}</td>
+                      <td data-role="hide">{listing.stationEn}</td>
+                      <td data-role="hide" className="desk-wrap">{match.reasons.map((reason) => reasonText(reason, listing, selected, lang)).join(' · ')}</td>
                     </tr>
                   );
                 })}

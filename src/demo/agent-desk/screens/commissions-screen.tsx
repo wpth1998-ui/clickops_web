@@ -36,23 +36,25 @@ export function CommissionsScreen() {
               const home = state.listings.find((listing) => listing.id === item.listingId);
               return (
                 <tr key={item.id}>
-                  <td>
+                  <td data-role="name">
                     <strong>{lang === 'my' ? item.titleMy : item.titleEn}</strong>
                     <span className="desk-meta">{home ? home.nameEn : ''}</span>
+                    <span className="desk-meta desk-m-only">{baht(item.fee)} · {item.splitAgent}/{100 - item.splitAgent}</span>
                   </td>
-                  <td>{member(item.agentId)}</td>
-                  <td>{member(item.coAgentId)}</td>
-                  <td>{item.splitAgent} / {100 - item.splitAgent}</td>
-                  <td>{baht(item.fee)}</td>
-                  <td>
-                    <span className={item.status === 'paid' ? 'desk-pill is-paid' : 'desk-pill is-pending'}>
-                      {item.status === 'paid' ? c.paid : c.pending}
-                    </span>
-                    {item.status === 'pending' ? (
-                      <button type="button" className="desk-btn desk-btn-tiny desk-btn-quiet" style={{ marginTop: 8 }} onClick={() => markCommission(item.id, 'paid')}>
-                        {c.markPaid}
-                      </button>
-                    ) : null}
+                  <td data-role="hide">{member(item.agentId)}</td>
+                  <td data-role="hide">{member(item.coAgentId)}</td>
+                  <td data-role="hide">{item.splitAgent} / {100 - item.splitAgent}</td>
+                  <td data-role="hide">{baht(item.fee)}</td>
+                  <td data-role="badge">
+                    <div className="desk-inline">
+                      <span className="desk-status">
+                        <i className={`desk-dot ${item.status === 'paid' ? 'is-green' : 'is-amber'}`} aria-hidden="true" />
+                        {item.status === 'paid' ? c.paid : c.pending}
+                      </span>
+                      {item.status === 'pending' ? (
+                        <button type="button" className="desk-btn desk-btn-tiny" onClick={() => markCommission(item.id, 'paid')}>{c.markPaid}</button>
+                      ) : null}
+                    </div>
                   </td>
                 </tr>
               );

@@ -76,9 +76,9 @@ export function HomeScreen() {
     ...dueContracts.slice(0, 2).map(({ item, days }) => ({
       id: item.id,
       href: '/demo/agent-desk/contracts',
-      time: String(days),
+      time: c.home.dueIn.replace('{n}', String(days)),
       name: lang === 'my' ? item.partyMy : item.partyEn,
-      detail: `${homeName(item.listingId)} · ${c.home.days}`,
+      detail: `${homeName(item.listingId)} · ${c.home.contractEnds}`,
       kind: c.home.contract,
     })),
   ].slice(0, 8);
@@ -120,10 +120,13 @@ export function HomeScreen() {
               <tbody>
                 {rows.map((row) => (
                   <tr key={row.id}>
-                    <td>{row.time}</td>
-                    <td><Link className="desk-row-link" href={row.href}>{row.name}</Link></td>
-                    <td className="desk-wrap">{row.detail}</td>
-                    <td><span className="desk-status"><i className="desk-dot is-green" aria-hidden="true" />{row.kind}</span></td>
+                    <td data-role="hide">{row.time}</td>
+                    <td data-role="name">
+                      <Link className="desk-row-link" href={row.href}>{row.name}</Link>
+                      <span className="desk-meta desk-m-only">{row.time} · {row.detail}</span>
+                    </td>
+                    <td data-role="hide" className="desk-wrap">{row.detail}</td>
+                    <td data-role="badge"><span className="desk-status"><i className="desk-dot is-green" aria-hidden="true" />{row.kind}</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -138,8 +141,8 @@ export function HomeScreen() {
               <tbody>
                 {manual.map((lead) => (
                   <tr key={lead.id}>
-                    <td><Link className="desk-row-link" href="/demo/agent-desk/crm">{personName(lead, lang)}</Link></td>
-                    <td><span className="desk-status"><i className="desk-dot is-amber" aria-hidden="true" />{c.sendManually}</span></td>
+                    <td data-role="name"><Link className="desk-row-link" href="/demo/agent-desk/crm">{personName(lead, lang)}</Link></td>
+                    <td data-role="badge"><span className="desk-status"><i className="desk-dot is-amber" aria-hidden="true" />{c.sendManually}</span></td>
                   </tr>
                 ))}
               </tbody>

@@ -68,7 +68,6 @@ export function PublicSite() {
           <table className="desk-table">
             <thead>
               <tr>
-                <th />
                 <th>{c.listings.title}</th>
                 <th>{c.area}</th>
                 <th>{c.station}</th>
@@ -83,15 +82,20 @@ export function PublicSite() {
                   : `฿${(listing.sale / 1_000_000).toFixed(1)}M`;
                 return (
                   <tr key={listing.id}>
-                    <td><ListingPhoto src={listing.image} alt={listing.nameEn} /></td>
-                    <td>
-                      {listing.nameEn}
-                      <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                    <td data-role="name">
+                      <div className="desk-namecell">
+                        <ListingPhoto src={listing.image} alt="" />
+                        <div>
+                          {listing.nameEn}
+                          <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                          <div className="desk-meta desk-m-only">{price} · {areaLabel(listing.area, lang)}</div>
+                        </div>
+                      </div>
                     </td>
-                    <td>{areaLabel(listing.area, lang)}</td>
-                    <td>{listing.stationEn}</td>
-                    <td>{price} <span className="desk-meta">{intent === 'rent' ? c.month : c.sale}</span></td>
-                    <td>{listing.status === 'available' ? c.available : <StatusPill status={listing.status} />}</td>
+                    <td data-role="hide">{areaLabel(listing.area, lang)}</td>
+                    <td data-role="hide">{listing.stationEn}</td>
+                    <td data-role="hide">{price}</td>
+                    <td data-role="badge">{listing.status === 'available' ? c.available : <StatusPill status={listing.status} />}</td>
                   </tr>
                 );
               })}

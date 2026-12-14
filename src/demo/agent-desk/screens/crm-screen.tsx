@@ -66,19 +66,22 @@ export function CrmScreen() {
                 const hours = windowHoursLeft(item.lastInbound);
                 return (
                   <tr key={item.id}>
-                    <td><button type="button" className="desk-btn desk-btn-tiny" onClick={() => setOpenId(item.id)}>{personName(item, lang)}</button></td>
-                    <td>{areaLabel(item.area, lang)}</td>
-                    <td>{item.intent === 'rent' ? c.rent : c.buy}</td>
-                    <td>{item.intent === 'rent' ? priceLabel(item.budget, 'rent', lang) : bahtCompact(item.budget)}</td>
-                    <td>
+                    <td data-role="name">
+                      <button type="button" className="desk-btn desk-btn-tiny" onClick={() => setOpenId(item.id)}>{personName(item, lang)}</button>
+                      <span className="desk-meta desk-m-only">{areaLabel(item.area, lang)} · {item.intent === 'rent' ? priceLabel(item.budget, 'rent', lang) : bahtCompact(item.budget)}</span>
+                    </td>
+                    <td data-role="hide">{areaLabel(item.area, lang)}</td>
+                    <td data-role="hide">{item.intent === 'rent' ? c.rent : c.buy}</td>
+                    <td data-role="hide">{item.intent === 'rent' ? priceLabel(item.budget, 'rent', lang) : bahtCompact(item.budget)}</td>
+                    <td data-role="hide">
                       <select aria-label={c.crm.stage} className="desk-select" value={item.stage} onChange={(event) => patchLead(item.id, { stage: event.target.value as Stage })}>
                         {STAGES.map((stage) => <option key={stage} value={stage}>{c.stages[stage]}</option>)}
                       </select>
                     </td>
-                    <td>
+                    <td data-role="badge">
                       {closed ? <span className="desk-status"><i className="desk-dot is-amber" />{c.sendManually}</span> : openLead(item) ? <span className="desk-status"><i className="desk-dot is-green" />{hours < 1 ? c.underHour : `${hours} ${c.hoursLeft}`}</span> : c.stages[item.stage]}
                     </td>
-                    <td>{item.followUp ? formatDay(item.followUp, lang) : '—'}</td>
+                    <td data-role="hide">{item.followUp ? formatDay(item.followUp, lang) : '—'}</td>
                   </tr>
                 );
               })}

@@ -40,13 +40,16 @@ export function TeamScreen() {
               }).length;
               return (
                 <tr key={member.id}>
-                  <td>{personName(member, lang)}</td>
-                  <td>{lang === 'my' ? member.roleMy : member.roleEn}</td>
-                  <td>{lang === 'my' ? member.focusMy : member.focusEn}</td>
-                  <td>{open}</td>
-                  <td>{viewings}</td>
-                  <td>{won}</td>
-                  <td>
+                  <td data-role="name">
+                    {personName(member, lang)}
+                    <span className="desk-meta desk-m-only">{lang === 'my' ? member.focusMy : member.focusEn} · {c.team.open} {open}</span>
+                  </td>
+                  <td data-role="hide">{lang === 'my' ? member.roleMy : member.roleEn}</td>
+                  <td data-role="hide">{lang === 'my' ? member.focusMy : member.focusEn}</td>
+                  <td data-role="hide">{open}</td>
+                  <td data-role="hide">{viewings}</td>
+                  <td data-role="badge">{won}</td>
+                  <td data-role="hide">
                     <button
                       type="button"
                       className="desk-btn desk-btn-tiny"

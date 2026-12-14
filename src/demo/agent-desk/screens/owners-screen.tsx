@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { formatDay, formatThaiDay, personName } from '../model';
+import { formatDay, personName } from '../model';
 import { ownerMessage } from '../logic';
 import { useScope } from '../scope';
 import { TEAM } from '../seed';
@@ -94,15 +94,19 @@ export function OwnersScreen() {
             const home = state.listings.find((row) => row.id === item.listingId);
             const agent = TEAM.find((row) => row.id === item.agentId);
             const label = item.answer === 'available' ? c.ownerYes : item.answer === 'unavailable' ? c.ownerNo : c.waiting;
+            const tone = item.answer === 'available' ? 'is-green' : item.answer === 'unavailable' ? 'is-red' : 'is-amber';
             return (
-              <article key={item.id} className="desk-contact" style={{ gridTemplateColumns: '1fr' }}>
-                <strong>{home ? home.nameEn : item.listingId}</strong>
-                <span className="desk-meta">
-                  {formatDay(item.slotDate, lang)} · {item.slotTime} · {formatThaiDay(item.slotDate)}
+              <article key={item.id} className="desk-answer">
+                <div>
+                  <strong>{home ? home.nameEn : item.listingId}</strong>
+                  <span className="desk-meta">{formatDay(item.slotDate, lang)} · {item.slotTime}</span>
+                  {item.note ? <span className="desk-note">{item.note}</span> : null}
+                  <span className="desk-meta">{agent ? personName(agent, lang) : ''}</span>
+                </div>
+                <span className="desk-badge">
+                  <i className={`desk-dot ${tone}`} aria-hidden="true" />
+                  {label}
                 </span>
-                <span className="desk-pill is-pending">{label}</span>
-                {item.note ? <span>{item.note}</span> : null}
-                <span className="desk-meta">{agent ? personName(agent, lang) : ''}</span>
               </article>
             );
           })}

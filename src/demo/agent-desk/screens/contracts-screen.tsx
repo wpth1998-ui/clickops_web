@@ -1,6 +1,5 @@
 'use client';
 
-import { clsx } from 'clsx';
 import { daysUntil, formatDay, personName } from '../model';
 import { contractUrgency } from '../logic';
 import { useScope } from '../scope';
@@ -36,16 +35,21 @@ export function ContractsScreen() {
               const days = daysUntil(item.ends);
               const tone = contractUrgency(item.ends);
               return (
-                <tr key={item.id} className={clsx(tone === 'alert' && 'is-alert')}>
-                  <td>{lang === 'my' ? item.partyMy : item.partyEn}</td>
-                  <td>{home ? home.nameEn : ''}</td>
-                  <td>{item.kind === 'rent' ? c.rent : c.buy}</td>
-                  <td>{formatDay(item.ends, lang)}</td>
-                  <td>
-                    {days < 0 ? c.contracts.passed : days}
-                    {tone === 'alert' ? <span className="desk-pill is-alert" style={{ marginLeft: 8 }}>{c.contracts.alert}</span> : null}
+                <tr key={item.id}>
+                  <td data-role="name">
+                    {lang === 'my' ? item.partyMy : item.partyEn}
+                    <span className="desk-meta desk-m-only">{home ? home.nameEn : ''} · {formatDay(item.ends, lang)}</span>
                   </td>
-                  <td>{agent ? personName(agent, lang) : ''}</td>
+                  <td data-role="hide">{home ? home.nameEn : ''}</td>
+                  <td data-role="hide">{item.kind === 'rent' ? c.rent : c.buy}</td>
+                  <td data-role="hide">{formatDay(item.ends, lang)}</td>
+                  <td data-role="badge">
+                    <div className="desk-inline">
+                      <span>{days < 0 ? c.contracts.passed : days}</span>
+                      {tone === 'alert' ? <span className="desk-badge"><i className="desk-dot is-red" aria-hidden="true" />{c.contracts.alert}</span> : null}
+                    </div>
+                  </td>
+                  <td data-role="hide">{agent ? personName(agent, lang) : ''}</td>
                 </tr>
               );
             })}

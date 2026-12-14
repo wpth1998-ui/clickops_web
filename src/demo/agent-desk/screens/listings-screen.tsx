@@ -16,7 +16,7 @@ import {
 import { useScope } from '../scope';
 import { TEAM } from '../seed';
 import { patchListing } from '../store';
-import { FilterNote, ListingPhoto, PageHead, StatusPill, useCopy, useLang } from '../ui';
+import { FilterNote, ListingPhoto, PageHead, RowMenu, StatusPill, useCopy, useLang } from '../ui';
 
 export function ListingsScreen() {
   const { listings } = useScope();
@@ -63,7 +63,6 @@ export function ListingsScreen() {
         <table className="desk-table">
           <thead>
             <tr>
-              <th />
               <th>{c.listings.title}</th>
               <th>{c.listings.unit}</th>
               <th>{c.area}</th>
@@ -72,7 +71,6 @@ export function ListingsScreen() {
               <th>{c.sale}</th>
               <th>{c.status}</th>
               <th>{c.agent}</th>
-              <th />
             </tr>
           </thead>
           <tbody>
@@ -81,31 +79,39 @@ export function ListingsScreen() {
               const agent = TEAM.find((item) => item.id === listing.agentId);
               return (
                 <tr key={listing.id}>
-                  <td><ListingPhoto src={listing.image} alt={listing.nameEn} /></td>
-                  <td>
-                    {listing.nameEn}
-                    <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
-                  </td>
-                  <td>{listing.unit}</td>
-                  <td>{areaLabel(listing.area, lang)}</td>
-                  <td>{listing.stationEn}</td>
-                  <td>{baht(listing.rent)}</td>
-                  <td>{bahtCompact(listing.sale)}</td>
-                  <td>
-                    <StatusPill status={listing.status} />
-                    {stale ? <div className="desk-status" style={{ marginTop: 4 }}><i className="desk-dot is-amber" aria-hidden="true" />{c.stale}</div> : null}
-                  </td>
-                  <td>{agent ? personName(agent, lang) : ''}</td>
-                  <td>
-                    <div className="desk-actions">
-                      <select className="desk-select" aria-label={c.status} value={listing.status} onChange={(event) => patchListing(listing.id, { status: event.target.value as ListingStatus })}>
-                        <option value="available">{c.available}</option>
-                        <option value="rented">{c.rented}</option>
-                        <option value="sold">{c.sold}</option>
-                      </select>
-                      <button type="button" className="desk-btn desk-btn-tiny" onClick={() => patchListing(listing.id, { lastChecked: DEMO_DAY })}>{c.recheck}</button>
+                  <td data-role="name">
+                    <div className="desk-namecell">
+                      <ListingPhoto src={listing.image} alt="" />
+                      <div>
+                        {listing.nameEn}
+                        <div className="desk-meta">{bedroomLabel(listing.beds, lang)} · {listing.sqm} m²</div>
+                        <div className="desk-meta desk-m-only">{baht(listing.rent)} · {areaLabel(listing.area, lang)} · {listing.stationEn}</div>
+                      </div>
                     </div>
                   </td>
+                  <td data-role="hide">{listing.unit}</td>
+                  <td data-role="hide">{areaLabel(listing.area, lang)}</td>
+                  <td data-role="hide">{listing.stationEn}</td>
+                  <td data-role="hide">{baht(listing.rent)}</td>
+                  <td data-role="hide">{bahtCompact(listing.sale)}</td>
+                  <td data-role="badge">
+                    <div className="desk-inline">
+                      <StatusPill status={listing.status} />
+                      {stale ? <span className="desk-badge"><i className="desk-dot is-amber" aria-hidden="true" />{c.stale}</span> : null}
+                      <RowMenu label={c.more}>
+                        <label className="desk-stack">
+                          {c.status}
+                          <select className="desk-select" aria-label={c.status} value={listing.status} onChange={(event) => patchListing(listing.id, { status: event.target.value as ListingStatus })}>
+                            <option value="available">{c.available}</option>
+                            <option value="rented">{c.rented}</option>
+                            <option value="sold">{c.sold}</option>
+                          </select>
+                        </label>
+                        <button type="button" className="desk-btn desk-btn-tiny" onClick={() => patchListing(listing.id, { lastChecked: DEMO_DAY })}>{c.recheck}</button>
+                      </RowMenu>
+                    </div>
+                  </td>
+                  <td data-role="hide">{agent ? personName(agent, lang) : ''}</td>
                 </tr>
               );
             })}

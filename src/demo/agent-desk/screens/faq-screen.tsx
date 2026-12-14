@@ -109,10 +109,13 @@ export function FaqScreen() {
           <tbody>
             {shown.map((item) => (
               <tr key={item.id}>
-                <td>{c.topics[item.topic]}</td>
-                <td className="desk-wrap">{lang === 'my' ? item.qMy : item.qEn}</td>
-                <td className="desk-wrap">{lang === 'my' ? item.aMy : item.aEn}</td>
-                <td>
+                <td data-role="hide">{c.topics[item.topic]}</td>
+                <td data-role="name" className="desk-wrap">
+                  {lang === 'my' ? item.qMy : item.qEn}
+                  <span className="desk-meta desk-m-only">{lang === 'my' ? item.aMy : item.aEn}</span>
+                </td>
+                <td data-role="hide" className="desk-wrap">{lang === 'my' ? item.aMy : item.aEn}</td>
+                <td data-role="badge">
                   <button type="button" className="desk-btn desk-btn-tiny" onClick={() => { setDraft(item); setError(''); }}>{c.edit}</button>
                 </td>
               </tr>

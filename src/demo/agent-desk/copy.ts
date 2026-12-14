@@ -72,6 +72,7 @@ const en = {
   paletteEmpty: 'No matching page',
   listView: 'List',
   boardView: 'Board',
+  more: 'Actions',
   nav: {
     home: 'Overview',
     inbox: 'Messenger',
@@ -136,6 +137,8 @@ const en = {
     owner: 'Owner',
     contract: 'Contract',
     days: 'days left',
+    dueIn: 'Due in {n}d',
+    contractEnds: 'Contract ends',
   },
   inbox: {
     kicker: 'Messenger',
@@ -350,6 +353,7 @@ const my: typeof en = {
   paletteEmpty: 'မတွေ့ပါ',
   listView: 'List',
   boardView: 'Board',
+  more: 'လုပ်ဆောင်ချက်',
   nav: {
     home: 'အကျဉ်းချုပ်',
     inbox: 'Messenger',
@@ -414,6 +418,8 @@ const my: typeof en = {
     owner: 'ပိုင်ရှင်',
     contract: 'စာချုပ်',
     days: 'ရက်ကျန်',
+    dueIn: '{n} ရက်အတွင်း',
+    contractEnds: 'စာချုပ်ကုန်မယ်',
   },
   inbox: {
     kicker: 'Messenger',

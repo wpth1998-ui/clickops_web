@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { clsx } from 'clsx';
 import { copy } from './copy';
@@ -15,6 +15,40 @@ export function useCopy() {
 
 export function useLang(): Lang {
   return useDeskState().lang;
+}
+
+export function RowMenu({ label, children }: { label: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: MouseEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [open]);
+
+  return (
+    <div className="desk-pop" ref={ref}>
+      <button
+        type="button"
+        className="desk-btn desk-btn-tiny desk-more"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={label}
+        onClick={() => setOpen((value) => !value)}
+      >
+        ⋯
+      </button>
+      {open ? (
+        <div className="desk-pop-panel" role="menu">
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 export function ProBadge() {
