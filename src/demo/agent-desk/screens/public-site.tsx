@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -171,7 +171,7 @@ const copy = {
       { q: 'ကြည့်ဖို့ ဘယ်လိုချိန်းမလဲ။', a: 'Messenger မှာ နေ့နဲ့ အခန်းအမည် ပို့ပါ။ အေးဂျင့်က ပြန်ချိန်းပေးတယ်။' },
     ],
     viewFaqs: 'မေးခွန်းအားလုံး',
-    cta: ['ဘန်ကောက်မှာ', 'အိမ်ခန်းရှာမယ်', 'အဆင်သင့်ဖြစ်ပြီလား'],
+    cta: ['အိမ်ရှာဖို့ အဆင်သင့်လား'],
     ctaSub: 'Messenger ဒါမှမဟုတ် LINE။ မြန်မာလို ရေးလို့ရတယ်။',
     messenger: 'Messenger',
     line: 'LINE',
@@ -284,7 +284,7 @@ const copy = {
       { q: 'How do I book a viewing?', a: 'Send the day and the condo name on Messenger. The agent replies with a time.' },
     ],
     viewFaqs: 'View all FAQs',
-    cta: ['Ready to find your home', 'in Bangkok?'],
+    cta: ['Ready to find a home?'],
     ctaSub: 'Messenger or LINE. Myanmar is fine.',
     messenger: 'Messenger',
     line: 'LINE',
@@ -340,6 +340,24 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
   const [noted, setNoted] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const t = copy[lang];
+
+  useEffect(() => {
+    if (!menu) return;
+    const root = document.documentElement;
+    const previousRoot = root.style.overflow;
+    const previousBody = document.body.style.overflow;
+    root.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenu(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      root.style.overflow = previousRoot;
+      document.body.style.overflow = previousBody;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menu]);
 
   const matched = HOMES.filter((home) => {
     if (area !== 'all' && home.area !== area) return false;
@@ -400,13 +418,16 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
           </div>
         </div>
         {menu ? (
-          <div className="lux-sheet">
-            <a href="#listings" onClick={() => setMenu(false)}>{t.homes}</a>
-            <a href="#areas" onClick={() => setMenu(false)}>{t.areas}</a>
-            <a href="#agent" onClick={() => setMenu(false)}>{t.agent}</a>
-            <a href="#faq" onClick={() => setMenu(false)}>{t.faq}</a>
-            <a href="#contact" onClick={() => setMenu(false)}>{t.contact}</a>
-          </div>
+          <>
+            <button type="button" className="lux-backdrop" aria-label={t.close} onClick={() => setMenu(false)} />
+            <nav className="lux-sheet" aria-label={t.menu}>
+              <a href="#listings" onClick={(event) => { event.preventDefault(); scrollTo('listings'); }}>{t.homes}</a>
+              <a href="#areas" onClick={(event) => { event.preventDefault(); scrollTo('areas'); }}>{t.areas}</a>
+              <a href="#agent" onClick={(event) => { event.preventDefault(); scrollTo('agent'); }}>{t.agent}</a>
+              <a href="#faq" onClick={(event) => { event.preventDefault(); scrollTo('faq'); }}>{t.faq}</a>
+              <a href="#contact" onClick={(event) => { event.preventDefault(); scrollTo('contact'); }}>{t.contact}</a>
+            </nav>
+          </>
         ) : null}
       </header>
 
@@ -433,43 +454,43 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
               scrollTo('listings');
             }}
           >
-            <label>
+            <label className="lux-field">
               <MapPin className="lux-icon" aria-hidden="true" />
-              <span>{t.loc}</span>
+              <span className="lux-field-copy"><span>{t.loc}</span>
               <select value={area} onChange={(event) => { setArea(event.target.value as AreaId | 'all'); setExpanded(false); }}>
                 <option value="all">{t.anyArea}</option>
                 {AREAS.map((item) => <option key={item.id} value={item.id}>{areaLabel(item.id, lang)}</option>)}
-              </select>
+              </select></span>
             </label>
-            <label>
+            <label className="lux-field">
               <Building2 className="lux-icon" aria-hidden="true" />
-              <span>{t.type}</span>
+              <span className="lux-field-copy"><span>{t.type}</span>
               <select value={kind} onChange={(event) => { setKind(event.target.value as Kind); setBand('any'); }}>
                 <option value="any">{t.anyType}</option>
                 <option value="rent">{t.rent}</option>
                 <option value="buy">{t.buy}</option>
-              </select>
+              </select></span>
             </label>
-            <label>
+            <label className="lux-field">
               <Banknote className="lux-icon" aria-hidden="true" />
-              <span>{t.price}</span>
+              <span className="lux-field-copy"><span>{t.price}</span>
               <select value={band} onChange={(event) => setBand(event.target.value as Band)}>
                 <option value="any">{t.anyPrice}</option>
                 <option value="low">{kind === 'buy' ? t.buyLow : t.rentLow}</option>
                 <option value="mid">{kind === 'buy' ? t.buyMid : t.rentMid}</option>
                 <option value="high">{kind === 'buy' ? t.buyHigh : t.rentHigh}</option>
-              </select>
+              </select></span>
             </label>
-            <label>
+            <label className="lux-field">
               <BedDouble className="lux-icon" aria-hidden="true" />
-              <span>{t.beds}</span>
+              <span className="lux-field-copy"><span>{t.beds}</span>
               <select value={beds} onChange={(event) => setBeds(event.target.value as Beds)}>
                 <option value="any">{t.anyBeds}</option>
                 <option value="0">{t.studio}</option>
                 <option value="1">{t.bed1}</option>
                 <option value="2">{t.bed2}</option>
                 <option value="3">{t.bed3}</option>
-              </select>
+              </select></span>
             </label>
             <button className="lux-fill" type="submit"><Search className="lux-icon" aria-hidden="true" />{t.search}</button>
           </form>
@@ -492,11 +513,19 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
                 <h2><Phrases parts={t.featured} /></h2>
                 <p className="lux-lead">{t.featuredSub}</p>
               </div>
-              {matched.length > 8 ? (
-                <button type="button" className="lux-line" onClick={() => setExpanded((value) => !value)}>
-                  {expanded ? t.showLess : t.viewAll}
-                </button>
-              ) : null}
+              <div className="lux-head-actions">
+                {!expanded ? (
+                  <div className="lux-arrows">
+                    <button type="button" className="lux-arrow" aria-label={lang === 'my' ? 'အရင်' : 'Previous'} onClick={() => slide(-1)}><ChevronLeft className="lux-icon" /></button>
+                    <button type="button" className="lux-arrow" aria-label={lang === 'my' ? 'နောက်' : 'Next'} onClick={() => slide(1)}><ChevronRight className="lux-icon" /></button>
+                  </div>
+                ) : null}
+                {matched.length > 8 ? (
+                  <button type="button" className="lux-line" onClick={() => setExpanded((value) => !value)}>
+                    {expanded ? t.showLess : t.viewAll}
+                  </button>
+                ) : null}
+              </div>
             </div>
             {shown.length === 0 ? <p className="lux-empty">{t.empty}</p> : null}
             {expanded ? (
@@ -506,14 +535,10 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
                 ))}
               </div>
             ) : (
-              <div className="lux-carousel">
-                <button type="button" className="lux-arrow" aria-label={lang === 'my' ? 'အရင်' : 'Previous'} onClick={() => slide(-1)}><ChevronLeft className="lux-icon" /></button>
-                <div className="lux-track" ref={track}>
-                  {shown.map((home) => (
-                    <HomeCard key={home.id} home={home} lang={lang} kind={kind} saved={saved.includes(home.id)} onSave={() => setSaved((cur) => cur.includes(home.id) ? cur.filter((id) => id !== home.id) : [...cur, home.id])} />
-                  ))}
-                </div>
-                <button type="button" className="lux-arrow lux-arrow-next" aria-label={lang === 'my' ? 'နောက်' : 'Next'} onClick={() => slide(1)}><ChevronRight className="lux-icon" /></button>
+              <div className="lux-track" ref={track}>
+                {shown.map((home) => (
+                  <HomeCard key={home.id} home={home} lang={lang} kind={kind} saved={saved.includes(home.id)} onSave={() => setSaved((cur) => cur.includes(home.id) ? cur.filter((id) => id !== home.id) : [...cur, home.id])} />
+                ))}
               </div>
             )}
           </div>
@@ -554,7 +579,7 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
               </div>
               <a className="lux-line" href="#map">{t.viewAreas}</a>
             </div>
-            <div className="lux-areas">
+            <div className="lux-places">
               {NEIGHBORHOODS.map((item) => (
                 <article key={item.id} className="lux-area">
                   <div className="lux-photo">
@@ -566,7 +591,6 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
                   </div>
                 </article>
               ))}
-            </div>
             <article id="map" className="lux-map">
               <div>
                 <p className="lux-eyebrow">{t.sample}</p>
@@ -596,6 +620,7 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
                 ))}
               </svg>
             </article>
+            </div>
           </div>
         </section>
 
@@ -667,7 +692,7 @@ export function PublicSite({ fontClass }: { fontClass: string }) {
         <section id="contact" className="lux-banner-wrap">
           <div className="lux-wrap lux-banner">
             <div>
-              <h2><Phrases parts={t.cta} block /></h2>
+              <h2><Phrases parts={t.cta} /></h2>
               <p>{t.ctaSub}</p>
             </div>
             <div className="lux-banner-actions">
