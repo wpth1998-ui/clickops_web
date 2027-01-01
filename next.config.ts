@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/clockwage/privacy", destination: "/clockwage/privacy.html" },
+      { source: "/clockwage/support", destination: "/clockwage/support.html" },
+    ];
+  },
   /* config options here */
   images: {
     formats: ["image/webp"],

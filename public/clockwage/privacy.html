@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClockWage Privacy Policy</title>
+    <meta
+      name="description"
+      content="ClockWage privacy policy. Wage data stays on your device. Production builds may show Google AdMob ads."
+    />
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0;
+        background: #f7f7f4;
+        color: #26251e;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e6e5e0;
+        border-radius: 10px;
+        padding: 24px 20px;
+      }
+      h1 { font-size: 22px; letter-spacing: -0.3px; margin: 0 0 8px; }
+      h2 { font-size: 15px; margin: 28px 0 8px; }
+      p, li { color: #6f6e69; font-size: 13px; }
+      a { color: #059669; }
+      .muted { color: #9a9891; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="card">
+        <h1>ClockWage Privacy Policy</h1>
+        <p class="muted">ClockWage: Shift &amp; Tip Pay · Last updated 29 December 2026</p>
+        <p>
+          ClockWage is a local-first shift, overtime, tip, and paycheck tracker.
+          Jobs, shifts, tips, paycheck checks, and settings are stored on your device
+          in a local SQLite database. ClockWage does not operate a backend server,
+          does not require an account, and does not upload your wage records to ClockWage servers.
+        </p>
+
+        <h2>Data stored on this device</h2>
+        <ul>
+          <li>Job names, rates, pay rules, and currency</li>
+          <li>Clock-in times, shifts, breaks, tips, differentials, and notes</li>
+          <li>Paycheck comparison entries and app settings</li>
+        </ul>
+        <p>
+          Uninstalling ClockWage deletes the local SQLite database and all of the records above
+          from that device. ClockWage cannot recover wage data after uninstall because it was never uploaded.
+        </p>
+
+        <h2>Advertising with Google AdMob</h2>
+        <p>
+          Production builds may show Google AdMob anchored adaptive banners on Pay and Calendar,
+          user-initiated rewarded ads for timesheet export and the 6-month earnings chart,
+          and frequency-capped interstitial ads after some manually logged shifts.
+          AdMob may collect device identifiers, IP address, coarse location derived from IP,
+          and ad interaction data according to
+          <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>
+          and
+          <a href="https://policies.google.com/technologies/ads">Google’s advertising policies</a>.
+        </p>
+        <p>
+          Expo Go and development / preview builds use Google’s official test ad IDs or a mock ad adapter.
+          Those builds are for testing and do not serve ClockWage production ads.
+        </p>
+
+        <h2>Apple App Tracking Transparency</h2>
+        <p>
+          On iOS, ClockWage may ask for App Tracking Transparency permission before personalized ads.
+          If you decline, ads can still appear, but they are requested without using the advertising identifier
+          for cross-app tracking. You can change this later in iOS Settings → Privacy &amp; Security → Tracking.
+        </p>
+
+        <h2>Google UMP, UK/EU consent, and ad choices</h2>
+        <p>
+          In the UK, EEA, and other regions that require it, Google’s User Messaging Platform (UMP)
+          may show a consent form for ads. You can refuse personalized ads and still use every ClockWage
+          wage-tracking feature.
+        </p>
+        <p>To limit personalized ads:</p>
+        <ul>
+          <li>iOS: Settings → Privacy &amp; Security → Apple Advertising, and Tracking</li>
+          <li>Android: Settings → Google → Ads, then opt out of Ads Personalization</li>
+          <li>Google account ad settings: <a href="https://adssettings.google.com">adssettings.google.com</a></li>
+        </ul>
+
+        <h2>Notifications and exports</h2>
+        <p>
+          Shift reminders are scheduled locally on your device. PDF, CSV, and JSON backup files
+          are generated on device and leave the device only when you choose a share destination.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Privacy questions: <a href="mailto:dev.waiphyolin@gmail.com">dev.waiphyolin@gmail.com</a>
+        </p>
+        <p class="muted"><a href="/clockwage/support">ClockWage support</a> · <a href="/app-ads.txt">app-ads.txt</a></p>
+      </div>
+    </main>
+  </body>
+</html>
