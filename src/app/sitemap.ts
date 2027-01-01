@@ -6,7 +6,7 @@ import { solutionPages } from '@/data/solutions';
 const lastModified = new Date(SITE_UPDATED);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const entries: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl('/'),
       lastModified,
@@ -26,4 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
   ];
+
+  return entries.filter((entry) => {
+    try {
+      const path = new URL(entry.url).pathname;
+      return path !== '/demo' && !path.startsWith('/demo/');
+    } catch {
+      return true;
+    }
+  });
 }
